@@ -1,5 +1,19 @@
 import { Routes } from '@angular/router';
 export const routes: Routes = [
   { path: 'entrar', loadComponent: () => import('./auth-page').then((m) => m.AuthPage) },
+  {
+    path: 'acessos',
+    canActivate: [
+      async () => {
+        try {
+          return (await fetch('/api/groups')).ok;
+        } catch {
+          return false;
+        }
+      },
+    ],
+    loadComponent: () => import('./access-page').then((m) => m.AccessPage),
+  },
+  { path: 'empresa', loadComponent: () => import('./company').then((m) => m.CompanyPage) },
   { path: 'servicos', loadComponent: () => import('./catalog').then((m) => m.Catalog) },
 ];
