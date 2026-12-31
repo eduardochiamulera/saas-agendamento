@@ -139,7 +139,7 @@ WHERE s.digest=$1 AND s.expires_at>now() AND u.active AND g.system_admin`,
         await db.query('COMMIT');
         return reply(200, null, value);
       }
-      if (!user || typeof code !== 'string' || !/^[\w-]{43}$/.test(code)) return reply(401);
+      if (!user || (!user.active && user.password_hash !== null) || typeof code !== 'string' || !/^[\w-]{43}$/.test(code)) return reply(401);
       const args = [user.account_id, user.id];
       const result = await db.query(
         'DELETE FROM auth_codes WHERE account_id=$1 AND user_id=$2 AND digest=$3 AND (expires_at IS NULL OR expires_at>now())',
