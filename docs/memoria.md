@@ -19,9 +19,24 @@ Cada linha liga a issue à posição correspondente nos arrays de [critérios](b
 ### Verificação da #1
 Marcadores confirmados por SQL nos dois projetos. Corrigido erro de carregamento da função no preview com ESM explícito, Node 24 e região gru1.
 
+### #7 · dev1 · [branch](https://github.com/eduardochiamulera/saas-agendamento/tree/task/7)
+Aplicar db/auth.sql após db/access.sql da #6. A conexão privada das rotinas de autenticação precisa ser proprietária das tabelas de acesso, enquanto APIs de negócio assumem agenda_app. Em conflitos de integração manter server/session.ts desta entrega e seus adaptadores para empresa, colaboradores e serviços. Combinar rotas Angular e scripts de verificação das branches.
+
+Acesso em #/entrar. POST /api/auth concentra create, login, issue, reset e logout para limitar Functions. GET retorna o estado da sessão. Argon2id v1 com 19 MiB, 2 passes e paralelismo 1 no Node 24. Cookies opacos de oito horas. Identificadores, códigos de recuperação e chaves dos limites ficam em hash. Três reservas de uso único na ativação e emissão de código de 15 minutos pelo ADM após reautenticação. Confirmar identidade por canal privado. Criação de usuário pendente usa a mesma redefinição. Controle de tentativas em PostgreSQL por IP, conta e identidade em janelas de 15 minutos.
+
+Build, tipos, testes Angular e de segurança locais aprovados. tests/auth-db.test.ts executado com @electric-sql/pglite 0.6.4 e migração da #6. Após integração instalar PGlite em ambiente de teste e rodar npx vitest run tests/auth-db.test.ts. Cobertura de criação duplicada, conta incorreta, expiração, reuso e revogação. Pendentes disputa em duas conexões, validação dos limites e latência no preview, revisão dev/arquitetura e QA independente em PC e celular. Não liberar antes desses aceites.
+Após revisão, a redefinição só ativa usuários pendentes sem hash anterior e o adaptador de Clientes usa a sessão verificada.
+
+### #7 · Correção do 503 em preview
+No deploy kutwo48to o banco identificado como preview não tinha accounts, auth_limits nem agenda_app. Aplicadas as migrações 006-access (PR #16 bb4473c) e 007-auth em agenda-preview, com verificação do marcador qa_environment, bloqueio de transação e registro único em preview_migrations. Produção não foi alterada.
+
+Para repetir no preview integrado, gerar SQL com `node scripts/preview-auth.mjs` e executar via conexão administrativa privada de preview com psql e ON_ERROR_STOP=1. Na branch isolada passar como primeiro argumento o arquivo db/access.sql da revisão bb4473c. O gerador exige scripts transacionais confiáveis do projeto. Não reutilizar nomes de migrações modificadas. Teste local no PGlite confirmou rejeição do marcador de produção e duas execuções em preview sem duplicação. Solicitar novo aceite do QA após deploy.
+
 ### #5 · Dev 2 · task/5
 [Decisões](clientes.md) · [alterações](https://github.com/eduardochiamulera/saas-agendamento/compare/main...task/5).
 Oito testes de domínio, dois testes Angular básicos, build e SQL em PGlite passaram localmente. Aguardar #6, #7 e teste concorrente com sessão real de QA em preview. Negócio deve confirmar política de telefones compartilhados.
 
 ### #5 · Migração de preview
 Dev 2 aplicou a migração no Neon de preview com marcador de ambiente, trava de transação e registro em preview_migrations. RLS e acesso de leitura da role agenda_app verificados. Testes SQL locais em PGlite passaram após duas aplicações consecutivas. Aguardar integração da sessão de #7 via main, nova revisão e QA.
+
+Rebase da tarefa #5 sobre 1004501 de task/7. Sessão verificada pelo adaptador da #7. Manter aprovação bloqueada até integrar a base e repetir o QA no novo SHA.
