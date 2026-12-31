@@ -6,7 +6,7 @@ Decisão inicial com revisão do dev2. Angular standalone e Functions TypeScript
 ## Refinamento
 Cada linha liga a issue à posição correspondente nos arrays de [critérios](backlog.json) e [design técnico](design.json). O PO e arquiteto aprovaram os protótipos estáticos e os dois devs revisaram a arquitetura. Nome provisório. [Decisões de interface](prototypes/README.md).
 - [#2 Configurar empresa, fuso e expediente semanal](https://github.com/eduardochiamulera/saas-agendamento/issues/2) · [telas](prototypes/1.svg) · dev1 · PR em revisão
-- [#3 Cadastrar colaboradores e disponibilidade semanal](https://github.com/eduardochiamulera/saas-agendamento/issues/3) · [telas](prototypes/2.svg) · pendente
+- [#3 Cadastrar colaboradores e disponibilidade semanal](https://github.com/eduardochiamulera/saas-agendamento/issues/3) · [telas](prototypes/2.svg) · Dev 2 · [PR 14](https://github.com/eduardochiamulera/saas-agendamento/pull/14) em revisão
 - [#4 Definir duração, preço e equipe de cada serviço](https://github.com/eduardochiamulera/saas-agendamento/issues/4) · [telas](prototypes/3.svg) · pendente
 - [#5 Cadastrar e editar clientes com validação por conta](https://github.com/eduardochiamulera/saas-agendamento/issues/5) · [telas](prototypes/4.svg) · pendente
 - [#6 Gerenciar grupos, usuários e permissões por conta](https://github.com/eduardochiamulera/saas-agendamento/issues/6) · [telas](prototypes/5.svg) · dev1 · PR em revisão · integração #7 pendente
@@ -47,3 +47,14 @@ Build, tipos e testes locais de validação, autorização, isolamento e versão
 Revisão dev2. A transação assume agenda_app e responde 409 após rollback quando o trigger de escala da #3 retorna 23514. Teste simula falha no commit.
 
 Sessão e grupos integrados na base e5eaeed com acesso por #/entrar. Os testes de integração usam migrações das dependências. Renovar revisão e QA para o novo SHA.
+
+### #3 · Dev 2 · task/3
+[Decisões e dependências](colaboradores.md) · [alterações](https://github.com/eduardochiamulera/saas-agendamento/compare/main...task/3).
+Build, check, sete testes de escala, dois testes Angular e SQL em PGlite aprovados localmente. Autenticação fechada até #7. Pendente revisão, integração com #2 e #6, execução concorrente em duas sessões Neon e QA independente.
+
+### #3 · Migração de preview
+Dev 2 aplicou a migração no Neon de preview com marcador de ambiente, trava de transação e registro em preview_migrations. RLS e acesso de leitura da role agenda_app verificados. Testes SQL locais em PGlite passaram após duas aplicações consecutivas. Aguardar integração da sessão de #7 via main, nova revisão e QA.
+
+Rebase da tarefa #3 sobre 1004501 de task/7. Sessão verificada pelo adaptador da #7. Manter aprovação bloqueada até integrar a base e repetir o QA no novo SHA.
+
+Rebase da tarefa #3 de ea24b3d sobre main 75b4778. Preservadas as rotas e verificações integradas. Repetir revisão e QA.
