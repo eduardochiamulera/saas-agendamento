@@ -22,3 +22,6 @@ Marcadores confirmados por SQL nos dois projetos. Corrigido erro de carregamento
 ### #4 · Dev 2 · task/4
 [Decisões](servicos.md) · [alterações](https://github.com/eduardochiamulera/saas-agendamento/compare/main...task/4).
 Build, check, nove casos de domínio, dois testes Angular básicos e SQL em PGlite passaram localmente. Aguardar integração com #3, #6 e #7, teste de concorrência real e QA em preview.
+
+### #4 · Migração de preview
+Dev 2 aplicou a migração no Neon de preview com marcador de ambiente, trava de transação e registro em preview_migrations. RLS e acesso de leitura da role agenda_app verificados. Testes SQL locais em PGlite passaram após duas aplicações consecutivas. Aguardar integração da sessão de #7 via main, nova revisão e QA.

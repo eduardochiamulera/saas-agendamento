@@ -1,5 +1,5 @@
 BEGIN;
-CREATE TABLE services(
+CREATE TABLE IF NOT EXISTS services(
  account_id uuid REFERENCES accounts(id), id uuid DEFAULT gen_random_uuid(),
  description text NOT NULL CHECK(length(trim(description)) BETWEEN 1 AND 240),
  duration_min integer NOT NULL CHECK(duration_min>0),
@@ -10,7 +10,7 @@ CREATE TABLE services(
  active boolean NOT NULL DEFAULT true, version integer NOT NULL DEFAULT 1,
  PRIMARY KEY(account_id,id)
 );
-CREATE TABLE service_employees(
+CREATE TABLE IF NOT EXISTS service_employees(
  account_id uuid, service_id uuid, employee_id uuid,
  PRIMARY KEY(account_id,service_id,employee_id),
  FOREIGN KEY(account_id,service_id) REFERENCES services(account_id,id),
@@ -18,9 +18,11 @@ CREATE TABLE service_employees(
 );
 ALTER TABLE services ENABLE ROW LEVEL SECURITY;
 ALTER TABLE service_employees ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS service_scope ON services;
 CREATE POLICY service_scope ON services USING(account_id=nullif(current_setting('app.account_id',true),'')::uuid);
+DROP POLICY IF EXISTS assignment_scope ON service_employees;
 CREATE POLICY assignment_scope ON service_employees USING(account_id=nullif(current_setting('app.account_id',true),'')::uuid);
-CREATE FUNCTION ensure_eligible() RETURNS trigger LANGUAGE plpgsql AS $$
+CREATE OR REPLACE FUNCTION ensure_eligible() RETURNS trigger LANGUAGE plpgsql AS $$
 DECLARE tenant uuid;
 BEGIN
  tenant:=CASE WHEN TG_OP='DELETE' THEN OLD.account_id ELSE NEW.account_id END;
@@ -33,8 +35,11 @@ BEGIN
  END IF;
  RETURN NULL;
 END $$;
+DROP TRIGGER IF EXISTS service_team ON services;
 CREATE CONSTRAINT TRIGGER service_team AFTER INSERT OR UPDATE ON services DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION ensure_eligible();
+DROP TRIGGER IF EXISTS service_link ON service_employees;
 CREATE CONSTRAINT TRIGGER service_link AFTER DELETE OR UPDATE ON service_employees DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION ensure_eligible();
+DROP TRIGGER IF EXISTS service_active ON users;
 CREATE CONSTRAINT TRIGGER service_active AFTER UPDATE OF active ON users DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION ensure_eligible();
 GRANT SELECT,INSERT,UPDATE ON services TO agenda_app;
 GRANT SELECT,INSERT,DELETE ON service_employees TO agenda_app;
