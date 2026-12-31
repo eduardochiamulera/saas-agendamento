@@ -26,3 +26,8 @@ Acesso em #/entrar. POST /api/auth concentra create, login, issue, reset e logou
 
 Build, tipos, testes Angular e de segurança locais aprovados. tests/auth-db.test.ts executado com @electric-sql/pglite 0.6.4 e migração da #6. Após integração instalar PGlite em ambiente de teste e rodar npx vitest run tests/auth-db.test.ts. Cobertura de criação duplicada, conta incorreta, expiração, reuso e revogação. Pendentes disputa em duas conexões, validação dos limites e latência no preview, revisão dev/arquitetura e QA independente em PC e celular. Não liberar antes desses aceites.
 Após revisão, a redefinição só ativa usuários pendentes sem hash anterior e o adaptador de Clientes usa a sessão verificada.
+
+### #7 · Correção do 503 em preview
+No deploy kutwo48to o banco identificado como preview não tinha accounts, auth_limits nem agenda_app. Aplicadas as migrações 006-access (PR #16 bb4473c) e 007-auth em agenda-preview, com verificação do marcador qa_environment, bloqueio de transação e registro único em preview_migrations. Produção não foi alterada.
+
+Para repetir no preview integrado, gerar SQL com `node scripts/preview-auth.mjs` e executar via conexão administrativa privada de preview com psql e ON_ERROR_STOP=1. Na branch isolada passar como primeiro argumento o arquivo db/access.sql da revisão bb4473c. O gerador exige scripts transacionais confiáveis do projeto. Não reutilizar nomes de migrações modificadas. Teste local no PGlite confirmou rejeição do marcador de produção e duas execuções em preview sem duplicação. Solicitar novo aceite do QA após deploy.
