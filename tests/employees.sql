@@ -1,4 +1,5 @@
 -- Executar apenas em banco descartável vazio com psql -v ON_ERROR_STOP=1 -f tests/employees.sql
+CREATE ROLE agenda_app;
 CREATE TABLE accounts(id uuid PRIMARY KEY);
 CREATE TABLE users(account_id uuid,id uuid, PRIMARY KEY(account_id,id));
 CREATE TABLE opening_hours(account_id uuid,iso_day smallint,start_min smallint,end_min smallint);

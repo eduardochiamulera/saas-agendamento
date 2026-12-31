@@ -15,11 +15,11 @@
         <legend>{{ current.id ? 'Editar colaborador' : 'Novo colaborador' }}</legend>
         <label>Nome<input [(ngModel)]="current.name" maxlength="120" required /></label>
         <label
-          >E-mail de acesso<input
-            [(ngModel)]="current.email"
-            type="email"
-            required
-            [readOnly]="!!current.id"
+          >E-mail de acesso
+          @if (current.id) {
+            (altere na administração de usuários)
+          }
+          <input [(ngModel)]="current.email" type="email" required [readOnly]="!!current.id"
         /></label>
         <label>Cor<input [(ngModel)]="current.color" type="color" /> {{ current.color }}</label>
         <h2>Disponibilidade semanal</h2>

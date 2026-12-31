@@ -41,6 +41,7 @@ async function handle(req: Request) {
     const db = await pool.connect();
     try {
       await db.query('BEGIN');
+      await db.query('SET LOCAL ROLE agenda_app');
       await db.query("SELECT set_config('app.account_id',$1,true)", [account]);
       if (!read) await db.query('SELECT id FROM accounts WHERE id=$1 FOR UPDATE', [account]);
       const hours = (
