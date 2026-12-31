@@ -1,0 +1,80 @@
+<main>
+  <header>◷ Horário · Administração</header>
+  <h1>Grupos e usuários</h1>
+  <p>As permissões dos grupos se somam. Escrever não concede leitura.</p>
+  <p role="status">{{ message() }}</p>
+  <fieldset [disabled]="busy() || !groups().length">
+    <section>
+      <h2>Grupos</h2>
+      <label
+        >Grupo<select [ngModel]="group.id" (ngModelChange)="editGroup($event)">
+          <option value="">Novo grupo</option>
+          @for (g of groups(); track g.id) {
+            <option [value]="g.id">{{ g.name }}</option>
+          }
+        </select></label
+      >
+      <label>Nome<input [(ngModel)]="group.name" [disabled]="!!group.id" maxlength="80" /></label>
+      <table>
+        <thead>
+          <tr>
+            <th>Área</th>
+            <th>Leitura</th>
+            <th>Escrita</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (area of areas; track area; let i = $index) {
+            <tr>
+              <th scope="row">{{ area }}</th>
+              @for (action of ['Leitura', 'Escrita']; track action; let j = $index) {
+                @let key = permissions[i * 2 + j];
+                <td>
+                  <input
+                    type="checkbox"
+                    [attr.aria-label]="area + ' ' + action"
+                    [disabled]="group.admin"
+                    [checked]="group.permissions.includes(key)"
+                    (change)="toggle(group.permissions, key)"
+                  />
+                </td>
+              }
+            </tr>
+          }
+        </tbody>
+      </table>
+      @if (group.admin) {
+        <p>ADM protegido · acesso completo</p>
+      } @else {
+        <button [disabled]="!group.name.trim()" (click)="refresh('groups')">Salvar grupo</button>
+      }
+    </section>
+    <section>
+      <h2>Usuários</h2>
+      <label
+        >Usuário<select [ngModel]="user.id" (ngModelChange)="editUser($event)">
+          <option value="">Novo usuário</option>
+          @for (u of users(); track u.id) {
+            <option [value]="u.id">{{ u.email }} {{ u.active ? '' : '(pendente)' }}</option>
+          }
+        </select></label
+      >
+      <label
+        >E-mail<input type="email" [(ngModel)]="user.email" [disabled]="!!user.id" maxlength="254"
+      /></label>
+      <strong>Grupos de acesso</strong>
+      @for (g of groups(); track g.id) {
+        <label class="option"
+          ><input
+            type="checkbox"
+            [checked]="user.groups.includes(g.id)"
+            (change)="toggle(user.groups, g.id)"
+          />{{ g.name }}</label
+        >
+      }
+      <button [disabled]="!user.groups.length || !user.email.trim()" (click)="refresh('users')">
+        Salvar usuário
+      </button>
+    </section>
+  </fieldset>
+</main>
