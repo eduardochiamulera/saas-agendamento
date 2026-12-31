@@ -6,7 +6,7 @@ Decisão inicial com revisão do dev2. Angular standalone e Functions TypeScript
 ## Refinamento
 Cada linha liga a issue à posição correspondente nos arrays de [critérios](backlog.json) e [design técnico](design.json). O PO e arquiteto aprovaram os protótipos estáticos e os dois devs revisaram a arquitetura. Nome provisório. [Decisões de interface](prototypes/README.md).
 - [#2 Configurar empresa, fuso e expediente semanal](https://github.com/eduardochiamulera/saas-agendamento/issues/2) · [telas](prototypes/1.svg) · pendente
-- [#3 Cadastrar colaboradores e disponibilidade semanal](https://github.com/eduardochiamulera/saas-agendamento/issues/3) · [telas](prototypes/2.svg) · Dev 2 · PR em revisão
+- [#3 Cadastrar colaboradores e disponibilidade semanal](https://github.com/eduardochiamulera/saas-agendamento/issues/3) · [telas](prototypes/2.svg) · Dev 2 · [PR 14](https://github.com/eduardochiamulera/saas-agendamento/pull/14) em revisão
 - [#4 Definir duração, preço e equipe de cada serviço](https://github.com/eduardochiamulera/saas-agendamento/issues/4) · [telas](prototypes/3.svg) · pendente
 - [#5 Cadastrar e editar clientes com validação por conta](https://github.com/eduardochiamulera/saas-agendamento/issues/5) · [telas](prototypes/4.svg) · pendente
 - [#6 Gerenciar grupos, usuários e permissões por conta](https://github.com/eduardochiamulera/saas-agendamento/issues/6) · [telas](prototypes/5.svg) · dev1 · PR em revisão · integração #7 pendente

@@ -77,7 +77,7 @@ async function handle(req: Request) {
         ]);
       } else {
         await db.query(
-          "INSERT INTO users(account_id,email,status) VALUES ($1,$2,'pending') ON CONFLICT(account_id,email) DO NOTHING",
+          "INSERT INTO users(account_id,email,active) VALUES ($1,$2,false) ON CONFLICT(account_id,email) DO NOTHING",
           [account, email],
         );
         const result = await db.query(
