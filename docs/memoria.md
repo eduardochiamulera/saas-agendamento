@@ -5,7 +5,7 @@ Decisão inicial com revisão do dev2. Angular standalone e Functions TypeScript
 
 ## Refinamento
 Cada linha liga a issue à posição correspondente nos arrays de [critérios](backlog.json) e [design técnico](design.json). O PO e arquiteto aprovaram os protótipos estáticos e os dois devs revisaram a arquitetura. Nome provisório. [Decisões de interface](prototypes/README.md).
-- [#2 Configurar empresa, fuso e expediente semanal](https://github.com/eduardochiamulera/saas-agendamento/issues/2) · [telas](prototypes/1.svg) · pendente
+- [#2 Configurar empresa, fuso e expediente semanal](https://github.com/eduardochiamulera/saas-agendamento/issues/2) · [telas](prototypes/1.svg) · dev1 · PR em revisão
 - [#3 Cadastrar colaboradores e disponibilidade semanal](https://github.com/eduardochiamulera/saas-agendamento/issues/3) · [telas](prototypes/2.svg) · Dev 2 · [PR 14](https://github.com/eduardochiamulera/saas-agendamento/pull/14) em revisão
 - [#4 Definir duração, preço e equipe de cada serviço](https://github.com/eduardochiamulera/saas-agendamento/issues/4) · [telas](prototypes/3.svg) · pendente
 - [#5 Cadastrar e editar clientes com validação por conta](https://github.com/eduardochiamulera/saas-agendamento/issues/5) · [telas](prototypes/4.svg) · pendente
@@ -32,6 +32,22 @@ No deploy kutwo48to o banco identificado como preview não tinha accounts, auth_
 
 Para repetir no preview integrado, gerar SQL com `node scripts/preview-auth.mjs` e executar via conexão administrativa privada de preview com psql e ON_ERROR_STOP=1. Na branch isolada passar como primeiro argumento o arquivo db/access.sql da revisão bb4473c. O gerador exige scripts transacionais confiáveis do projeto. Não reutilizar nomes de migrações modificadas. Teste local no PGlite confirmou rejeição do marcador de produção e duas execuções em preview sem duplicação. Solicitar novo aceite do QA após deploy.
 
+### #6 · dev1 · [branch](https://github.com/eduardochiamulera/saas-agendamento/tree/task/6)
+Aplicar db/access.sql primeiro, como proprietário em banco isolado. A role agenda_app sem BYPASSRLS é ativada em cada transação de negócio. Bootstrap privado cria conta, primeiro usuário e ADM atomicamente. ADM é identificado por atributo de sistema e recebe implicitamente o catálogo inteiro. Mutações bloqueiam a linha de conta antes de consultar concessões e deixam trilha de auditoria. A validação diferida permite substituir associações na mesma transação sem perder o último ADM. Cadastros novos aguardam ativação pela #7. A tela #/acessos separa grupos e usuários em colunas que empilham no celular. A guarda recusa navegação sem ADM.
+
+Testes locais de autorização e revogação, migração e tests/access.sql em PostgreSQL embarcado (PGlite) com duas contas sintéticas e rollback. Para a corrida real executar node tests/admin-race.mjs com TEST_DATABASE_URL de base descartável já migrada. Cria uma conta sintética nessa base. Pendentes provisionamento em preview, disputa entre duas conexões, substituição do adaptador fechado server/session.ts pela #7, revisão dev e arquitetura e aceite independente no PC e celular.
+
+Sessão e grupos integrados na base e5eaeed com acesso por #/entrar. Os testes de integração usam migrações das dependências. Renovar revisão e QA para o novo SHA.
+
+Ordem obrigatória de migração no release. Aplicar primeiro 006-access (db/access.sql deste PR #16), depois 007-auth (db/auth.sql do PR #17). A ordem lógica das migrações independe da base Git. O script de preview usa os dois arquivos e a tabela preview_migrations.
+
+### #2 · dev1 · [branch](https://github.com/eduardochiamulera/saas-agendamento/tree/task/2)
+A rota #/empresa usa faixas locais por dia, grade responsiva e campos HH:mm para aceitar 24:00 no término. Os campos só aparecem após autorização da API. O adaptador server/company-access.ts usa a sessão de #7 e exige ADM. Aplicar db/company.sql após accounts(id uuid) de #6 com role de aplicação sem BYPASSRLS. A API vincula app.account_id à transação e bloqueia a conta antes de validar versão e substituir faixas. #3, #9 e #10 devem incluir validações diferidas contra escala, bloqueios e reservas futuras na troca do expediente e do fuso, retornando 23P01.
+Build, tipos e testes locais de validação, autorização, isolamento e versão com banco simulado. Pendentes corrida real em duas conexões, QA PC/celular com ADM e sem acesso, revisão dev e arquitetura. Não liberar antes da integração.
+Revisão dev2. A transação assume agenda_app e responde 409 após rollback quando o trigger de escala da #3 retorna 23514. Teste simula falha no commit.
+
+Sessão e grupos integrados na base e5eaeed com acesso por #/entrar. Os testes de integração usam migrações das dependências. Renovar revisão e QA para o novo SHA.
+
 ### #3 · Dev 2 · task/3
 [Decisões e dependências](colaboradores.md) · [alterações](https://github.com/eduardochiamulera/saas-agendamento/compare/main...task/3).
 Build, check, sete testes de escala, dois testes Angular e SQL em PGlite aprovados localmente. Autenticação fechada até #7. Pendente revisão, integração com #2 e #6, execução concorrente em duas sessões Neon e QA independente.
@@ -40,3 +56,5 @@ Build, check, sete testes de escala, dois testes Angular e SQL em PGlite aprovad
 Dev 2 aplicou a migração no Neon de preview com marcador de ambiente, trava de transação e registro em preview_migrations. RLS e acesso de leitura da role agenda_app verificados. Testes SQL locais em PGlite passaram após duas aplicações consecutivas. Aguardar integração da sessão de #7 via main, nova revisão e QA.
 
 Rebase da tarefa #3 sobre 1004501 de task/7. Sessão verificada pelo adaptador da #7. Manter aprovação bloqueada até integrar a base e repetir o QA no novo SHA.
+
+Rebase da tarefa #3 de ea24b3d sobre main 75b4778. Preservadas as rotas e verificações integradas. Repetir revisão e QA.
