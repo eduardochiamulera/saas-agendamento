@@ -13,7 +13,7 @@ Cada linha liga a issue à posição correspondente nos arrays de [critérios](b
 - [#7 Ativar o primeiro administrador, entrar e recuperar senha sem e-mail](https://github.com/eduardochiamulera/saas-agendamento/issues/7) · [telas](prototypes/6.svg) · dev1 · PR em revisão · depende de #6
 - [#8 Consultar agenda por mês, semana, dia e colaborador](https://github.com/eduardochiamulera/saas-agendamento/issues/8) · [telas](prototypes/7.svg) · pendente
 - [#9 Bloquear períodos de um colaborador ou da empresa](https://github.com/eduardochiamulera/saas-agendamento/issues/9) · [telas](prototypes/8.svg) · pendente
-- [#10 Agendar vários serviços com um ou mais colaboradores](https://github.com/eduardochiamulera/saas-agendamento/issues/10) · [telas](prototypes/9.svg) · pendente
+- [#10 Agendar vários serviços com um ou mais colaboradores](https://github.com/eduardochiamulera/saas-agendamento/issues/10) · [telas](prototypes/9.svg) · dev1 · PR em revisão
 - [#11 Mostrar total de agendamentos por status no dashboard](https://github.com/eduardochiamulera/saas-agendamento/issues/11) · [telas](prototypes/10.svg) · pendente
 
 ### Verificação da #1
@@ -31,3 +31,10 @@ Após revisão, a redefinição só ativa usuários pendentes sem hash anterior 
 No deploy kutwo48to o banco identificado como preview não tinha accounts, auth_limits nem agenda_app. Aplicadas as migrações 006-access (PR #16 bb4473c) e 007-auth em agenda-preview, com verificação do marcador qa_environment, bloqueio de transação e registro único em preview_migrations. Produção não foi alterada.
 
 Para repetir no preview integrado, gerar SQL com `node scripts/preview-auth.mjs` e executar via conexão administrativa privada de preview com psql e ON_ERROR_STOP=1. Na branch isolada passar como primeiro argumento o arquivo db/access.sql da revisão bb4473c. O gerador exige scripts transacionais confiáveis do projeto. Não reutilizar nomes de migrações modificadas. Teste local no PGlite confirmou rejeição do marcador de produção e duas execuções em preview sem duplicação. Solicitar novo aceite do QA após deploy.
+
+### #10 · dev1 · [branch](https://github.com/eduardochiamulera/saas-agendamento/tree/task/10)
+Aplicar db/010-appointments.sql após #9. A rota #/agendar recebe date e employeeId. O modal mostra sequência, término e subtotal, com até 50 etapas por envio para limitar trabalho por requisição. A API recalcula dados e valida escalas, equipe, bloqueios e períodos ocupados. POST exige escrita de Agenda e leitura de Clientes e Serviços. GET sem leitura de Agenda omite visitas. PATCH exige também leitura de Agenda para alterar uma visita por versão.
+O lock da conta em READ COMMITTED precede verificação e gravação, como em #9. Exclusão GiST parcial impede dupla ocupação. Histórico e cancelamento ficam na mesma transação. Repetir a chave do mesmo autor com os mesmos dados não duplica a visita. O modal preserva escolhas após falha.
+Testes unitários e tests/booking-db.test.ts com PGlite 0.6.4 e btree_gist sobre migrações #2 a #9. Cobrem recusa de colaborador externo, rollback na etapa final, repetição, conflito, cancelamento e liberação. Em preview descartável usar tests/booking-race.mjs com PREVIEW_URL, PREVIEW_COOKIE secreto e TEST_APPOINTMENT JSON válido para horário livre e requestId inédito. Comparar com tests/block-race.mjs em outra vaga. Restam corridas reais, revisão de dev e arquitetura e aceite independente PC/celular.
+
+Sessão integrada na base 1004501 com acesso por #/entrar. Os testes de integração usam migrações das dependências. Renovar revisão e QA para o novo SHA.
