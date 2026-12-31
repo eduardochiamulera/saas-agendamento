@@ -1,0 +1,79 @@
+<main>
+  <header>◷ Horário</header>
+  <h1>{{ mode() === 'logout' ? 'Sessão ativa' : titles[mode()] }}</h1>
+  <p role="status">{{ notice() }}</p>
+  @for (code of codes(); track code) {
+    <code>{{ code }}</code>
+  }
+  @if (mode() === 'logout' && admin()) {
+    <a href="#/acessos">Grupos e usuários</a>
+    <a href="#/empresa">Dados da empresa</a>
+    <a href="#/colaboradores">Colaboradores</a>
+  }
+  @for (page of [mode()]; track page) {
+    <form (submit)="submit($event)">
+      @if (page !== 'logout') {
+        @if (page !== 'issue') {
+          <label
+            >Identificador da conta<input
+              required
+              pattern="[a-z0-9\-]{3,64}"
+              name="slug"
+              autocomplete="organization"
+              placeholder="minha-empresa"
+          /></label>
+        }
+        <label
+          >{{ page === 'issue' ? 'E-mail do usuário' : 'E-mail'
+          }}<input type="email" required name="email" maxlength="254" autocomplete="username"
+        /></label>
+        @if (page === 'reset') {
+          <p>Use seu código de reserva ou peça um código temporário ao administrador.</p>
+          <label
+            >Código de uso único<input
+              required
+              name="code"
+              autocomplete="one-time-code"
+              maxlength="43"
+          /></label>
+        }
+        <label
+          >{{
+            page === 'issue'
+              ? 'Sua senha de administrador'
+              : page === 'reset'
+                ? 'Nova senha'
+                : 'Senha'
+          }}
+          · mínimo de 12 caracteres<input
+            type="password"
+            name="password"
+            required
+            minlength="12"
+            maxlength="256"
+            [attr.autocomplete]="
+              page === 'reset' || page === 'create' ? 'new-password' : 'current-password'
+            "
+        /></label>
+      }
+      <button [disabled]="busy()">{{ titles[page] }}</button>
+    </form>
+    <nav>
+      @if (!authenticated()) {
+        @if (page !== 'login') {
+          <button [disabled]="busy()" (click)="change('login')">Voltar para entrar</button>
+        }
+        @if (page === 'login') {
+          <button [disabled]="busy()" (click)="change('reset')">Esqueci minha senha</button>
+          <button [disabled]="busy()" (click)="change('create')">Criar conta de empresa</button>
+        }
+      } @else if (page === 'issue') {
+        <button [disabled]="busy()" (click)="change('logout')">Voltar</button>
+      } @else if (admin()) {
+        <button [disabled]="busy()" (click)="change('issue')">
+          Ativar usuário ou recuperar senha
+        </button>
+      }
+    </nav>
+  }
+</main>

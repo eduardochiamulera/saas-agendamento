@@ -7,7 +7,7 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "check": "tsc --strict --noEmit --skipLibCheck --target ES2022 --module NodeNext --types node api/qa.ts"
+    "check": "tsc --strict --noEmit --skipLibCheck --target ES2022 --module NodeNext --types node api/qa.ts api/auth.ts && vitest run tests/auth.test.ts"
   },
   "private": true,
   "packageManager": "npm@11.19.1",

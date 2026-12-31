@@ -1,0 +1,126 @@
+import { Component, signal } from '@angular/core';
+type Mode = 'login' | 'create' | 'reset' | 'issue' | 'logout';
+@Component({
+  selector: 'auth-page',
+  templateUrl: './auth-page.html',
+  styles: [
+    `
+      :host {
+        width: min(92vw, 480px);
+      }
+      main {
+        width: 100%;
+      }
+      code {
+        display: block;
+        overflow-wrap: anywhere;
+        padding: 10px;
+        background: #edf4f3;
+        margin: 10px 0;
+      }
+      nav button {
+        background: transparent;
+        color: #076759;
+        border: 1px solid #076759;
+        margin: 8px 0;
+      }
+      a {
+        display: block;
+        padding: 10px;
+        color: #076759;
+      }
+    `,
+  ],
+})
+export class AuthPage {
+  mode = signal<Mode>('login');
+  titles = {
+    login: 'Entrar',
+    create: 'Criar conta',
+    reset: 'Definir nova senha',
+    issue: 'Gerar código temporário',
+    logout: 'Sair',
+  };
+  busy = signal(true);
+  notice = signal('');
+  codes = signal<string[]>([]);
+  admin = signal(false);
+  authenticated = signal(false);
+  async ngOnInit() {
+    try {
+      const response = await fetch('/api/auth');
+      if (response.ok) {
+        this.admin.set((await response.json()).admin);
+        this.authenticated.set(true);
+        this.mode.set('logout');
+      }
+    } catch {
+      this.notice.set('Não foi possível consultar sua sessão.');
+    } finally {
+      this.busy.set(false);
+    }
+  }
+  change(mode: Mode) {
+    this.mode.set(mode);
+    this.notice.set('');
+    this.codes.set([]);
+  }
+  async submit(event: SubmitEvent) {
+    event.preventDefault();
+    if (this.busy()) return;
+    this.busy.set(true);
+    const form = event.currentTarget as HTMLFormElement;
+    const action = this.mode();
+    const body = { action, ...Object.fromEntries(new FormData(form)) };
+    this.codes.set([]);
+    try {
+      const response = await fetch('/api/auth', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+      if (!response.ok) {
+        this.notice.set(
+          response.status === 429
+            ? 'Muitas tentativas. Aguarde 15 minutos.'
+            : response.status === 409
+              ? 'Identificador indisponível.'
+              : response.status === 503
+                ? 'Serviço indisponível.'
+                : 'Confira os dados e tente novamente.',
+        );
+        return;
+      }
+      const result = await response.json();
+      form.reset();
+      if (action === 'login') {
+        await this.ngOnInit();
+        return;
+      }
+      if (action === 'logout') {
+        this.authenticated.set(false);
+        this.admin.set(false);
+        this.change('login');
+        return;
+      }
+      this.change(action === 'issue' ? 'logout' : 'login');
+      if (action === 'create') {
+        this.notice.set(
+          'Conta criada. Guarde em local seguro os códigos de reserva de uso único. Eles só aparecem agora.',
+        );
+        this.codes.set(result.codes);
+      }
+      if (action === 'reset') this.notice.set('Senha definida. Entre novamente.');
+      if (action === 'issue') {
+        this.notice.set(
+          'Entregue por canal privado após confirmar a identidade. Validade de 15 minutos.',
+        );
+        this.codes.set([result.code]);
+      }
+    } catch {
+      this.notice.set('Falha de conexão. Confira o acesso antes de repetir.');
+    } finally {
+      this.busy.set(false);
+    }
+  }
+}
