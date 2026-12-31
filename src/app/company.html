@@ -1,0 +1,71 @@
+<main>
+  <header>◷ Horário · Configurações</header>
+  <h1>Dados da empresa</h1>
+  @if (ready()) {
+    <form [formGroup]="form" (ngSubmit)="save()">
+      <fieldset [disabled]="busy()">
+        <section>
+          @for (field of fields; track field[0]) {
+            <label
+              >{{ field[1] }}<input required [formControlName]="field[0]" maxlength="254"
+            /></label>
+          }
+          <label
+            >Fuso horário<select formControlName="timezone">
+              @for (zone of zones; track zone) {
+                <option>{{ zone }}</option>
+              }
+            </select></label
+          >
+        </section>
+        <h2>Expediente semanal</h2>
+        <p>
+          Horários locais em {{ form.controls.timezone.value }}. Use HH:mm e 24:00 para o fim do
+          dia.
+        </p>
+        @for (day of days; track day; let i = $index) {
+          <article>
+            <strong>{{ labels[i] }}</strong>
+            <div>
+              @if (!day.length) {
+                Fechado
+              }
+              @for (slot of day.controls; track slot; let j = $index) {
+                <div class="row" [formGroup]="slot">
+                  <label
+                    >Início<input
+                      [attr.aria-label]="labels[i] + ' início ' + (j + 1)"
+                      formControlName="start"
+                      maxlength="5"
+                  /></label>
+                  <label
+                    >Fim<input
+                      [attr.aria-label]="labels[i] + ' fim ' + (j + 1)"
+                      formControlName="end"
+                      maxlength="5"
+                  /></label>
+                  <button
+                    type="button"
+                    (click)="day.removeAt(j)"
+                    [attr.aria-label]="'Remover horário ' + (j + 1) + ' de ' + labels[i]"
+                  >
+                    ×
+                  </button>
+                </div>
+              }
+            </div>
+            <button
+              type="button"
+              (click)="day.push(slot())"
+              [attr.aria-label]="'Adicionar horário de ' + labels[i]"
+            >
+              + Horário
+            </button>
+          </article>
+        }
+        <button>Salvar alterações</button>
+      </fieldset>
+    </form>
+  }
+  <p role="status">{{ status() }}</p>
+</main>
