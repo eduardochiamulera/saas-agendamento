@@ -17,4 +17,5 @@ export const routes: Routes = [
   { path: 'empresa', loadComponent: () => import('./company').then((m) => m.CompanyPage) },
   { path: 'colaboradores', loadComponent: () => import('./employees').then((m) => m.Employees) },
   { path: 'servicos', loadComponent: () => import('./catalog').then((m) => m.Catalog) },
+  { path: 'clientes', loadComponent: () => import('./clients').then((m) => m.Clients) },
 ];

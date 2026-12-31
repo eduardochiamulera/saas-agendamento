@@ -8,7 +8,7 @@ Cada linha liga a issue à posição correspondente nos arrays de [critérios](b
 - [#2 Configurar empresa, fuso e expediente semanal](https://github.com/eduardochiamulera/saas-agendamento/issues/2) · [telas](prototypes/1.svg) · dev1 · PR em revisão
 - [#3 Cadastrar colaboradores e disponibilidade semanal](https://github.com/eduardochiamulera/saas-agendamento/issues/3) · [telas](prototypes/2.svg) · Dev 2 · [PR 14](https://github.com/eduardochiamulera/saas-agendamento/pull/14) em revisão
 - [#4 Definir duração, preço e equipe de cada serviço](https://github.com/eduardochiamulera/saas-agendamento/issues/4) · [telas](prototypes/3.svg) · Dev 2 · PR em revisão
-- [#5 Cadastrar e editar clientes com validação por conta](https://github.com/eduardochiamulera/saas-agendamento/issues/5) · [telas](prototypes/4.svg) · pendente
+- [#5 Cadastrar e editar clientes com validação por conta](https://github.com/eduardochiamulera/saas-agendamento/issues/5) · [telas](prototypes/4.svg) · Dev 2 · PR em revisão
 - [#6 Gerenciar grupos, usuários e permissões por conta](https://github.com/eduardochiamulera/saas-agendamento/issues/6) · [telas](prototypes/5.svg) · dev1 · PR em revisão · integração #7 pendente
 - [#7 Ativar o primeiro administrador, entrar e recuperar senha sem e-mail](https://github.com/eduardochiamulera/saas-agendamento/issues/7) · [telas](prototypes/6.svg) · dev1 · PR em revisão · depende de #6
 - [#8 Consultar agenda por mês, semana, dia e colaborador](https://github.com/eduardochiamulera/saas-agendamento/issues/8) · [telas](prototypes/7.svg) · pendente
@@ -71,3 +71,18 @@ Rebase da tarefa #4 sobre 1004501 de task/7. Sessão verificada pelo adaptador d
 Rebase da tarefa #4 de f52343e sobre main 75b4778. Preservadas as rotas e verificações integradas. Repetir revisão e QA.
 
 Rebase da tarefa #4 de b8fb80b sobre main f516878. Preservadas as rotas e verificações integradas. Repetir revisão e QA.
+
+### #5 · Dev 2 · task/5
+[Decisões](clientes.md) · [alterações](https://github.com/eduardochiamulera/saas-agendamento/compare/main...task/5).
+Oito testes de domínio, dois testes Angular básicos, build e SQL em PGlite passaram localmente. Aguardar #6, #7 e teste concorrente com sessão real de QA em preview. Negócio deve confirmar política de telefones compartilhados.
+
+### #5 · Migração de preview
+Dev 2 aplicou a migração no Neon de preview com marcador de ambiente, trava de transação e registro em preview_migrations. RLS e acesso de leitura da role agenda_app verificados. Testes SQL locais em PGlite passaram após duas aplicações consecutivas. Aguardar integração da sessão de #7 via main, nova revisão e QA.
+
+Rebase da tarefa #5 sobre 1004501 de task/7. Sessão verificada pelo adaptador da #7. Manter aprovação bloqueada até integrar a base e repetir o QA no novo SHA.
+
+Rebase da tarefa #5 de e6d228e sobre main 75b4778. Preservadas as rotas e verificações integradas. Repetir revisão e QA.
+
+Rebase da tarefa #5 de 765e10a sobre main f516878. Preservadas as rotas e verificações integradas. Repetir revisão e QA.
+
+Rebase da tarefa #5 de 5bc9b11 sobre main 1ce76be. Preservadas as rotas e verificações integradas. Repetir revisão e QA.
