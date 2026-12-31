@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="860" viewBox="0 0 1480 860" font-family="Arial, sans-serif" role="img">
+<title>Novo agendamento · Computador e celular</title>
+<rect x="0" y="0" width="1480" height="860" rx="0" fill="#DBE7E4" stroke="none"/>
+<text x="24" y="33" font-size="13" fill="#495F69" font-weight="700" text-anchor="start">09    /    COMPUTADOR</text>
+<rect x="24" y="50" width="984" height="790" rx="22" fill="#142C37" stroke="none"/>
+<rect x="226" y="50" width="782" height="790" rx="20" fill="#FFFFFF" stroke="none"/>
+<text x="50" y="107" font-size="25" fill="#D8F6E6" font-weight="700" text-anchor="start">◷  Horário</text>
+<text x="53" y="186" font-size="16" fill="#FFFFFF" font-weight="400" text-anchor="start">Dashboard</text>
+<rect x="36" y="213" width="178" height="44" rx="9" fill="#284E53" stroke="none"/>
+<text x="53" y="241" font-size="16" fill="#D8F6E6" font-weight="700" text-anchor="start">Agenda</text>
+<text x="53" y="296" font-size="16" fill="#FFFFFF" font-weight="400" text-anchor="start">Clientes</text>
+<text x="53" y="351" font-size="16" fill="#FFFFFF" font-weight="400" text-anchor="start">Serviços</text>
+<text x="53" y="406" font-size="16" fill="#FFFFFF" font-weight="400" text-anchor="start">Colaboradores</text>
+<text x="53" y="461" font-size="16" fill="#FFFFFF" font-weight="400" text-anchor="start">Empresa</text>
+<text x="53" y="516" font-size="16" fill="#FFFFFF" font-weight="400" text-anchor="start">Grupos e acessos</text>
+<text x="53" y="571" font-size="16" fill="#FFFFFF" font-weight="400" text-anchor="start">Segurança</text>
+<text x="50" y="790" font-size="15" fill="#D8F6E6" font-weight="600" text-anchor="start">Estúdio Mar  ·  ADM</text>
+<text x="270" y="96" font-size="13" fill="#006B54" font-weight="700" text-anchor="start">ESTÚDIO MAR    /    AGENDA</text>
+<rect x="24" y="50" width="984" height="790" rx="22" fill="#102735" opacity="0.55"/>
+<rect x="246" y="78" width="744" height="750" rx="18" fill="#FFFFFF" stroke="none"/>
+<text x="956" y="144" font-size="25" fill="#495F69" font-weight="600" text-anchor="end">×</text>
+<text x="270" y="144" font-size="31" fill="#142C37" font-weight="700" text-anchor="start">Novo agendamento</text>
+<text x="270.0" y="187" font-size="14" fill="#495F69" font-weight="600" text-anchor="start">Cliente</text>
+<rect x="270.0" y="196" width="340.0" height="44" rx="8" fill="#FFFFFF" stroke="#D5E2DF"/>
+<text x="283.0" y="224" font-size="15" fill="#142C37" font-weight="400" text-anchor="start">Marina Lima   ▾</text>
+<text x="626.0" y="187" font-size="14" fill="#495F69" font-weight="600" text-anchor="start">Data e início</text>
+<rect x="626.0" y="196" width="340.0" height="44" rx="8" fill="#FFFFFF" stroke="#D5E2DF"/>
+<text x="639.0" y="224" font-size="15" fill="#142C37" font-weight="400" text-anchor="start">12/08/2026    09:00</text>
+<text x="270" y="272" font-size="17" fill="#142C37" font-weight="700" text-anchor="start">Serviços em sequência</text>
+<rect x="270" y="294" width="696" height="94" rx="9" fill="#F3F7F6" stroke="none"/>
+<text x="286" y="326" font-size="16" fill="#142C37" font-weight="700" text-anchor="start">Corte · Ana Silva</text>
+<text x="286" y="360" font-size="15" fill="#495F69" font-weight="400" text-anchor="start">09:00 – 09:45     /     R$ 95,00</text>
+<text x="948" y="326" font-size="14" fill="#006B54" font-weight="700" text-anchor="end">Editar</text>
+<rect x="270" y="398" width="696" height="94" rx="9" fill="#F3F7F6" stroke="none"/>
+<text x="286" y="430" font-size="16" fill="#142C37" font-weight="700" text-anchor="start">Escova · Bruno Dias</text>
+<text x="286" y="464" font-size="15" fill="#495F69" font-weight="400" text-anchor="start">09:45 – 10:15     /     Preço aberto</text>
+<text x="948" y="430" font-size="14" fill="#006B54" font-weight="700" text-anchor="end">Editar</text>
+<rect x="270" y="506" width="696" height="44" rx="10" fill="#F3F7F6" stroke="none"/>
+<text x="618.0" y="534" font-size="15" fill="#006B54" font-weight="700" text-anchor="middle">+ Adicionar serviço</text>
+<rect x="270" y="558" width="696" height="52" rx="9" fill="#D8F6E6" stroke="none"/>
+<rect x="270" y="568" width="4" height="32" rx="2" fill="#006B54" stroke="none"/>
+<text x="284" y="590" font-size="14" fill="#006B54" font-weight="700" text-anchor="start">1 h 15 min</text>
+<text x="952" y="590" font-size="14" fill="#006B54" font-weight="500" text-anchor="end">R$ 95,00 + valor aberto</text>
+<text x="270" y="636" font-size="13" fill="#85490A" font-weight="400" text-anchor="start">Escova indisponível. Altere o horário sem perder dados.</text>
+<rect x="270" y="770" width="110" height="44" rx="10" fill="#F3F7F6" stroke="none"/>
+<text x="325.0" y="798" font-size="15" fill="#006B54" font-weight="700" text-anchor="middle">Cancelar</text>
+<rect x="752" y="770" width="214" height="44" rx="9" fill="#D5E2DF" stroke="none"/>
+<text x="859" y="798" font-size="15" fill="#495F69" font-weight="700" text-anchor="middle">Agendar serviços</text>
+<text x="1056" y="33" font-size="13" fill="#495F69" font-weight="700" text-anchor="start">CELULAR   /   392 PX</text>
+<rect x="1056" y="50" width="392" height="790" rx="24" fill="#FFFFFF" stroke="none"/>
+<text x="1080" y="93" font-size="20" fill="#006B54" font-weight="700" text-anchor="start">☰    Horário</text>
+<text x="1424" y="93" font-size="14" fill="#495F69" font-weight="600" text-anchor="end">Estúdio Mar</text>
+<text x="1414" y="144" font-size="25" fill="#495F69" font-weight="600" text-anchor="end">×</text>
+<text x="1080" y="144" font-size="25" fill="#142C37" font-weight="700" text-anchor="start">Novo agendamento</text>
+<text x="1080.0" y="187" font-size="14" fill="#495F69" font-weight="600" text-anchor="start">Cliente</text>
+<rect x="1080.0" y="196" width="344.0" height="44" rx="8" fill="#FFFFFF" stroke="#D5E2DF"/>
+<text x="1093.0" y="224" font-size="15" fill="#142C37" font-weight="400" text-anchor="start">Marina Lima   ▾</text>
+<text x="1080.0" y="265" font-size="14" fill="#495F69" font-weight="600" text-anchor="start">Data e início</text>
+<rect x="1080.0" y="274" width="344.0" height="44" rx="8" fill="#FFFFFF" stroke="#D5E2DF"/>
+<text x="1093.0" y="302" font-size="15" fill="#142C37" font-weight="400" text-anchor="start">12/08/2026    09:00</text>
+<text x="1080" y="350" font-size="17" fill="#142C37" font-weight="700" text-anchor="start">Serviços em sequência</text>
+<rect x="1080" y="372" width="344" height="94" rx="9" fill="#F3F7F6" stroke="none"/>
+<text x="1096" y="404" font-size="16" fill="#142C37" font-weight="700" text-anchor="start">Corte · Ana Silva</text>
+<text x="1096" y="438" font-size="15" fill="#495F69" font-weight="400" text-anchor="start">09:00 – 09:45     /     R$ 95,00</text>
+<text x="1406" y="404" font-size="14" fill="#006B54" font-weight="700" text-anchor="end">Editar</text>
+<rect x="1080" y="476" width="344" height="94" rx="9" fill="#F3F7F6" stroke="none"/>
+<text x="1096" y="508" font-size="16" fill="#142C37" font-weight="700" text-anchor="start">Escova · Bruno Dias</text>
+<text x="1096" y="542" font-size="15" fill="#495F69" font-weight="400" text-anchor="start">09:45 – 10:15     /     Preço aberto</text>
+<text x="1406" y="508" font-size="14" fill="#006B54" font-weight="700" text-anchor="end">Editar</text>
+<rect x="1080" y="584" width="344" height="44" rx="10" fill="#F3F7F6" stroke="none"/>
+<text x="1252.0" y="612" font-size="15" fill="#006B54" font-weight="700" text-anchor="middle">+ Adicionar serviço</text>
+<rect x="1080" y="636" width="344" height="52" rx="9" fill="#D8F6E6" stroke="none"/>
+<rect x="1080" y="646" width="4" height="32" rx="2" fill="#006B54" stroke="none"/>
+<text x="1094" y="668" font-size="14" fill="#006B54" font-weight="700" text-anchor="start">1 h 15 min</text>
+<text x="1410" y="668" font-size="14" fill="#006B54" font-weight="500" text-anchor="end">R$ 95,00 + valor aberto</text>
+<text x="1080" y="714" font-size="13" fill="#85490A" font-weight="400" text-anchor="start">Escova indisponível. Altere o horário sem perder dados.</text>
+<rect x="1080" y="770" width="110" height="44" rx="10" fill="#F3F7F6" stroke="none"/>
+<text x="1135.0" y="798" font-size="15" fill="#006B54" font-weight="700" text-anchor="middle">Cancelar</text>
+<rect x="1210" y="770" width="214" height="44" rx="9" fill="#D5E2DF" stroke="none"/>
+<text x="1317" y="798" font-size="15" fill="#495F69" font-weight="700" text-anchor="middle">Agendar serviços</text>
+</svg>

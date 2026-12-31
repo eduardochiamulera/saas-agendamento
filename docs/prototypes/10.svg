@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="860" viewBox="0 0 1480 860" font-family="Arial, sans-serif" role="img">
+<title>Dashboard · Computador e celular</title>
+<rect x="0" y="0" width="1480" height="860" rx="0" fill="#DBE7E4" stroke="none"/>
+<text x="24" y="33" font-size="13" fill="#495F69" font-weight="700" text-anchor="start">10    /    COMPUTADOR</text>
+<rect x="24" y="50" width="984" height="790" rx="22" fill="#142C37" stroke="none"/>
+<rect x="226" y="50" width="782" height="790" rx="20" fill="#FFFFFF" stroke="none"/>
+<text x="50" y="107" font-size="25" fill="#D8F6E6" font-weight="700" text-anchor="start">◷  Horário</text>
+<rect x="36" y="158" width="178" height="44" rx="9" fill="#284E53" stroke="none"/>
+<text x="53" y="186" font-size="16" fill="#D8F6E6" font-weight="700" text-anchor="start">Dashboard</text>
+<text x="53" y="241" font-size="16" fill="#FFFFFF" font-weight="400" text-anchor="start">Agenda</text>
+<text x="53" y="296" font-size="16" fill="#FFFFFF" font-weight="400" text-anchor="start">Clientes</text>
+<text x="53" y="351" font-size="16" fill="#FFFFFF" font-weight="400" text-anchor="start">Serviços</text>
+<text x="53" y="406" font-size="16" fill="#FFFFFF" font-weight="400" text-anchor="start">Colaboradores</text>
+<text x="53" y="461" font-size="16" fill="#FFFFFF" font-weight="400" text-anchor="start">Empresa</text>
+<text x="53" y="516" font-size="16" fill="#FFFFFF" font-weight="400" text-anchor="start">Grupos e acessos</text>
+<text x="53" y="571" font-size="16" fill="#FFFFFF" font-weight="400" text-anchor="start">Segurança</text>
+<text x="50" y="790" font-size="15" fill="#D8F6E6" font-weight="600" text-anchor="start">Estúdio Mar  ·  ADM</text>
+<text x="270" y="96" font-size="13" fill="#006B54" font-weight="700" text-anchor="start">ESTÚDIO MAR    /    DASHBOARD</text>
+<text x="270" y="144" font-size="31" fill="#142C37" font-weight="700" text-anchor="start">Dashboard</text>
+<text x="270.0" y="187" font-size="14" fill="#495F69" font-weight="600" text-anchor="start">De</text>
+<rect x="270.0" y="196" width="340.0" height="44" rx="8" fill="#FFFFFF" stroke="#D5E2DF"/>
+<text x="283.0" y="224" font-size="15" fill="#142C37" font-weight="400" text-anchor="start">01/08/2026</text>
+<text x="626.0" y="187" font-size="14" fill="#495F69" font-weight="600" text-anchor="start">Até</text>
+<rect x="626.0" y="196" width="340.0" height="44" rx="8" fill="#FFFFFF" stroke="#D5E2DF"/>
+<text x="639.0" y="224" font-size="15" fill="#142C37" font-weight="400" text-anchor="start">31/08/2026</text>
+<rect x="270" y="260" width="696" height="96" rx="9" fill="#142C37" stroke="none"/>
+<text x="290" y="297" font-size="16" fill="#D8F6E6" font-weight="400" text-anchor="start">Agendamentos em agosto</text>
+<text x="290" y="336" font-size="32" fill="#FFFFFF" font-weight="700" text-anchor="start">128</text>
+<text x="270" y="398" font-size="15" fill="#142C37" font-weight="600" text-anchor="start">Agendado</text>
+<text x="966" y="398" font-size="15" fill="#142C37" font-weight="700" text-anchor="end">30</text>
+<rect x="270" y="410" width="696" height="9" rx="9" fill="#F3F7F6" stroke="none"/>
+<rect x="270" y="410" width="163.125" height="9" rx="9" fill="#006B54" stroke="none"/>
+<text x="270" y="456" font-size="15" fill="#142C37" font-weight="600" text-anchor="start">Confirmado</text>
+<text x="966" y="456" font-size="15" fill="#142C37" font-weight="700" text-anchor="end">24</text>
+<rect x="270" y="468" width="696" height="9" rx="9" fill="#F3F7F6" stroke="none"/>
+<rect x="270" y="468" width="130.5" height="9" rx="9" fill="#006B54" stroke="none"/>
+<text x="270" y="514" font-size="15" fill="#142C37" font-weight="600" text-anchor="start">Concluído</text>
+<text x="966" y="514" font-size="15" fill="#142C37" font-weight="700" text-anchor="end">60</text>
+<rect x="270" y="526" width="696" height="9" rx="9" fill="#F3F7F6" stroke="none"/>
+<rect x="270" y="526" width="326.25" height="9" rx="9" fill="#006B54" stroke="none"/>
+<text x="270" y="572" font-size="15" fill="#142C37" font-weight="600" text-anchor="start">Cancelado</text>
+<text x="966" y="572" font-size="15" fill="#142C37" font-weight="700" text-anchor="end">10</text>
+<rect x="270" y="584" width="696" height="9" rx="9" fill="#F3F7F6" stroke="none"/>
+<rect x="270" y="584" width="54.375" height="9" rx="9" fill="#006B54" stroke="none"/>
+<text x="270" y="630" font-size="15" fill="#142C37" font-weight="600" text-anchor="start">Não compareceu</text>
+<text x="966" y="630" font-size="15" fill="#142C37" font-weight="700" text-anchor="end">4</text>
+<rect x="270" y="642" width="696" height="9" rx="9" fill="#F3F7F6" stroke="none"/>
+<rect x="270" y="642" width="21.75" height="9" rx="9" fill="#006B54" stroke="none"/>
+<rect x="270" y="770" width="110" height="44" rx="10" fill="#F3F7F6" stroke="none"/>
+<text x="325.0" y="798" font-size="15" fill="#006B54" font-weight="700" text-anchor="middle">Cancelar</text>
+<rect x="752" y="770" width="214" height="44" rx="10" fill="#006B54" stroke="none"/>
+<text x="859.0" y="798" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Aplicar período</text>
+<text x="1056" y="33" font-size="13" fill="#495F69" font-weight="700" text-anchor="start">CELULAR   /   392 PX</text>
+<rect x="1056" y="50" width="392" height="790" rx="24" fill="#FFFFFF" stroke="none"/>
+<text x="1080" y="93" font-size="20" fill="#006B54" font-weight="700" text-anchor="start">☰    Horário</text>
+<text x="1424" y="93" font-size="14" fill="#495F69" font-weight="600" text-anchor="end">Estúdio Mar</text>
+<text x="1080" y="144" font-size="25" fill="#142C37" font-weight="700" text-anchor="start">Dashboard</text>
+<text x="1080.0" y="187" font-size="14" fill="#495F69" font-weight="600" text-anchor="start">De</text>
+<rect x="1080.0" y="196" width="344.0" height="44" rx="8" fill="#FFFFFF" stroke="#D5E2DF"/>
+<text x="1093.0" y="224" font-size="15" fill="#142C37" font-weight="400" text-anchor="start">01/08/2026</text>
+<text x="1080.0" y="265" font-size="14" fill="#495F69" font-weight="600" text-anchor="start">Até</text>
+<rect x="1080.0" y="274" width="344.0" height="44" rx="8" fill="#FFFFFF" stroke="#D5E2DF"/>
+<text x="1093.0" y="302" font-size="15" fill="#142C37" font-weight="400" text-anchor="start">31/08/2026</text>
+<rect x="1080" y="338" width="344" height="96" rx="9" fill="#142C37" stroke="none"/>
+<text x="1100" y="375" font-size="16" fill="#D8F6E6" font-weight="400" text-anchor="start">Agendamentos em agosto</text>
+<text x="1100" y="414" font-size="32" fill="#FFFFFF" font-weight="700" text-anchor="start">128</text>
+<text x="1080" y="476" font-size="15" fill="#142C37" font-weight="600" text-anchor="start">Agendado</text>
+<text x="1424" y="476" font-size="15" fill="#142C37" font-weight="700" text-anchor="end">30</text>
+<rect x="1080" y="488" width="344" height="9" rx="9" fill="#F3F7F6" stroke="none"/>
+<rect x="1080" y="488" width="80.625" height="9" rx="9" fill="#006B54" stroke="none"/>
+<text x="1080" y="534" font-size="15" fill="#142C37" font-weight="600" text-anchor="start">Confirmado</text>
+<text x="1424" y="534" font-size="15" fill="#142C37" font-weight="700" text-anchor="end">24</text>
+<rect x="1080" y="546" width="344" height="9" rx="9" fill="#F3F7F6" stroke="none"/>
+<rect x="1080" y="546" width="64.5" height="9" rx="9" fill="#006B54" stroke="none"/>
+<text x="1080" y="592" font-size="15" fill="#142C37" font-weight="600" text-anchor="start">Concluído</text>
+<text x="1424" y="592" font-size="15" fill="#142C37" font-weight="700" text-anchor="end">60</text>
+<rect x="1080" y="604" width="344" height="9" rx="9" fill="#F3F7F6" stroke="none"/>
+<rect x="1080" y="604" width="161.25" height="9" rx="9" fill="#006B54" stroke="none"/>
+<text x="1080" y="650" font-size="15" fill="#142C37" font-weight="600" text-anchor="start">Cancelado</text>
+<text x="1424" y="650" font-size="15" fill="#142C37" font-weight="700" text-anchor="end">10</text>
+<rect x="1080" y="662" width="344" height="9" rx="9" fill="#F3F7F6" stroke="none"/>
+<rect x="1080" y="662" width="26.875" height="9" rx="9" fill="#006B54" stroke="none"/>
+<text x="1080" y="708" font-size="15" fill="#142C37" font-weight="600" text-anchor="start">Não compareceu</text>
+<text x="1424" y="708" font-size="15" fill="#142C37" font-weight="700" text-anchor="end">4</text>
+<rect x="1080" y="720" width="344" height="9" rx="9" fill="#F3F7F6" stroke="none"/>
+<rect x="1080" y="720" width="10.75" height="9" rx="9" fill="#006B54" stroke="none"/>
+<rect x="1080" y="770" width="110" height="44" rx="10" fill="#F3F7F6" stroke="none"/>
+<text x="1135.0" y="798" font-size="15" fill="#006B54" font-weight="700" text-anchor="middle">Cancelar</text>
+<rect x="1210" y="770" width="214" height="44" rx="10" fill="#006B54" stroke="none"/>
+<text x="1317.0" y="798" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Aplicar período</text>
+</svg>

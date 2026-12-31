@@ -1,0 +1,13 @@
+<main>
+  <header><span aria-hidden="true">◷</span> Horário</header>
+  <h1>Acesso técnico</h1>
+  <p>Use as credenciais de QA para verificar a conexão deste ambiente com o banco de dados.</p>
+  <form (submit)="check($event)">
+    <label>Usuário<input name="user" required autocomplete="username" /></label>
+    <label
+      >Senha<input type="password" name="password" required autocomplete="current-password"
+    /></label>
+    <button [disabled]="pending()">{{ pending() ? 'Verificando…' : 'Verificar conexão' }}</button>
+  </form>
+  <p role="status">{{ status() }}</p>
+</main>

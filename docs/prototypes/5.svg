@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="860" viewBox="0 0 1480 860" font-family="Arial, sans-serif" role="img">
+<title>Permissões do grupo · Computador e celular</title>
+<rect x="0" y="0" width="1480" height="860" rx="0" fill="#DBE7E4" stroke="none"/>
+<text x="24" y="33" font-size="13" fill="#495F69" font-weight="700" text-anchor="start">05    /    COMPUTADOR</text>
+<rect x="24" y="50" width="984" height="790" rx="22" fill="#142C37" stroke="none"/>
+<rect x="226" y="50" width="782" height="790" rx="20" fill="#FFFFFF" stroke="none"/>
+<text x="50" y="107" font-size="25" fill="#D8F6E6" font-weight="700" text-anchor="start">◷  Horário</text>
+<text x="53" y="186" font-size="16" fill="#FFFFFF" font-weight="400" text-anchor="start">Dashboard</text>
+<text x="53" y="241" font-size="16" fill="#FFFFFF" font-weight="400" text-anchor="start">Agenda</text>
+<text x="53" y="296" font-size="16" fill="#FFFFFF" font-weight="400" text-anchor="start">Clientes</text>
+<text x="53" y="351" font-size="16" fill="#FFFFFF" font-weight="400" text-anchor="start">Serviços</text>
+<text x="53" y="406" font-size="16" fill="#FFFFFF" font-weight="400" text-anchor="start">Colaboradores</text>
+<text x="53" y="461" font-size="16" fill="#FFFFFF" font-weight="400" text-anchor="start">Empresa</text>
+<rect x="36" y="488" width="178" height="44" rx="9" fill="#284E53" stroke="none"/>
+<text x="53" y="516" font-size="16" fill="#D8F6E6" font-weight="700" text-anchor="start">Grupos e acessos</text>
+<text x="53" y="571" font-size="16" fill="#FFFFFF" font-weight="400" text-anchor="start">Segurança</text>
+<text x="50" y="790" font-size="15" fill="#D8F6E6" font-weight="600" text-anchor="start">Estúdio Mar  ·  ADM</text>
+<text x="270" y="96" font-size="13" fill="#006B54" font-weight="700" text-anchor="start">ESTÚDIO MAR    /    GRUPOS E ACESSOS</text>
+<text x="270" y="144" font-size="31" fill="#142C37" font-weight="700" text-anchor="start">Permissões do grupo</text>
+<text x="270" y="187" font-size="14" fill="#495F69" font-weight="600" text-anchor="start">Grupo</text>
+<rect x="270" y="196" width="696" height="44" rx="8" fill="#FFFFFF" stroke="#D5E2DF"/>
+<text x="283" y="224" font-size="15" fill="#142C37" font-weight="400" text-anchor="start">Atendimento   ▾</text>
+<text x="270" y="288" font-size="17" fill="#142C37" font-weight="700" text-anchor="start">Acesso por módulo</text>
+<text x="826" y="330" font-size="14" fill="#495F69" font-weight="600" text-anchor="middle">Leitura</text>
+<text x="920" y="330" font-size="14" fill="#495F69" font-weight="600" text-anchor="middle">Escrita</text>
+<rect x="270" y="348" width="696" height="52" rx="9" fill="#F3F7F6" stroke="none"/>
+<text x="284" y="381" font-size="15" fill="#142C37" font-weight="600" text-anchor="start">Clientes</text>
+<rect x="792" y="352" width="68" height="44" rx="10" fill="#006B54" stroke="none"/>
+<text x="826.0" y="380" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Sim</text>
+<rect x="886" y="352" width="68" height="44" rx="10" fill="#006B54" stroke="none"/>
+<text x="920.0" y="380" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Sim</text>
+<rect x="270" y="406" width="696" height="52" rx="9" fill="#F3F7F6" stroke="none"/>
+<text x="284" y="439" font-size="15" fill="#142C37" font-weight="600" text-anchor="start">Serviços</text>
+<rect x="792" y="410" width="68" height="44" rx="10" fill="#006B54" stroke="none"/>
+<text x="826.0" y="438" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Sim</text>
+<rect x="886" y="410" width="68" height="44" rx="10" fill="#F3F7F6" stroke="none"/>
+<text x="920.0" y="438" font-size="15" fill="#006B54" font-weight="700" text-anchor="middle">Não</text>
+<rect x="270" y="464" width="696" height="52" rx="9" fill="#F3F7F6" stroke="none"/>
+<text x="284" y="497" font-size="15" fill="#142C37" font-weight="600" text-anchor="start">Agenda</text>
+<rect x="792" y="468" width="68" height="44" rx="10" fill="#006B54" stroke="none"/>
+<text x="826.0" y="496" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Sim</text>
+<rect x="886" y="468" width="68" height="44" rx="10" fill="#006B54" stroke="none"/>
+<text x="920.0" y="496" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Sim</text>
+<text x="270" y="571" font-size="14" fill="#495F69" font-weight="600" text-anchor="start">Usuários associados</text>
+<rect x="270" y="580" width="696" height="44" rx="8" fill="#FFFFFF" stroke="#D5E2DF"/>
+<text x="283" y="608" font-size="15" fill="#142C37" font-weight="400" text-anchor="start">Ana Silva  ×     Bruno Dias  ×</text>
+<rect x="270" y="640" width="696" height="44" rx="10" fill="#F3F7F6" stroke="none"/>
+<text x="618.0" y="668" font-size="15" fill="#006B54" font-weight="700" text-anchor="middle">+ Criar grupo</text>
+<text x="270" y="720" font-size="15" fill="#495F69" font-weight="400" text-anchor="start">ADM tem todas as permissões.</text>
+<rect x="270" y="770" width="110" height="44" rx="10" fill="#F3F7F6" stroke="none"/>
+<text x="325.0" y="798" font-size="15" fill="#006B54" font-weight="700" text-anchor="middle">Cancelar</text>
+<rect x="752" y="770" width="214" height="44" rx="10" fill="#006B54" stroke="none"/>
+<text x="859.0" y="798" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Salvar permissões</text>
+<text x="1056" y="33" font-size="13" fill="#495F69" font-weight="700" text-anchor="start">CELULAR   /   392 PX</text>
+<rect x="1056" y="50" width="392" height="790" rx="24" fill="#FFFFFF" stroke="none"/>
+<text x="1080" y="93" font-size="20" fill="#006B54" font-weight="700" text-anchor="start">☰    Horário</text>
+<text x="1424" y="93" font-size="14" fill="#495F69" font-weight="600" text-anchor="end">Estúdio Mar</text>
+<text x="1080" y="144" font-size="25" fill="#142C37" font-weight="700" text-anchor="start">Permissões do grupo</text>
+<text x="1080" y="187" font-size="14" fill="#495F69" font-weight="600" text-anchor="start">Grupo</text>
+<rect x="1080" y="196" width="344" height="44" rx="8" fill="#FFFFFF" stroke="#D5E2DF"/>
+<text x="1093" y="224" font-size="15" fill="#142C37" font-weight="400" text-anchor="start">Atendimento   ▾</text>
+<text x="1080" y="288" font-size="17" fill="#142C37" font-weight="700" text-anchor="start">Acesso por módulo</text>
+<text x="1284" y="330" font-size="14" fill="#495F69" font-weight="600" text-anchor="middle">Leitura</text>
+<text x="1378" y="330" font-size="14" fill="#495F69" font-weight="600" text-anchor="middle">Escrita</text>
+<rect x="1080" y="348" width="344" height="52" rx="9" fill="#F3F7F6" stroke="none"/>
+<text x="1094" y="381" font-size="15" fill="#142C37" font-weight="600" text-anchor="start">Clientes</text>
+<rect x="1250" y="352" width="68" height="44" rx="10" fill="#006B54" stroke="none"/>
+<text x="1284.0" y="380" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Sim</text>
+<rect x="1344" y="352" width="68" height="44" rx="10" fill="#006B54" stroke="none"/>
+<text x="1378.0" y="380" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Sim</text>
+<rect x="1080" y="406" width="344" height="52" rx="9" fill="#F3F7F6" stroke="none"/>
+<text x="1094" y="439" font-size="15" fill="#142C37" font-weight="600" text-anchor="start">Serviços</text>
+<rect x="1250" y="410" width="68" height="44" rx="10" fill="#006B54" stroke="none"/>
+<text x="1284.0" y="438" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Sim</text>
+<rect x="1344" y="410" width="68" height="44" rx="10" fill="#F3F7F6" stroke="none"/>
+<text x="1378.0" y="438" font-size="15" fill="#006B54" font-weight="700" text-anchor="middle">Não</text>
+<rect x="1080" y="464" width="344" height="52" rx="9" fill="#F3F7F6" stroke="none"/>
+<text x="1094" y="497" font-size="15" fill="#142C37" font-weight="600" text-anchor="start">Agenda</text>
+<rect x="1250" y="468" width="68" height="44" rx="10" fill="#006B54" stroke="none"/>
+<text x="1284.0" y="496" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Sim</text>
+<rect x="1344" y="468" width="68" height="44" rx="10" fill="#006B54" stroke="none"/>
+<text x="1378.0" y="496" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Sim</text>
+<text x="1080" y="571" font-size="14" fill="#495F69" font-weight="600" text-anchor="start">Usuários associados</text>
+<rect x="1080" y="580" width="344" height="44" rx="8" fill="#FFFFFF" stroke="#D5E2DF"/>
+<text x="1093" y="608" font-size="15" fill="#142C37" font-weight="400" text-anchor="start">Ana Silva  ×     Bruno Dias  ×</text>
+<rect x="1080" y="640" width="344" height="44" rx="10" fill="#F3F7F6" stroke="none"/>
+<text x="1252.0" y="668" font-size="15" fill="#006B54" font-weight="700" text-anchor="middle">+ Criar grupo</text>
+<text x="1080" y="720" font-size="15" fill="#495F69" font-weight="400" text-anchor="start">ADM tem todas as permissões.</text>
+<rect x="1080" y="770" width="110" height="44" rx="10" fill="#F3F7F6" stroke="none"/>
+<text x="1135.0" y="798" font-size="15" fill="#006B54" font-weight="700" text-anchor="middle">Cancelar</text>
+<rect x="1210" y="770" width="214" height="44" rx="10" fill="#006B54" stroke="none"/>
+<text x="1317.0" y="798" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Salvar permissões</text>
+</svg>

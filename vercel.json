@@ -1,0 +1,11 @@
+{
+  "outputDirectory": "dist/agenda/browser",
+  "git": {
+    "deploymentEnabled": {
+      "main": false
+    }
+  },
+  "regions": [
+    "gru1"
+  ]
+}
