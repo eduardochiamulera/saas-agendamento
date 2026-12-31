@@ -1,59 +1,13 @@
-# Agenda
+# Horário · SaaS de agendamento
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.34.
+Angular 21 e Vercel Functions em TypeScript. Use Node 24 e npm ci. Execute npm run check, npm test -- --watch=false e npm run build. npm start serve apenas a interface. Use vercel dev para a API com credenciais locais descartáveis.
 
-## Development server
+[Memória](docs/memoria.md) · [Protótipos](docs/prototypes/README.md) · [Fluxo de revisão](AGENTS.md)
 
-To start a local development server, run:
+## Infraestrutura
 
-```bash
-ng serve
-```
+Dois projetos Neon em São Paulo. Cada integração fornece DATABASE_URL para um único ambiente. Execute docs/preview.sql apenas em agenda-preview e docs/production.sql apenas em agenda-production. O marcador não é sobrescrito ao repetir o script. Confira a saída antes de liberar.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+POST /api/qa recebe JSON com user e password. Os segredos sensíveis QA_USER e QA_PASSWORD são independentes. A conta técnica só verifica o ambiente. Não dá acesso aos dados de clientes ou sessão administrativa. Para rotacionar, gerar novos valores aleatórios, atualizar o ambiente correspondente na Vercel e no cofre do executor de QA e refazer o deploy. Nunca exportar para Angular. A proteção adicional do preview exige acesso da equipe Vercel.
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+A main tem deploy Git automático desligado no vercel.json. Os critérios de aprovação em AGENTS.md são processuais. Exigir proteção da branch e restringir publicação manual na plataforma antes de liberar para operação.

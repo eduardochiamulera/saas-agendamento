@@ -1,0 +1,20 @@
+name: Validação
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: git diff --name-only "origin/$GITHUB_BASE_REF"...HEAD | grep -Fx docs/memoria.md
+      - run: npm ci
+      - run: npm run check
+      - run: npm test -- --watch=false
+      - run: npm run build
