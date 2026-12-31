@@ -33,3 +33,11 @@ BEGIN
   RAISE EXCEPTION 'orphan shift';
  EXCEPTION WHEN check_violation THEN NULL; END;
 END $$;
+SET ROLE agenda_app;
+DO $$
+BEGIN
+ IF EXISTS(SELECT FROM employees) THEN RAISE EXCEPTION 'access without tenant'; END IF;
+ PERFORM set_config('app.account_id',gen_random_uuid()::text,true);
+ IF EXISTS(SELECT FROM employees) THEN RAISE EXCEPTION 'tenant leak'; END IF;
+END $$;
+RESET ROLE;
