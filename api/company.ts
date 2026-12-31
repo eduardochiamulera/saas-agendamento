@@ -30,6 +30,7 @@ async function handle(req: Request) {
     const db = await pool.connect();
     try {
       await db.query('BEGIN');
+      await db.query('SET LOCAL ROLE agenda_app');
       await db.query("SELECT set_config('app.account_id',$1,true)", [id]);
       if (data) await db.query('SELECT id FROM accounts WHERE id=$1 FOR UPDATE', [id]);
       const {
@@ -81,6 +82,11 @@ email=excluded.email, phone=excluded.phone, timezone=excluded.timezone, version=
       return reply(200, { version: data.version + 1 });
     } catch (error) {
       await db.query('ROLLBACK');
+      if ((error as { code?: string }).code === '23514')
+        return reply(409, {
+          error:
+            'O expediente conflita com a disponibilidade dos colaboradores. Revise as escalas.',
+        });
       if ((error as { code?: string }).code === '23P01')
         return reply(409, { error: 'Conflito de horários. Revise a agenda antes de salvar.' });
       throw error;

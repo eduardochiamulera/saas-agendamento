@@ -18,4 +18,6 @@ ALTER TABLE opening_hours ENABLE ROW LEVEL SECURITY;
 ALTER TABLE opening_hours FORCE ROW LEVEL SECURITY;
 CREATE POLICY company_scope ON companies USING (account_id=nullif(current_setting('app.account_id',true),'')::uuid);
 CREATE POLICY hours_scope ON opening_hours USING (account_id=nullif(current_setting('app.account_id',true),'')::uuid);
+GRANT SELECT,INSERT,UPDATE ON companies TO agenda_app;
+GRANT SELECT,INSERT,DELETE ON opening_hours TO agenda_app;
 COMMIT;

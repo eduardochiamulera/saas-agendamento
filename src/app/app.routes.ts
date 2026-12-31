@@ -1,5 +1,4 @@
 import { Routes } from '@angular/router';
-
 export const routes: Routes = [
   { path: 'entrar', loadComponent: () => import('./auth-page').then((m) => m.AuthPage) },
   {
@@ -15,4 +14,5 @@ export const routes: Routes = [
     ],
     loadComponent: () => import('./access-page').then((m) => m.AccessPage),
   },
+  { path: 'empresa', loadComponent: () => import('./company').then((m) => m.CompanyPage) },
 ];

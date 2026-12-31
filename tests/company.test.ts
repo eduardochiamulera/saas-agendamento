@@ -43,7 +43,34 @@ it('ignores client account and rolls back stale writes under account lock', asyn
     }),
   );
   expect(result.status).toBe(409);
-  expect(query).toHaveBeenNthCalledWith(3, expect.stringContaining('FOR UPDATE'), ['account-a']);
+  expect(query).toHaveBeenNthCalledWith(4, expect.stringContaining('FOR UPDATE'), ['account-a']);
   expect(query).toHaveBeenLastCalledWith('ROLLBACK');
   expect(JSON.stringify(query.mock.calls)).not.toContain('other');
+});
+it('preserva o expediente se a escala conflitar no commit', async () => {
+  vi.stubEnv('DATABASE_URL', 'mock');
+  vi.mocked(session).mockResolvedValue(admin);
+  query.mockImplementation(async (sql: string) => {
+    if (sql === 'COMMIT') throw { code: '23514' };
+    return { rows: [] };
+  });
+  const body = {
+    cnpj: '04.252.011/0001-10',
+    phone: '11999991111',
+    email: 'a@example.org',
+    legalName: 'Teste',
+    version: 0,
+    timezone: 'America/Sao_Paulo',
+    days: Array(7).fill([]),
+  };
+  const result = await PUT(
+    new Request(url, {
+      method: 'PUT',
+      headers: { origin: 'https://example.org' },
+      body: JSON.stringify(body),
+    }),
+  );
+  expect(result.status).toBe(409);
+  expect(query).toHaveBeenLastCalledWith('ROLLBACK');
+  vi.unstubAllEnvs();
 });
