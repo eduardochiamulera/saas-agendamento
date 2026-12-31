@@ -1,0 +1,83 @@
+<main>
+  <a href="#/">← Início</a>
+  <h1>Serviços</h1>
+  @if (data(); as d) {
+    @if (d.list) {
+      @for (s of d.services; track s.id) {
+        <section>
+          <b>{{ s.description }}</b> · {{ s.durationMin }} min ·
+          {{
+            s.priceCents === null
+              ? 'Preço em aberto'
+              : 'R$ ' + (s.priceCents / 100).toFixed(2).replace('.', ',')
+          }}
+          · {{ s.assignment === 'any' ? 'Equipe inteira' : 'Equipe específica' }}
+          @if (d.write) {
+            <button [disabled]="busy()" (click)="select(s)">Editar</button>
+          }
+        </section>
+      } @empty {
+        <p>Nenhum serviço cadastrado.</p>
+      }
+    }
+    @if (d.write) {
+      <form ngNoForm (submit)="save($event)">
+        <fieldset [disabled]="busy()">
+          <legend>{{ item.id ? 'Editar serviço' : 'Novo serviço' }}</legend>
+          <label>Descrição<input [(ngModel)]="item.description" maxlength="240" required /></label>
+          <div>
+            <label>Horas<input type="number" min="0" required [(ngModel)]="hours" /></label>
+            <label
+              >Minutos<input type="number" required min="0" max="59" [(ngModel)]="minutes"
+            /></label>
+          </div>
+          <label
+            >Cobrança
+            <select [(ngModel)]="item.billing">
+              <option value="open">Aberta</option>
+              <option value="fixed">Fixa</option>
+            </select></label
+          >
+          @if (item.billing === 'fixed') {
+            <label
+              >Preço (R$)<input
+                required
+                pattern="[0-9]+([,.][0-9]{1,2})?"
+                inputmode="decimal"
+                placeholder="0,00"
+                [(ngModel)]="price"
+            /></label>
+          }
+          <label
+            >Profissionais
+            <select [(ngModel)]="item.assignment">
+              <option value="any">Qualquer colaborador</option>
+              <option value="specific">Escolher equipe</option>
+            </select></label
+          >
+          @if (item.assignment === 'specific') {
+            @for (e of d.team; track e.id) {
+              <label
+                ><input
+                  type="checkbox"
+                  [checked]="item.employees.includes(e.id)"
+                  (change)="toggle(e.id, $any($event.target).checked)"
+                />{{ e.name }}</label
+              >
+            } @empty {
+              <p>Nenhum profissional ativo.</p>
+            }
+          }
+          <button class="save">Salvar serviço</button>
+          @if (item.id) {
+            <button type="button" (click)="select()">Cancelar edição</button>
+          }
+        </fieldset>
+      </form>
+    }
+  }
+  <p role="status">{{ message() }}</p>
+  @if (!data() && message()) {
+    <button (click)="load()">Tentar novamente</button>
+  }
+</main>
