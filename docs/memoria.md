@@ -9,7 +9,7 @@ Cada linha liga a issue à posição correspondente nos arrays de [critérios](b
 - [#3 Cadastrar colaboradores e disponibilidade semanal](https://github.com/eduardochiamulera/saas-agendamento/issues/3) · [telas](prototypes/2.svg) · pendente
 - [#4 Definir duração, preço e equipe de cada serviço](https://github.com/eduardochiamulera/saas-agendamento/issues/4) · [telas](prototypes/3.svg) · pendente
 - [#5 Cadastrar e editar clientes com validação por conta](https://github.com/eduardochiamulera/saas-agendamento/issues/5) · [telas](prototypes/4.svg) · pendente
-- [#6 Gerenciar grupos, usuários e permissões por conta](https://github.com/eduardochiamulera/saas-agendamento/issues/6) · [telas](prototypes/5.svg) · pendente
+- [#6 Gerenciar grupos, usuários e permissões por conta](https://github.com/eduardochiamulera/saas-agendamento/issues/6) · [telas](prototypes/5.svg) · dev1 · PR em revisão · integração #7 pendente
 - [#7 Ativar o primeiro administrador, entrar e recuperar senha sem e-mail](https://github.com/eduardochiamulera/saas-agendamento/issues/7) · [telas](prototypes/6.svg) · dev1 · PR em revisão · depende de #6
 - [#8 Consultar agenda por mês, semana, dia e colaborador](https://github.com/eduardochiamulera/saas-agendamento/issues/8) · [telas](prototypes/7.svg) · pendente
 - [#9 Bloquear períodos de um colaborador ou da empresa](https://github.com/eduardochiamulera/saas-agendamento/issues/9) · [telas](prototypes/8.svg) · pendente
@@ -31,3 +31,10 @@ Após revisão, a redefinição só ativa usuários pendentes sem hash anterior 
 No deploy kutwo48to o banco identificado como preview não tinha accounts, auth_limits nem agenda_app. Aplicadas as migrações 006-access (PR #16 bb4473c) e 007-auth em agenda-preview, com verificação do marcador qa_environment, bloqueio de transação e registro único em preview_migrations. Produção não foi alterada.
 
 Para repetir no preview integrado, gerar SQL com `node scripts/preview-auth.mjs` e executar via conexão administrativa privada de preview com psql e ON_ERROR_STOP=1. Na branch isolada passar como primeiro argumento o arquivo db/access.sql da revisão bb4473c. O gerador exige scripts transacionais confiáveis do projeto. Não reutilizar nomes de migrações modificadas. Teste local no PGlite confirmou rejeição do marcador de produção e duas execuções em preview sem duplicação. Solicitar novo aceite do QA após deploy.
+
+### #6 · dev1 · [branch](https://github.com/eduardochiamulera/saas-agendamento/tree/task/6)
+Aplicar db/access.sql primeiro, como proprietário em banco isolado. A role agenda_app sem BYPASSRLS é ativada em cada transação de negócio. Bootstrap privado cria conta, primeiro usuário e ADM atomicamente. ADM é identificado por atributo de sistema e recebe implicitamente o catálogo inteiro. Mutações bloqueiam a linha de conta antes de consultar concessões e deixam trilha de auditoria. A validação diferida permite substituir associações na mesma transação sem perder o último ADM. Cadastros novos aguardam ativação pela #7. A tela #/acessos separa grupos e usuários em colunas que empilham no celular. A guarda recusa navegação sem ADM.
+
+Testes locais de autorização e revogação, migração e tests/access.sql em PostgreSQL embarcado (PGlite) com duas contas sintéticas e rollback. Para a corrida real executar node tests/admin-race.mjs com TEST_DATABASE_URL de base descartável já migrada. Cria uma conta sintética nessa base. Pendentes provisionamento em preview, disputa entre duas conexões, substituição do adaptador fechado server/session.ts pela #7, revisão dev e arquitetura e aceite independente no PC e celular.
+
+Sessão integrada na base 1004501 com acesso por #/entrar. Os testes de integração usam migrações das dependências. Renovar revisão e QA para o novo SHA.
