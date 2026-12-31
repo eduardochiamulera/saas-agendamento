@@ -31,3 +31,11 @@ BEGIN
  IF FOUND THEN RAISE EXCEPTION 'stale write'; END IF;
  DELETE FROM service_employees;
 END $$;
+SET ROLE agenda_app;
+DO $$
+BEGIN
+ IF EXISTS(SELECT FROM services) THEN RAISE EXCEPTION 'access without tenant'; END IF;
+ PERFORM set_config('app.account_id',gen_random_uuid()::text,true);
+ IF EXISTS(SELECT FROM services) THEN RAISE EXCEPTION 'tenant leak'; END IF;
+END $$;
+RESET ROLE;
