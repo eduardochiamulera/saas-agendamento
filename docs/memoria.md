@@ -14,7 +14,7 @@ Cada linha liga a issue à posição correspondente nos arrays de [critérios](b
 - [#8 Consultar agenda por mês, semana, dia e colaborador](https://github.com/eduardochiamulera/saas-agendamento/issues/8) · [telas](prototypes/7.svg) · pendente
 - [#9 Bloquear períodos de um colaborador ou da empresa](https://github.com/eduardochiamulera/saas-agendamento/issues/9) · [telas](prototypes/8.svg) · pendente
 - [#10 Agendar vários serviços com um ou mais colaboradores](https://github.com/eduardochiamulera/saas-agendamento/issues/10) · [telas](prototypes/9.svg) · pendente
-- [#11 Mostrar total de agendamentos por status no dashboard](https://github.com/eduardochiamulera/saas-agendamento/issues/11) · [telas](prototypes/10.svg) · pendente
+- [#11 Mostrar total de agendamentos por status no dashboard](https://github.com/eduardochiamulera/saas-agendamento/issues/11) · [telas](prototypes/10.svg) · dev1 · PR em revisão
 
 ### Verificação da #1
 Marcadores confirmados por SQL nos dois projetos. Corrigido erro de carregamento da função no preview com ESM explícito, Node 24 e região gru1.
@@ -31,3 +31,9 @@ Após revisão, a redefinição só ativa usuários pendentes sem hash anterior 
 No deploy kutwo48to o banco identificado como preview não tinha accounts, auth_limits nem agenda_app. Aplicadas as migrações 006-access (PR #16 bb4473c) e 007-auth em agenda-preview, com verificação do marcador qa_environment, bloqueio de transação e registro único em preview_migrations. Produção não foi alterada.
 
 Para repetir no preview integrado, gerar SQL com `node scripts/preview-auth.mjs` e executar via conexão administrativa privada de preview com psql e ON_ERROR_STOP=1. Na branch isolada passar como primeiro argumento o arquivo db/access.sql da revisão bb4473c. O gerador exige scripts transacionais confiáveis do projeto. Não reutilizar nomes de migrações modificadas. Teste local no PGlite confirmou rejeição do marcador de produção e duas execuções em preview sem duplicação. Solicitar novo aceite do QA após deploy.
+
+### #11 · dev1 · [branch](https://github.com/eduardochiamulera/saas-agendamento/tree/task/11)
+GET /api/dashboard exige leitura de Agenda e usa role agenda_app com escopo por conta. A consulta inclui as duas datas civis, desde meia-noite local inicial até antes de meia-noite do dia posterior ao fim. Consulta appointments pelo índice criado em #8 sem juntar etapas ou bloqueios. Somente agregados, período e fuso são retornados. A rota #/dashboard oferece seleção de datas, retorno ao mês atual e distribuição textual com barras complementares. Erro não é representado por zeros.
+Testes de calendário, acesso negado e integração PostgreSQL embarcado via tests/dashboard-db.test.ts com PGlite 0.6.4 e btree_gist após migrações das dependências. Cenários de virada de ano em São Paulo e Manaus, três etapas por visita, bloqueios, duas contas e período vazio. Aguardando integração das rotas, revisão dev e arquitetura e QA independente em PC e celular no preview.
+
+Sessão integrada na base 1004501 com acesso por #/entrar. Os testes de integração usam migrações das dependências. Renovar revisão e QA para o novo SHA.
