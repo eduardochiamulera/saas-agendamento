@@ -5,7 +5,7 @@ Decisão inicial com revisão do dev2. Angular standalone e Functions TypeScript
 
 ## Refinamento
 Cada linha liga a issue à posição correspondente nos arrays de [critérios](backlog.json) e [design técnico](design.json). O PO e arquiteto aprovaram os protótipos estáticos e os dois devs revisaram a arquitetura. Nome provisório. [Decisões de interface](prototypes/README.md).
-- [#2 Configurar empresa, fuso e expediente semanal](https://github.com/eduardochiamulera/saas-agendamento/issues/2) · [telas](prototypes/1.svg) · pendente
+- [#2 Configurar empresa, fuso e expediente semanal](https://github.com/eduardochiamulera/saas-agendamento/issues/2) · [telas](prototypes/1.svg) · dev1 · PR em revisão
 - [#3 Cadastrar colaboradores e disponibilidade semanal](https://github.com/eduardochiamulera/saas-agendamento/issues/3) · [telas](prototypes/2.svg) · pendente
 - [#4 Definir duração, preço e equipe de cada serviço](https://github.com/eduardochiamulera/saas-agendamento/issues/4) · [telas](prototypes/3.svg) · pendente
 - [#5 Cadastrar e editar clientes com validação por conta](https://github.com/eduardochiamulera/saas-agendamento/issues/5) · [telas](prototypes/4.svg) · pendente
@@ -37,6 +37,13 @@ Aplicar db/access.sql primeiro, como proprietário em banco isolado. A role agen
 
 Testes locais de autorização e revogação, migração e tests/access.sql em PostgreSQL embarcado (PGlite) com duas contas sintéticas e rollback. Para a corrida real executar node tests/admin-race.mjs com TEST_DATABASE_URL de base descartável já migrada. Cria uma conta sintética nessa base. Pendentes provisionamento em preview, disputa entre duas conexões, substituição do adaptador fechado server/session.ts pela #7, revisão dev e arquitetura e aceite independente no PC e celular.
 
-Sessão integrada na base 1004501 com acesso por #/entrar. Os testes de integração usam migrações das dependências. Renovar revisão e QA para o novo SHA.
+Sessão e grupos integrados na base e5eaeed com acesso por #/entrar. Os testes de integração usam migrações das dependências. Renovar revisão e QA para o novo SHA.
 
 Ordem obrigatória de migração no release. Aplicar primeiro 006-access (db/access.sql deste PR #16), depois 007-auth (db/auth.sql do PR #17). A ordem lógica das migrações independe da base Git. O script de preview usa os dois arquivos e a tabela preview_migrations.
+
+### #2 · dev1 · [branch](https://github.com/eduardochiamulera/saas-agendamento/tree/task/2)
+A rota #/empresa usa faixas locais por dia, grade responsiva e campos HH:mm para aceitar 24:00 no término. Os campos só aparecem após autorização da API. O adaptador server/company-access.ts usa a sessão de #7 e exige ADM. Aplicar db/company.sql após accounts(id uuid) de #6 com role de aplicação sem BYPASSRLS. A API vincula app.account_id à transação e bloqueia a conta antes de validar versão e substituir faixas. #3, #9 e #10 devem incluir validações diferidas contra escala, bloqueios e reservas futuras na troca do expediente e do fuso, retornando 23P01.
+Build, tipos e testes locais de validação, autorização, isolamento e versão com banco simulado. Pendentes corrida real em duas conexões, QA PC/celular com ADM e sem acesso, revisão dev e arquitetura. Não liberar antes da integração.
+Revisão dev2. A transação assume agenda_app e responde 409 após rollback quando o trigger de escala da #3 retorna 23514. Teste simula falha no commit.
+
+Sessão e grupos integrados na base e5eaeed com acesso por #/entrar. Os testes de integração usam migrações das dependências. Renovar revisão e QA para o novo SHA.

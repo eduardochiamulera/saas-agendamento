@@ -14,4 +14,5 @@ export const routes: Routes = [
     ],
     loadComponent: () => import('./access-page').then((m) => m.AccessPage),
   },
+  { path: 'empresa', loadComponent: () => import('./company').then((m) => m.CompanyPage) },
 ];
