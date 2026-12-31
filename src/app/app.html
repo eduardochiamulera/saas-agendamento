@@ -1,10 +1,8 @@
-<router-outlet #outlet="outlet" />
-@if (!outlet.isActivated) {
+<router-outlet #route="outlet" />
+@if (!route.isActivated) {
+  <a href="#/clientes">Clientes</a>
   <main>
     <header><span aria-hidden="true">◷</span> Horário</header>
-    <a href="#/entrar">Acessar minha conta</a>
-    <a href="#/colaboradores">Colaboradores</a>
-    <a href="#/servicos">Serviços</a>
     <h1>Acesso técnico</h1>
     <p>Use as credenciais de QA para verificar a conexão deste ambiente com o banco de dados.</p>
     <form (submit)="check($event)">
