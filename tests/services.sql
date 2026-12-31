@@ -1,4 +1,5 @@
 -- Somente em banco vazio descartável via psql -v ON_ERROR_STOP=1 -f tests/services.sql
+CREATE ROLE agenda_app;
 CREATE TABLE accounts(id uuid PRIMARY KEY);
 CREATE TABLE users(account_id uuid,id uuid,active boolean,PRIMARY KEY(account_id,id));
 CREATE TABLE employees(account_id uuid,id uuid,user_id uuid,PRIMARY KEY(account_id,id));
