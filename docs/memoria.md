@@ -11,7 +11,7 @@ Cada linha liga a issue à posição correspondente nos arrays de [critérios](b
 - [#5 Cadastrar e editar clientes com validação por conta](https://github.com/eduardochiamulera/saas-agendamento/issues/5) · [telas](prototypes/4.svg) · Dev 2 · PR em revisão
 - [#6 Gerenciar grupos, usuários e permissões por conta](https://github.com/eduardochiamulera/saas-agendamento/issues/6) · [telas](prototypes/5.svg) · dev1 · PR em revisão · integração #7 pendente
 - [#7 Ativar o primeiro administrador, entrar e recuperar senha sem e-mail](https://github.com/eduardochiamulera/saas-agendamento/issues/7) · [telas](prototypes/6.svg) · dev1 · PR em revisão · depende de #6
-- [#8 Consultar agenda por mês, semana, dia e colaborador](https://github.com/eduardochiamulera/saas-agendamento/issues/8) · [telas](prototypes/7.svg) · pendente
+- [#8 Consultar agenda por mês, semana, dia e colaborador](https://github.com/eduardochiamulera/saas-agendamento/issues/8) · [telas](prototypes/7.svg) · dev1 · revisão
 - [#9 Bloquear períodos de um colaborador ou da empresa](https://github.com/eduardochiamulera/saas-agendamento/issues/9) · [telas](prototypes/8.svg) · pendente
 - [#10 Agendar vários serviços com um ou mais colaboradores](https://github.com/eduardochiamulera/saas-agendamento/issues/10) · [telas](prototypes/9.svg) · pendente
 - [#11 Mostrar total de agendamentos por status no dashboard](https://github.com/eduardochiamulera/saas-agendamento/issues/11) · [telas](prototypes/10.svg) · pendente
@@ -86,3 +86,10 @@ Rebase da tarefa #5 de e6d228e sobre main 75b4778. Preservadas as rotas e verifi
 Rebase da tarefa #5 de 765e10a sobre main f516878. Preservadas as rotas e verificações integradas. Repetir revisão e QA.
 
 Rebase da tarefa #5 de 5bc9b11 sobre main 1ce76be. Preservadas as rotas e verificações integradas. Repetir revisão e QA.
+### #8 · dev1 · [branch](https://github.com/eduardochiamulera/saas-agendamento/tree/task/8)
+Aplicar db/008-agenda.sql após #2–#6. Sessão compartilhada idêntica à #7. Combinar rotas e scripts na integração. GET /api/agenda sem período retorna fuso, hoje e equipe para inicialização. Com período usa início inclusivo e fim exclusivo no fuso da empresa e limite de 31 dias. A transação de leitura usa snapshot único e RLS com agenda_app. Sem leitura a API responde 403 mesmo se houver escrita. Os formulários diretos de #9 e #10 devem usar autorização própria. Rotas bloqueios e agendar recebem date e employeeId quando disponíveis.
+Na rota #/agenda os dias aparecem em grade ou lista compacta no celular. Um botão por dia leva ao detalhe. A reserva agrupa etapas e só revela nome do cliente com leitura.
+Teste tests/agenda-db.test.ts com PGlite 0.6.4 e btree_gist nas migrações das branches dependentes. Dados sintéticos de duas contas, filtro por profissional, bloqueio geral, limite de mês no fuso local e recusa de leitura para escritor. Testes Angular de calendário e validação de janela. Aguardar integração, revisão dev e arquiteto, QA em preview com teclado, PC e celular.
+
+Sessão integrada na base e7f4b56 com acesso por #/entrar. Os testes de integração usam migrações das dependências. Renovar revisão e QA para o novo SHA.
+Rebase de #19 sobre e7f4b56 após integrar clientes, serviços e colaboradores. Preservadas as demais rotas e verificações automáticas. Migração 008 já aplicada no preview.
