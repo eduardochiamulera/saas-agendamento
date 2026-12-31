@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="860" viewBox="0 0 1480 860" font-family="Arial, sans-serif" role="img">
+<title>Agenda · Computador e celular</title>
+<rect x="0" y="0" width="1480" height="860" rx="0" fill="#DBE7E4" stroke="none"/>
+<text x="24" y="33" font-size="13" fill="#495F69" font-weight="700" text-anchor="start">07    /    COMPUTADOR</text>
+<rect x="24" y="50" width="984" height="790" rx="22" fill="#142C37" stroke="none"/>
+<rect x="226" y="50" width="782" height="790" rx="20" fill="#FFFFFF" stroke="none"/>
+<text x="50" y="107" font-size="25" fill="#D8F6E6" font-weight="700" text-anchor="start">◷  Horário</text>
+<text x="53" y="186" font-size="16" fill="#FFFFFF" font-weight="400" text-anchor="start">Dashboard</text>
+<rect x="36" y="213" width="178" height="44" rx="9" fill="#284E53" stroke="none"/>
+<text x="53" y="241" font-size="16" fill="#D8F6E6" font-weight="700" text-anchor="start">Agenda</text>
+<text x="53" y="296" font-size="16" fill="#FFFFFF" font-weight="400" text-anchor="start">Clientes</text>
+<text x="53" y="351" font-size="16" fill="#FFFFFF" font-weight="400" text-anchor="start">Serviços</text>
+<text x="53" y="406" font-size="16" fill="#FFFFFF" font-weight="400" text-anchor="start">Colaboradores</text>
+<text x="53" y="461" font-size="16" fill="#FFFFFF" font-weight="400" text-anchor="start">Empresa</text>
+<text x="53" y="516" font-size="16" fill="#FFFFFF" font-weight="400" text-anchor="start">Grupos e acessos</text>
+<text x="53" y="571" font-size="16" fill="#FFFFFF" font-weight="400" text-anchor="start">Segurança</text>
+<text x="50" y="790" font-size="15" fill="#D8F6E6" font-weight="600" text-anchor="start">Estúdio Mar  ·  ADM</text>
+<text x="270" y="96" font-size="13" fill="#006B54" font-weight="700" text-anchor="start">ESTÚDIO MAR    /    AGENDA</text>
+<text x="270" y="144" font-size="31" fill="#142C37" font-weight="700" text-anchor="start">Agenda</text>
+<rect x="270.0" y="174" width="228.0" height="44" rx="10" fill="#006B54" stroke="none"/>
+<text x="384.0" y="202" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Mês</text>
+<rect x="504.0" y="174" width="228.0" height="44" rx="10" fill="#F3F7F6" stroke="none"/>
+<text x="618.0" y="202" font-size="15" fill="#006B54" font-weight="700" text-anchor="middle">Semana</text>
+<rect x="738.0" y="174" width="228.0" height="44" rx="10" fill="#F3F7F6" stroke="none"/>
+<text x="852.0" y="202" font-size="15" fill="#006B54" font-weight="700" text-anchor="middle">Dia</text>
+<text x="270" y="248" font-size="14" fill="#495F69" font-weight="600" text-anchor="start">Colaborador</text>
+<rect x="270" y="257" width="696" height="44" rx="8" fill="#FFFFFF" stroke="#D5E2DF"/>
+<text x="283" y="285" font-size="15" fill="#142C37" font-weight="400" text-anchor="start">Ana Silva   ▾       ·       Brasília (UTC−3)</text>
+<text x="270" y="340" font-size="17" fill="#142C37" font-weight="700" text-anchor="start">‹     Agosto de 2026     ›</text>
+<text x="319" y="373" font-size="14" fill="#495F69" font-weight="600" text-anchor="middle">D</text>
+<text x="418" y="373" font-size="14" fill="#495F69" font-weight="600" text-anchor="middle">S</text>
+<text x="517" y="373" font-size="14" fill="#495F69" font-weight="600" text-anchor="middle">T</text>
+<text x="616" y="373" font-size="14" fill="#495F69" font-weight="600" text-anchor="middle">Q</text>
+<text x="715" y="373" font-size="14" fill="#495F69" font-weight="600" text-anchor="middle">Q</text>
+<text x="814" y="373" font-size="14" fill="#495F69" font-weight="600" text-anchor="middle">S</text>
+<text x="913" y="373" font-size="14" fill="#495F69" font-weight="600" text-anchor="middle">S</text>
+<rect x="864" y="382" width="96" height="31" rx="6" fill="#F3F7F6" stroke="none"/>
+<text x="912" y="403" font-size="14" fill="#142C37" font-weight="600" text-anchor="middle">1</text>
+<rect x="270" y="416" width="96" height="31" rx="6" fill="#F3F7F6" stroke="none"/>
+<text x="318" y="437" font-size="14" fill="#142C37" font-weight="600" text-anchor="middle">2</text>
+<rect x="369" y="416" width="96" height="31" rx="6" fill="#F3F7F6" stroke="none"/>
+<text x="417" y="437" font-size="14" fill="#142C37" font-weight="600" text-anchor="middle">3</text>
+<rect x="468" y="416" width="96" height="31" rx="6" fill="#F3F7F6" stroke="none"/>
+<text x="516" y="437" font-size="14" fill="#142C37" font-weight="600" text-anchor="middle">4</text>
+<rect x="567" y="416" width="96" height="31" rx="6" fill="#F3F7F6" stroke="none"/>
+<text x="615" y="437" font-size="14" fill="#142C37" font-weight="600" text-anchor="middle">5</text>
+<rect x="666" y="416" width="96" height="31" rx="6" fill="#F3F7F6" stroke="none"/>
+<text x="714" y="437" font-size="14" fill="#142C37" font-weight="600" text-anchor="middle">6</text>
+<rect x="765" y="416" width="96" height="31" rx="6" fill="#F3F7F6" stroke="none"/>
+<text x="813" y="437" font-size="14" fill="#142C37" font-weight="600" text-anchor="middle">7</text>
+<rect x="864" y="416" width="96" height="31" rx="6" fill="#F3F7F6" stroke="none"/>
+<text x="912" y="437" font-size="14" fill="#142C37" font-weight="600" text-anchor="middle">8</text>
+<rect x="270" y="450" width="96" height="31" rx="6" fill="#F3F7F6" stroke="none"/>
+<text x="318" y="471" font-size="14" fill="#142C37" font-weight="600" text-anchor="middle">9</text>
+<rect x="369" y="450" width="96" height="31" rx="6" fill="#F3F7F6" stroke="none"/>
+<text x="417" y="471" font-size="14" fill="#142C37" font-weight="600" text-anchor="middle">10</text>
+<rect x="468" y="450" width="96" height="31" rx="6" fill="#F3F7F6" stroke="none"/>
+<text x="516" y="471" font-size="14" fill="#142C37" font-weight="600" text-anchor="middle">11</text>
+<rect x="567" y="450" width="96" height="31" rx="6" fill="#006B54" stroke="none"/>
+<text x="615" y="471" font-size="14" fill="#FFFFFF" font-weight="600" text-anchor="middle">12</text>
+<rect x="666" y="450" width="96" height="31" rx="6" fill="#F3F7F6" stroke="none"/>
+<text x="714" y="471" font-size="14" fill="#142C37" font-weight="600" text-anchor="middle">13</text>
+<rect x="765" y="450" width="96" height="31" rx="6" fill="#F3F7F6" stroke="none"/>
+<text x="813" y="471" font-size="14" fill="#142C37" font-weight="600" text-anchor="middle">14</text>
+<rect x="864" y="450" width="96" height="31" rx="6" fill="#F3F7F6" stroke="none"/>
+<text x="912" y="471" font-size="14" fill="#142C37" font-weight="600" text-anchor="middle">15</text>
+<rect x="270" y="484" width="96" height="31" rx="6" fill="#F3F7F6" stroke="none"/>
+<text x="318" y="505" font-size="14" fill="#142C37" font-weight="600" text-anchor="middle">16</text>
+<rect x="369" y="484" width="96" height="31" rx="6" fill="#F3F7F6" stroke="none"/>
+<text x="417" y="505" font-size="14" fill="#142C37" font-weight="600" text-anchor="middle">17</text>
+<rect x="468" y="484" width="96" height="31" rx="6" fill="#F3F7F6" stroke="none"/>
+<text x="516" y="505" font-size="14" fill="#142C37" font-weight="600" text-anchor="middle">18</text>
+<rect x="567" y="484" width="96" height="31" rx="6" fill="#F3F7F6" stroke="none"/>
+<text x="615" y="505" font-size="14" fill="#142C37" font-weight="600" text-anchor="middle">19</text>
+<rect x="666" y="484" width="96" height="31" rx="6" fill="#F3F7F6" stroke="none"/>
+<text x="714" y="505" font-size="14" fill="#142C37" font-weight="600" text-anchor="middle">20</text>
+<rect x="765" y="484" width="96" height="31" rx="6" fill="#F3F7F6" stroke="none"/>
+<text x="813" y="505" font-size="14" fill="#142C37" font-weight="600" text-anchor="middle">21</text>
+<rect x="864" y="484" width="96" height="31" rx="6" fill="#F3F7F6" stroke="none"/>
+<text x="912" y="505" font-size="14" fill="#142C37" font-weight="600" text-anchor="middle">22</text>
+<rect x="270" y="518" width="96" height="31" rx="6" fill="#F3F7F6" stroke="none"/>
+<text x="318" y="539" font-size="14" fill="#142C37" font-weight="600" text-anchor="middle">23</text>
+<rect x="369" y="518" width="96" height="31" rx="6" fill="#F3F7F6" stroke="none"/>
+<text x="417" y="539" font-size="14" fill="#142C37" font-weight="600" text-anchor="middle">24</text>
+<rect x="468" y="518" width="96" height="31" rx="6" fill="#F3F7F6" stroke="none"/>
+<text x="516" y="539" font-size="14" fill="#142C37" font-weight="600" text-anchor="middle">25</text>
+<rect x="567" y="518" width="96" height="31" rx="6" fill="#F3F7F6" stroke="none"/>
+<text x="615" y="539" font-size="14" fill="#142C37" font-weight="600" text-anchor="middle">26</text>
+<rect x="666" y="518" width="96" height="31" rx="6" fill="#F3F7F6" stroke="none"/>
+<text x="714" y="539" font-size="14" fill="#142C37" font-weight="600" text-anchor="middle">27</text>
+<rect x="765" y="518" width="96" height="31" rx="6" fill="#F3F7F6" stroke="none"/>
+<text x="813" y="539" font-size="14" fill="#142C37" font-weight="600" text-anchor="middle">28</text>
+<rect x="864" y="518" width="96" height="31" rx="6" fill="#F3F7F6" stroke="none"/>
+<text x="912" y="539" font-size="14" fill="#142C37" font-weight="600" text-anchor="middle">29</text>
+<rect x="270" y="552" width="96" height="31" rx="6" fill="#F3F7F6" stroke="none"/>
+<text x="318" y="573" font-size="14" fill="#142C37" font-weight="600" text-anchor="middle">30</text>
+<rect x="369" y="552" width="96" height="31" rx="6" fill="#F3F7F6" stroke="none"/>
+<text x="417" y="573" font-size="14" fill="#142C37" font-weight="600" text-anchor="middle">31</text>
+<rect x="270" y="596" width="696" height="52" rx="9" fill="#D8F6E6" stroke="none"/>
+<rect x="270" y="606" width="4" height="32" rx="2" fill="#006B54" stroke="none"/>
+<text x="284" y="628" font-size="14" fill="#006B54" font-weight="700" text-anchor="start">09:00   Marina Lima</text>
+<text x="952" y="628" font-size="14" fill="#006B54" font-weight="500" text-anchor="end">Confirmado</text>
+<rect x="270" y="654" width="696" height="52" rx="9" fill="#FFF0D8" stroke="none"/>
+<rect x="270" y="664" width="4" height="32" rx="2" fill="#85490A" stroke="none"/>
+<text x="284" y="686" font-size="14" fill="#85490A" font-weight="700" text-anchor="start">11:00   Empresa</text>
+<text x="952" y="686" font-size="14" fill="#85490A" font-weight="500" text-anchor="end">Bloqueio</text>
+<rect x="270" y="712" width="696" height="52" rx="9" fill="#F3F7F6" stroke="none"/>
+<rect x="270" y="722" width="4" height="32" rx="2" fill="#495F69" stroke="none"/>
+<text x="284" y="744" font-size="14" fill="#495F69" font-weight="700" text-anchor="start">15:00   Ana Silva</text>
+<text x="952" y="744" font-size="14" fill="#495F69" font-weight="500" text-anchor="end">Bloqueio</text>
+<rect x="270" y="770" width="343.0" height="44" rx="10" fill="#F3F7F6" stroke="none"/>
+<text x="441.5" y="798" font-size="15" fill="#006B54" font-weight="700" text-anchor="middle">+ Bloquear</text>
+<rect x="623.0" y="770" width="343.0" height="44" rx="10" fill="#006B54" stroke="none"/>
+<text x="794.5" y="798" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">+ Agendar</text>
+<text x="1056" y="33" font-size="13" fill="#495F69" font-weight="700" text-anchor="start">CELULAR   /   392 PX</text>
+<rect x="1056" y="50" width="392" height="790" rx="24" fill="#FFFFFF" stroke="none"/>
+<text x="1080" y="93" font-size="20" fill="#006B54" font-weight="700" text-anchor="start">☰    Horário</text>
+<text x="1424" y="93" font-size="14" fill="#495F69" font-weight="600" text-anchor="end">Estúdio Mar</text>
+<text x="1080" y="144" font-size="25" fill="#142C37" font-weight="700" text-anchor="start">Agenda</text>
+<rect x="1080.0" y="174" width="110.66666666666667" height="44" rx="10" fill="#F3F7F6" stroke="none"/>
+<text x="1135.3333333333333" y="202" font-size="15" fill="#006B54" font-weight="700" text-anchor="middle">Mês</text>
+<rect x="1196.6666666666667" y="174" width="110.66666666666667" height="44" rx="10" fill="#F3F7F6" stroke="none"/>
+<text x="1252.0" y="202" font-size="15" fill="#006B54" font-weight="700" text-anchor="middle">Semana</text>
+<rect x="1313.3333333333333" y="174" width="110.66666666666667" height="44" rx="10" fill="#006B54" stroke="none"/>
+<text x="1368.6666666666665" y="202" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">Dia</text>
+<text x="1080" y="248" font-size="14" fill="#495F69" font-weight="600" text-anchor="start">Colaborador</text>
+<rect x="1080" y="257" width="344" height="44" rx="8" fill="#FFFFFF" stroke="#D5E2DF"/>
+<text x="1093" y="285" font-size="15" fill="#142C37" font-weight="400" text-anchor="start">Ana Silva   ▾       ·       Brasília (UTC−3)</text>
+<text x="1080" y="340" font-size="17" fill="#142C37" font-weight="700" text-anchor="start">‹     12 de agosto de 2026     ›</text>
+<rect x="1080" y="365" width="344" height="52" rx="9" fill="#D8F6E6" stroke="none"/>
+<rect x="1080" y="375" width="4" height="32" rx="2" fill="#006B54" stroke="none"/>
+<text x="1094" y="397" font-size="14" fill="#006B54" font-weight="700" text-anchor="start">09:00   Marina Lima</text>
+<text x="1410" y="397" font-size="14" fill="#006B54" font-weight="500" text-anchor="end">Confirmado</text>
+<rect x="1080" y="423" width="344" height="52" rx="9" fill="#FFF0D8" stroke="none"/>
+<rect x="1080" y="433" width="4" height="32" rx="2" fill="#85490A" stroke="none"/>
+<text x="1094" y="455" font-size="14" fill="#85490A" font-weight="700" text-anchor="start">11:00   Empresa</text>
+<text x="1410" y="455" font-size="14" fill="#85490A" font-weight="500" text-anchor="end">Bloqueio</text>
+<rect x="1080" y="481" width="344" height="52" rx="9" fill="#F3F7F6" stroke="none"/>
+<rect x="1080" y="491" width="4" height="32" rx="2" fill="#495F69" stroke="none"/>
+<text x="1094" y="513" font-size="14" fill="#495F69" font-weight="700" text-anchor="start">15:00   Ana Silva</text>
+<text x="1410" y="513" font-size="14" fill="#495F69" font-weight="500" text-anchor="end">Bloqueio</text>
+<rect x="1080" y="770" width="167.0" height="44" rx="10" fill="#F3F7F6" stroke="none"/>
+<text x="1163.5" y="798" font-size="15" fill="#006B54" font-weight="700" text-anchor="middle">+ Bloquear</text>
+<rect x="1257.0" y="770" width="167.0" height="44" rx="10" fill="#006B54" stroke="none"/>
+<text x="1340.5" y="798" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">+ Agendar</text>
+</svg>
