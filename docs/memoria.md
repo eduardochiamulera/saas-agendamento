@@ -48,6 +48,17 @@ Revisão dev2. A transação assume agenda_app e responde 409 após rollback qua
 
 Sessão e grupos integrados na base e5eaeed com acesso por #/entrar. Os testes de integração usam migrações das dependências. Renovar revisão e QA para o novo SHA.
 
+### #3 · Dev 2 · task/3
+[Decisões e dependências](colaboradores.md) · [alterações](https://github.com/eduardochiamulera/saas-agendamento/compare/main...task/3).
+Build, check, sete testes de escala, dois testes Angular e SQL em PGlite aprovados localmente. Autenticação fechada até #7. Pendente revisão, integração com #2 e #6, execução concorrente em duas sessões Neon e QA independente.
+
+### #3 · Migração de preview
+Dev 2 aplicou a migração no Neon de preview com marcador de ambiente, trava de transação e registro em preview_migrations. RLS e acesso de leitura da role agenda_app verificados. Testes SQL locais em PGlite passaram após duas aplicações consecutivas. Aguardar integração da sessão de #7 via main, nova revisão e QA.
+
+Rebase da tarefa #3 sobre 1004501 de task/7. Sessão verificada pelo adaptador da #7. Manter aprovação bloqueada até integrar a base e repetir o QA no novo SHA.
+
+Rebase da tarefa #3 de ea24b3d sobre main 75b4778. Preservadas as rotas e verificações integradas. Repetir revisão e QA.
+
 ### #5 · Dev 2 · task/5
 [Decisões](clientes.md) · [alterações](https://github.com/eduardochiamulera/saas-agendamento/compare/main...task/5).
 Oito testes de domínio, dois testes Angular básicos, build e SQL em PGlite passaram localmente. Aguardar #6, #7 e teste concorrente com sessão real de QA em preview. Negócio deve confirmar política de telefones compartilhados.
@@ -58,3 +69,5 @@ Dev 2 aplicou a migração no Neon de preview com marcador de ambiente, trava de
 Rebase da tarefa #5 sobre 1004501 de task/7. Sessão verificada pelo adaptador da #7. Manter aprovação bloqueada até integrar a base e repetir o QA no novo SHA.
 
 Rebase da tarefa #5 de e6d228e sobre main 75b4778. Preservadas as rotas e verificações integradas. Repetir revisão e QA.
+
+Rebase da tarefa #5 de 765e10a sobre main f516878. Preservadas as rotas e verificações integradas. Repetir revisão e QA.
