@@ -119,3 +119,7 @@ Testes de calendário, acesso negado e integração PostgreSQL embarcado via tes
 Sessão integrada na base 1004501 com acesso por #/entrar. Os testes de integração usam migrações das dependências. Renovar revisão e QA para o novo SHA.
 
 #11 · Dev1 integrou o [PR 22](https://github.com/eduardochiamulera/saas-agendamento/pull/22) com o #21 (09c6ec3), preservando rotas e testes de bloqueios e reservas. Validar a contagem no preview integrado antes do merge.
+
+### #23 + #26 · dev1 · task/23
+A raiz pública agora é encaminhada pelo roteador para #/entrar, sem formulário técnico de QA, menus de módulos ou conteúdo condicional fora do router-outlet. O fallback de rotas desconhecidas também retorna ao login. Isso corrige a entrada pública de #23 e prepara o retorno a #/ sem tela vazia de #26. A proteção global das rotas privadas permanece no escopo posterior de #25.
+Testes cobrem a ausência de acesso técnico e links públicos no shell da aplicação e a configuração de redirecionamento da raiz e do fallback. Rodar check, testes e build antes do preview. Aguardar revisão cruzada, arquitetura e QA.
