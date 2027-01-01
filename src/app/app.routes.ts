@@ -18,6 +18,7 @@ const privateRoutes: Routes = [
 ];
 
 export const routes: Routes = [
+  { path: '', pathMatch: 'full', redirectTo: 'entrar' },
   { path: 'entrar', loadComponent: () => import('./auth-page').then((m) => m.AuthPage) },
   { path: 'sem-permissao', component: AccessError },
   { path: 'indisponivel', component: AccessError },
@@ -26,4 +27,5 @@ export const routes: Routes = [
     canActivate: [requireSession],
     runGuardsAndResolvers: 'always' as const,
   })),
+  { path: '**', redirectTo: 'entrar' },
 ];

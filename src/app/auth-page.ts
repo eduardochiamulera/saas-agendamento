@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, ElementRef, signal, viewChild } from '@angular/core';
 type Mode = 'login' | 'create' | 'reset' | 'issue' | 'logout';
 @Component({
   selector: 'auth-page',
@@ -33,6 +33,7 @@ type Mode = 'login' | 'create' | 'reset' | 'issue' | 'logout';
   ],
 })
 export class AuthPage {
+  title = viewChild<ElementRef<HTMLHeadingElement>>('title');
   mode = signal<Mode>('login');
   titles = {
     login: 'Entrar',
@@ -58,6 +59,7 @@ export class AuthPage {
       this.notice.set('Não foi possível consultar sua sessão.');
     } finally {
       this.busy.set(false);
+      this.focusTitle();
     }
   }
   private clearSession() {
@@ -69,6 +71,10 @@ export class AuthPage {
     this.mode.set(mode);
     this.notice.set('');
     this.codes.set([]);
+    this.focusTitle();
+  }
+  private focusTitle() {
+    setTimeout(() => this.title()?.nativeElement.focus(), 0);
   }
   async submit(event: SubmitEvent) {
     event.preventDefault();
