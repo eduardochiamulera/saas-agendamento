@@ -1,0 +1,91 @@
+<main>
+  <header>◷ Horário</header>
+  <h1>Agenda</h1>
+  @if (loading()) {
+    <p role="status">Atualizando agenda…</p>
+  }
+  @if (error()) {
+    <p role="alert">{{ error() }}</p>
+    <button (click)="employee = ''; load()">Tentar novamente</button>
+    <a href="#/entrar">Entrar</a>
+  }
+  @if (data(); as payload) {
+    <p>{{ payload.timezone }}</p>
+    <nav aria-label="Visualização">
+      @for (option of views; track option) {
+        <button [attr.aria-pressed]="view() === option" (click)="load(date(), option)">
+          {{ labels[option] }}
+        </button>
+      }
+      <label
+        >Colaborador<select [(ngModel)]="employee" (ngModelChange)="load()">
+          <option value="">Todos</option>
+          @for (e of payload.team; track e.id) {
+            <option [value]="e.id">{{ e.name }}</option>
+          }
+        </select></label
+      >
+    </nav>
+    <nav aria-label="Navegação">
+      <button aria-label="Período anterior" (click)="step(-1)">←</button>
+      <button (click)="load(payload.today)">Hoje</button>
+      <button aria-label="Próximo período" (click)="step(1)">→</button>
+      <label
+        >Data<input type="date" [ngModel]="date()" (ngModelChange)="$event && load($event)"
+      /></label>
+    </nav>
+    @if (payload.write) {
+      <nav aria-label="Criação">
+        @for (action of actions; track action.route) {
+          @if (available(action.route)) {
+            <a
+              [routerLink]="['/', action.route]"
+              [queryParams]="{ date: date(), employeeId: employee }"
+              >{{ action.label }}</a
+            >
+          } @else {
+            <button disabled>{{ action.label }} · em breve</button>
+          }
+        }
+      </nav>
+    }
+    @if (!loading()) {
+      @if (!payload.events.length) {
+        <p role="status">Nenhum compromisso ou bloqueio neste período.</p>
+      }
+      <section [class.single]="view() === 'day'">
+        @for (day of days(); track day; let first = $first) {
+          <article
+            [class.selected]="day === date()"
+            [style.grid-column-start]="first && view() === 'month' ? offset(day) : null"
+          >
+            <button (click)="load(day, 'day')">{{ format(day) }}</button>
+            @for (event of entries(day); track event.id) {
+              <div [class.block]="event.status === 'block'">
+                <strong>{{
+                  event.status === 'block'
+                    ? event.parts[0].employeeId
+                      ? 'Bloqueio individual'
+                      : 'Bloqueio geral'
+                    : statuses[event.status]
+                }}</strong>
+                @if (event.client) {
+                  <br />{{ event.client }}
+                }
+                @for (part of event.parts; track $index) {
+                  <p>
+                    {{ part.start.slice(0, 10) === day ? part.start.slice(11) : '00:00' }} –
+                    {{ part.end.slice(0, 10) === day ? part.end.slice(11) : '24:00' }}<br />{{
+                      name(part.employeeId)
+                    }}
+                    {{ part.description }}
+                  </p>
+                }
+              </div>
+            }
+          </article>
+        }
+      </section>
+    }
+  }
+</main>

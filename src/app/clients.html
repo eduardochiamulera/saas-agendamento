@@ -1,0 +1,57 @@
+<main>
+  <a href="#/">← Início</a>
+  <h1>Clientes</h1>
+  @if (selected(); as c) {
+    <form ngNoForm (submit)="save($event, c)">
+      <fieldset [disabled]="busy() || !can().write">
+        <legend>{{ c.id ? 'Dados do cliente' : 'Novo cliente' }}</legend>
+        <label>Nome<input required maxlength="160" [(ngModel)]="c.name" /></label>
+        <label>E-mail<input type="email" maxlength="254" [(ngModel)]="c.email" /></label>
+        <label
+          >CPF<input inputmode="numeric" placeholder="000.000.000-00" [(ngModel)]="c.cpf"
+        /></label>
+        <label
+          >Telefone com DDD<input type="tel" placeholder="(11) 90000-0000" [(ngModel)]="c.phone"
+        /></label>
+        <label
+          >Observações<textarea rows="3" maxlength="2000" [(ngModel)]="c.notes"></textarea>
+        </label>
+        @if (can().write) {
+          <button class="save">Salvar cliente</button>
+        }
+      </fieldset>
+      @if (can().read) {
+        <button type="button" [disabled]="busy()" (click)="selected.set(null); status.set('')">
+          Voltar à lista
+        </button>
+      }
+    </form>
+  } @else if (can().read) {
+    <label
+      >Buscar pelo nome<input maxlength="160" [(ngModel)]="query" (keyup.enter)="!busy() && load()"
+    /></label>
+    <button (click)="load()" [disabled]="busy()">Buscar</button>
+    @if (can().write) {
+      <button [disabled]="busy()" (click)="selected.set({ name: '' }); status.set('')">
+        + Novo cliente
+      </button>
+    }
+    @for (c of items(); track c.id) {
+      <section>
+        <b>{{ c.name }}</b> {{ c.email }}
+        <button [disabled]="busy()" (click)="load(0, c.id); status.set('')">
+          {{ can().write ? 'Editar' : 'Ver detalhes' }}
+        </button>
+      </section>
+    } @empty {
+      <p>{{ busy() ? 'Buscando…' : 'Nenhum cliente encontrado.' }}</p>
+    }
+    @if (page) {
+      <button [disabled]="busy()" (click)="load(page - 1)">Anterior</button>
+    }
+    @if (more) {
+      <button [disabled]="busy()" (click)="load(page + 1)">Próxima</button>
+    }
+  }
+  <p role="status">{{ status() }}</p>
+</main>

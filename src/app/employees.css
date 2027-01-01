@@ -1,0 +1,86 @@
+:host {
+  width: min(94vw, 800px);
+  margin: 24px auto;
+}
+main {
+  padding: clamp(12px, 4vw, 38px);
+  background: white;
+  border-radius: 18px;
+}
+fieldset {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+legend,
+h2 {
+  font-size: 21px;
+  font-weight: bold;
+  margin: 20px 0 8px;
+}
+i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-right: 8px;
+}
+section {
+  border-top: 1px solid #cee1df;
+  padding: 12px 0;
+}
+strong {
+  display: inline-block;
+  width: 100px;
+}
+div,
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 6px;
+}
+button,
+input {
+  font: inherit;
+  padding: 10px;
+  border: 1px solid #acc9c4;
+  border-radius: 8px;
+  max-width: 100%;
+  box-sizing: border-box;
+  color: #10423c;
+  background: white;
+  margin: 3px 2px;
+  min-height: 44px;
+}
+button {
+  cursor: pointer;
+  background: #e7f6f2;
+}
+input {
+  display: block;
+  width: 100%;
+}
+div input {
+  width: 115px;
+}
+input[type='color'] {
+  width: 72px;
+  display: inline-block;
+  vertical-align: middle;
+}
+small,
+label {
+  display: block;
+}
+a {
+  color: #046252;
+}
+.save {
+  background: #08695a;
+  color: white;
+  width: 100%;
+}
+[role='status'] {
+  font-weight: 600;
+}
