@@ -87,5 +87,24 @@ it.each([403, 503])('trata falhas da API após o guard (%i)', async (status) => 
     .mockResolvedValueOnce(new Response(null, { status }));
   const harness = await RouterTestingHarness.create('/colaboradores');
   await harness.fixture.whenStable();
-  expect(TestBed.inject(Router).url).toBe(status === 403 ? '/sem-permissao' : '/indisponivel');
+  expect(TestBed.inject(Router).url).toBe(
+    status === 403 ? '/sem-permissao' : '/indisponivel?rota=colaboradores',
+  );
+});
+
+it('tenta a consulta novamente sem repetir alterações', async () => {
+  const spy = vi
+    .spyOn(globalThis, 'fetch')
+    .mockResolvedValueOnce(new Response(null, { status: 503 }))
+    .mockResolvedValueOnce(Response.json({ admin: true }))
+    .mockResolvedValueOnce(Response.json({ employees: [], hours: [] }));
+  const harness = await RouterTestingHarness.create('/colaboradores');
+  harness.routeNativeElement!.querySelector('button')!.click();
+  await harness.fixture.whenStable();
+  expect(TestBed.inject(Router).url).toBe('/colaboradores');
+  expect(spy.mock.calls.map(([url, options]) => [url, options?.method ?? 'GET'])).toEqual([
+    ['/api/auth', 'GET'],
+    ['/api/auth', 'GET'],
+    ['/api/employees', 'GET'],
+  ]);
 });

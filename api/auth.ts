@@ -24,10 +24,14 @@ expires_at=CASE WHEN auth_limits.expires_at<=now() THEN excluded.expires_at ELSE
   return rows[0].attempts <= max;
 }
 export async function GET(req: Request) {
-  const ctx = await session(req);
-  return ctx
-    ? reply(200, { admin: await ctx.requirePermission(ctx.accountId, 'groups', 'read') })
-    : reply(401);
+  try {
+    const ctx = await session(req, { reportUnavailable: true });
+    return ctx
+      ? reply(200, { admin: await ctx.requirePermission(ctx.accountId, 'groups', 'read') })
+      : reply(401);
+  } catch {
+    return reply(503);
+  }
 }
 export async function POST(req: Request) {
   if (

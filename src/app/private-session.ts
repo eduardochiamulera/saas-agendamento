@@ -1,35 +1,39 @@
 import { Component, DestroyRef, inject } from '@angular/core';
 import { ActivatedRoute, CanActivateFn, Router, RouterLink } from '@angular/router';
 
-function destination(status: number) {
+function destination(status: number, path?: string) {
   if (status === 401) return '/entrar';
   if (status === 403) return '/sem-permissao';
-  return '/indisponivel';
+  return '/indisponivel?rota=' + encodeURIComponent(path ?? '');
 }
 
 export const requireSession: CanActivateFn = async (route) => {
   const router = inject(Router);
   try {
     const response = await fetch('/api/auth', { cache: 'no-store' });
-    if (!response.ok) return router.parseUrl(destination(response.status));
+    if (!response.ok) return router.parseUrl(destination(response.status, route.routeConfig?.path));
     const session = await response.json();
-    if (typeof session?.admin !== 'boolean') return router.parseUrl('/indisponivel');
+    if (typeof session?.admin !== 'boolean')
+      return router.parseUrl(destination(503, route.routeConfig?.path));
     if (route.data['admin'] && !session.admin) return router.parseUrl('/sem-permissao');
     return true;
   } catch {
-    return router.parseUrl('/indisponivel');
+    return router.parseUrl(destination(503, route.routeConfig?.path));
   }
 };
 
 // A sessão pode expirar depois de o guard liberar a tela. Não repetir escritas.
 export function injectPrivateFetch() {
   const router = inject(Router);
+  const route = inject(ActivatedRoute);
   const lifecycle = inject(DestroyRef);
   let leaving = false;
   function leave(status: number) {
     if (leaving || lifecycle.destroyed) return;
     leaving = true;
-    void router.navigateByUrl(destination(status), { replaceUrl: true });
+    void router.navigateByUrl(destination(status, route.snapshot.routeConfig?.path), {
+      replaceUrl: true,
+    });
   }
   return async (url: string, options?: RequestInit) => {
     try {
@@ -58,10 +62,23 @@ export function injectPrivateFetch() {
             : 'Verifique a conexão e tente novamente. Confira os dados antes de repetir uma alteração.'
         }}
       </p>
+      @if (!denied) {
+        <button type="button" (click)="retry()">Tentar novamente</button>
+      }
       <a routerLink="/entrar">Voltar para a conta</a>
     </main>
   `,
 })
 export class AccessError {
-  denied = inject(ActivatedRoute).snapshot.routeConfig?.path === 'sem-permissao';
+  private router = inject(Router);
+  private route = inject(ActivatedRoute);
+  denied = this.route.snapshot.routeConfig?.path === 'sem-permissao';
+
+  retry() {
+    const path = this.route.snapshot.queryParamMap.get('rota');
+    const allowed = this.router.config.some(
+      (r) => r.path === path && r.canActivate?.includes(requireSession),
+    );
+    void this.router.navigate([allowed ? path : 'entrar'], { replaceUrl: true });
+  }
 }
