@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 export const routes: Routes = [
+  { path: '', pathMatch: 'full', redirectTo: 'entrar' },
   { path: 'entrar', loadComponent: () => import('./auth-page').then((m) => m.AuthPage) },
   {
     path: 'acessos',
@@ -22,4 +23,5 @@ export const routes: Routes = [
   { path: 'bloqueios', loadComponent: () => import('./blocks').then((m) => m.Blocks) },
   { path: 'agendar', loadComponent: () => import('./booking').then((m) => m.BookingPage) },
   { path: 'dashboard', loadComponent: () => import('./dashboard').then((m) => m.Dashboard) },
+  { path: '**', redirectTo: 'entrar' },
 ];
