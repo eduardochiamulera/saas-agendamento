@@ -101,6 +101,8 @@ Build, tipos, testes unitários e tests/blocks-db.test.ts no PostgreSQL embarcad
 
 Rebase sobre c078bcd com rotas e verificações acumuladas. Renovar revisão e QA para este SHA.
 
+#9 · Revisão do [PR 20](https://github.com/eduardochiamulera/saas-agendamento/pull/20) por dev2. Dev1 adicionou acesso pelo colaborador salvo com seleção individual e teste Angular de navegação. A API continua exigindo escrita de Agenda.
+
 ### #10 · dev1 · [branch](https://github.com/eduardochiamulera/saas-agendamento/tree/task/10)
 Aplicar db/010-appointments.sql após #9. A rota #/agendar recebe date e employeeId. O modal mostra sequência, término e subtotal, com até 50 etapas por envio para limitar trabalho por requisição. A API recalcula dados e valida escalas, equipe, bloqueios e períodos ocupados. POST exige escrita de Agenda e leitura de Clientes e Serviços. GET sem leitura de Agenda omite visitas. PATCH exige também leitura de Agenda para alterar uma visita por versão.
 O lock da conta em READ COMMITTED precede verificação e gravação, como em #9. Exclusão GiST parcial impede dupla ocupação. Histórico e cancelamento ficam na mesma transação. Repetir a chave do mesmo autor com os mesmos dados não duplica a visita. O modal preserva escolhas após falha.
