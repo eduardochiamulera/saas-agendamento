@@ -1,0 +1,75 @@
+:host {
+  width: min(94vw, 840px);
+  margin: 24px auto;
+}
+main {
+  width: 100%;
+}
+form {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+input,
+button {
+  margin: 4px 0;
+  width: auto;
+}
+.secondary {
+  background: #dbf3ed;
+  color: #07594c;
+}
+section {
+  margin-top: 24px;
+}
+h2,
+.line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+h2 {
+  background: #133635;
+  color: white;
+  border-radius: 12px;
+  padding: 14px 20px;
+  font-size: 18px;
+}
+strong {
+  font-size: 32px;
+}
+.track {
+  background: #edf4f3;
+  height: 10px;
+  margin: 6px 0 18px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.track div {
+  height: 100%;
+  background: #176b96;
+}
+.track [data-state='confirmed'] {
+  background: #7254b8;
+}
+.track [data-state='completed'] {
+  background: #076759;
+}
+.track [data-state='cancelled'] {
+  background: #b73844;
+}
+.track [data-state='no_show'] {
+  background: #995509;
+}
+@media (max-width: 550px) {
+  label,
+  input,
+  button {
+    width: 100%;
+  }
+  form {
+    gap: 4px;
+  }
+}

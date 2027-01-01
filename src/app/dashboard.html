@@ -1,0 +1,48 @@
+<main>
+  <header>◷ Horário · Dashboard</header>
+  <h1>Agendamentos</h1>
+  <p>Uma visita conta uma vez, pela data de início no fuso da empresa.</p>
+  <form (ngSubmit)="load()">
+    <label
+      >De<input type="date" required name="from" [(ngModel)]="from" [disabled]="busy()"
+    /></label>
+    <label>Até<input type="date" required name="to" [(ngModel)]="to" [disabled]="busy()" /></label>
+    <button [disabled]="busy()">Aplicar</button>
+    <button type="button" class="secondary" [disabled]="busy()" (click)="load(true)">
+      Mês atual
+    </button>
+  </form>
+  @if (busy()) {
+    <p role="status">Carregando agendamentos…</p>
+  }
+  @if (error()) {
+    <p role="alert">{{ error() }}</p>
+    <button (click)="load(!from && !to)">Tentar novamente</button>
+  }
+  @if (data(); as result) {
+    <section aria-live="polite">
+      <p>
+        {{ result.from.split('-').reverse().join('/') }} a
+        {{ result.to.split('-').reverse().join('/') }} · {{ result.timezone }}
+      </p>
+      <h2>
+        Total de visitas <strong>{{ result.total }}</strong>
+      </h2>
+      @if (result.total === 0) {
+        <p>Nenhum agendamento neste período.</p>
+      }
+      @for (status of statuses; track status) {
+        <div class="line">
+          <span>{{ labels[status] }}</span
+          ><b>{{ result.counts[status] }}</b>
+        </div>
+        <div class="track" aria-hidden="true">
+          <div
+            [attr.data-state]="status"
+            [style.width.%]="(100 * result.counts[status]) / (result.total || 1)"
+          ></div>
+        </div>
+      }
+    </section>
+  }
+</main>

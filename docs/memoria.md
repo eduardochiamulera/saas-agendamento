@@ -14,7 +14,7 @@ Cada linha liga a issue à posição correspondente nos arrays de [critérios](b
 - [#8 Consultar agenda por mês, semana, dia e colaborador](https://github.com/eduardochiamulera/saas-agendamento/issues/8) · [telas](prototypes/7.svg) · dev1 · revisão
 - [#9 Bloquear períodos de um colaborador ou da empresa](https://github.com/eduardochiamulera/saas-agendamento/issues/9) · [telas](prototypes/8.svg) · dev1 · revisão
 - [#10 Agendar vários serviços com um ou mais colaboradores](https://github.com/eduardochiamulera/saas-agendamento/issues/10) · [telas](prototypes/9.svg) · dev1 · [PR 21](https://github.com/eduardochiamulera/saas-agendamento/pull/21) em revisão
-- [#11 Mostrar total de agendamentos por status no dashboard](https://github.com/eduardochiamulera/saas-agendamento/issues/11) · [telas](prototypes/10.svg) · pendente
+- [#11 Mostrar total de agendamentos por status no dashboard](https://github.com/eduardochiamulera/saas-agendamento/issues/11) · [telas](prototypes/10.svg) · dev1 · PR em revisão
 
 ### Verificação da #1
 Marcadores confirmados por SQL nos dois projetos. Corrigido erro de carregamento da função no preview com ESM explícito, Node 24 e região gru1.
@@ -111,3 +111,11 @@ Testes unitários e tests/booking-db.test.ts com PGlite 0.6.4 e btree_gist sobre
 Sessão integrada na base 1004501 com acesso por #/entrar. Os testes de integração usam migrações das dependências. Renovar revisão e QA para o novo SHA.
 
 Integração da #10 com a agenda e os bloqueios da #9. A rota #/agendar já pode ser aberta pela agenda com data e colaborador. Mantidas as verificações anteriores no script check. Repetir o QA e as corridas no preview integrado.
+
+### #11 · dev1 · [branch](https://github.com/eduardochiamulera/saas-agendamento/tree/task/11)
+GET /api/dashboard exige leitura de Agenda e usa role agenda_app com escopo por conta. A consulta inclui as duas datas civis, desde meia-noite local inicial até antes de meia-noite do dia posterior ao fim. Consulta appointments pelo índice criado em #8 sem juntar etapas ou bloqueios. Somente agregados, período e fuso são retornados. A rota #/dashboard oferece seleção de datas, retorno ao mês atual e distribuição textual com barras complementares. Erro não é representado por zeros.
+Testes de calendário, acesso negado e integração PostgreSQL embarcado via tests/dashboard-db.test.ts com PGlite 0.6.4 e btree_gist após migrações das dependências. Cenários de virada de ano em São Paulo e Manaus, três etapas por visita, bloqueios, duas contas e período vazio. Aguardando integração das rotas, revisão dev e arquitetura e QA independente em PC e celular no preview.
+
+Sessão integrada na base 1004501 com acesso por #/entrar. Os testes de integração usam migrações das dependências. Renovar revisão e QA para o novo SHA.
+
+#11 · Dev1 integrou o [PR 22](https://github.com/eduardochiamulera/saas-agendamento/pull/22) com o #21 (09c6ec3), preservando rotas e testes de bloqueios e reservas. Validar a contagem no preview integrado antes do merge.
