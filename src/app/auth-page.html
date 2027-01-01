@@ -1,6 +1,6 @@
 <main>
   <header>◷ Horário</header>
-  <h1>{{ mode() === 'logout' ? 'Sessão ativa' : titles[mode()] }}</h1>
+  <h1 #title tabindex="-1">{{ mode() === 'logout' ? 'Sessão ativa' : titles[mode()] }}</h1>
   <p role="status">{{ notice() }}</p>
   @for (code of codes(); track code) {
     <code>{{ code }}</code>
@@ -15,12 +15,17 @@
       @if (page !== 'logout') {
         @if (page !== 'issue') {
           <label
-            >Identificador da conta<input
+            >Identificador da conta
+            @if (page === 'create') {
+              <span id="identifier-help">Use letras minúsculas, números e hífen.</span>
+            }
+            <input
               required
               pattern="[a-z0-9\-]{3,64}"
               name="slug"
               autocomplete="organization"
               placeholder="minha-empresa"
+              [attr.aria-describedby]="page === 'create' ? 'identifier-help' : null"
           /></label>
         }
         <label
