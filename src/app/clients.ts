@@ -1,3 +1,4 @@
+import { injectPrivateFetch } from './private-session';
 import { Component, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import type { Client } from '../../server/client';
@@ -8,6 +9,7 @@ import type { Client } from '../../server/client';
   styleUrl: './clients.css',
 })
 export class Clients {
+  private readonly request = injectPrivateFetch();
   can = signal({ read: false, write: false });
   busy = signal(false);
   status = signal('');
@@ -21,7 +23,7 @@ export class Clients {
   }
   async start() {
     try {
-      const res = await fetch('/api/clients?permissions');
+      const res = await this.request('/api/clients?permissions');
       if (!res.ok) {
         this.status.set(
           res.status === 401 ? 'Entre para acessar Clientes.' : 'Acesso indisponível.',
@@ -40,7 +42,7 @@ export class Clients {
   async load(page = 0, id?: string) {
     this.busy.set(true);
     try {
-      const res = await fetch('/api/clients?' + (id ? 'id=' + id : 'page=' + page), {
+      const res = await this.request('/api/clients?' + (id ? 'id=' + id : 'page=' + page), {
         headers: { 'X-Client-Search': encodeURIComponent(this.query) },
       });
       if (!res.ok) {
@@ -65,7 +67,7 @@ export class Clients {
     if (this.busy()) return;
     this.busy.set(true);
     try {
-      const res = await fetch('/api/clients', {
+      const res = await this.request('/api/clients', {
         method: c.id ? 'PATCH' : 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(c),

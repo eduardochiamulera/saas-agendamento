@@ -1,3 +1,4 @@
+import { injectPrivateFetch } from './private-session';
 import { Component, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { permissions, type Group, type User } from '../access';
@@ -8,6 +9,7 @@ import { permissions, type Group, type User } from '../access';
   styleUrl: './access-page.css',
 })
 export class AccessPage {
+  private readonly request = injectPrivateFetch();
   groups = signal<Group[]>([]);
   users = signal<User[]>([]);
   busy = signal(false);
@@ -41,7 +43,7 @@ export class AccessPage {
     try {
       if (resource) {
         const entry = resource === 'groups' ? this.group : this.user;
-        const response = await fetch('/api/' + resource, {
+        const response = await this.request('/api/' + resource, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ ...entry, id: entry.id || undefined }),
@@ -57,7 +59,7 @@ export class AccessPage {
         this.message.set('Alterações salvas.');
       }
       const [groups, users] = await Promise.all(
-        ['/api/groups', '/api/users'].map((url) => fetch(url)),
+        ['/api/groups', '/api/users'].map((url) => this.request(url)),
       );
       if (!groups.ok || !users.ok) throw Error();
       this.groups.set(await groups.json());

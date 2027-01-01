@@ -60,6 +60,11 @@ export class AuthPage {
       this.busy.set(false);
     }
   }
+  private clearSession() {
+    this.authenticated.set(false);
+    this.admin.set(false);
+    this.change('login');
+  }
   change(mode: Mode) {
     this.mode.set(mode);
     this.notice.set('');
@@ -79,6 +84,11 @@ export class AuthPage {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body),
       });
+      if (response.status === 401 && (action === 'issue' || action === 'logout')) {
+        this.clearSession();
+        this.notice.set('Sessão expirada. Entre novamente.');
+        return;
+      }
       if (!response.ok) {
         this.notice.set(
           response.status === 429
@@ -98,9 +108,7 @@ export class AuthPage {
         return;
       }
       if (action === 'logout') {
-        this.authenticated.set(false);
-        this.admin.set(false);
-        this.change('login');
+        this.clearSession();
         return;
       }
       this.change(action === 'issue' ? 'logout' : 'login');

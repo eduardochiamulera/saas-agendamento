@@ -1,3 +1,4 @@
+import { injectPrivateFetch } from './private-session';
 import { Component, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -32,6 +33,7 @@ type Catalog = {
   styleUrl: './booking.css',
 })
 export class BookingPage {
+  private readonly request = injectPrivateFetch();
   query = inject(ActivatedRoute).snapshot.queryParamMap;
   router = inject(Router);
   modal = viewChild.required<ElementRef<HTMLDialogElement>>('modal');
@@ -98,7 +100,7 @@ export class BookingPage {
   async load() {
     this.busy.set(true);
     try {
-      const result = await fetch(
+      const result = await this.request(
         '/api/appointments' + (this.date ? '?date=' + encodeURIComponent(this.date) : ''),
       );
       if (!result.ok) {
@@ -136,7 +138,7 @@ export class BookingPage {
     }
     this.busy.set(true);
     try {
-      const response = await fetch('/api/appointments', {
+      const response = await this.request('/api/appointments', {
         method: visit ? 'PATCH' : 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(

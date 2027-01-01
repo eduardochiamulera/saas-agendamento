@@ -119,3 +119,9 @@ Testes de calendário, acesso negado e integração PostgreSQL embarcado via tes
 Sessão integrada na base 1004501 com acesso por #/entrar. Os testes de integração usam migrações das dependências. Renovar revisão e QA para o novo SHA.
 
 #11 · Dev1 integrou o [PR 22](https://github.com/eduardochiamulera/saas-agendamento/pull/22) com o #21 (09c6ec3), preservando rotas e testes de bloqueios e reservas. Validar a contagem no preview integrado antes do merge.
+
+### [#25](https://github.com/eduardochiamulera/saas-agendamento/issues/25) · Dev2 · [task/25](https://github.com/eduardochiamulera/saas-agendamento/tree/task/25)
+
+O guard consulta /api/auth antes de ativar as nove rotas privadas e exige o indicador administrativo em Acessos. Rotas planas preservam a descoberta das ações da Agenda. Os componentes tratam expiração durante consultas e alterações, com retorno ao login em 401, aviso de acesso negado em 403 e indisponibilidade em falha de rede ou 5xx. Não há reenvio automático. A API continua responsável por permissões e isolamento. Ao restaurar uma página congelada pelo navegador, recarregar para revalidar a sessão.
+
+Testes locais de navegação, expiração, saída, autorização e falhas de rede com respostas simuladas. A [#28](https://github.com/eduardochiamulera/saas-agendamento/issues/28) registra evidências de QA. Validar a integração com a entrada pública e histórico do [PR #30](https://github.com/eduardochiamulera/saas-agendamento/pull/30), teclado, duas contas e restauração do histórico em preview desktop e celular. O guard distingue os códigos HTTP recebidos. A consulta de sessão existente no servidor ainda pode responder 401 quando a conexão com o banco falha.

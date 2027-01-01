@@ -1,3 +1,4 @@
+import { injectPrivateFetch } from './private-session';
 import { Component, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { validRange, statuses, type Status, type Summary } from '../summary';
@@ -8,6 +9,7 @@ import { validRange, statuses, type Status, type Summary } from '../summary';
   styleUrl: './dashboard.css',
 })
 export class Dashboard {
+  private readonly request = injectPrivateFetch();
   from = '';
   to = '';
   data = signal<Summary | null>(null);
@@ -34,7 +36,7 @@ export class Dashboard {
     }
     this.busy.set(true);
     try {
-      const response = await fetch(
+      const response = await this.request(
         '/api/dashboard' +
           (current ? '' : '?' + new URLSearchParams({ from: this.from, to: this.to })),
       );

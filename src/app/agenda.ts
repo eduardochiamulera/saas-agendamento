@@ -1,3 +1,4 @@
+import { injectPrivateFetch } from './private-session';
 import { Component, signal, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
@@ -18,6 +19,7 @@ type Payload = {
   styleUrl: './agenda.css',
 })
 export class Agenda {
+  private readonly request = injectPrivateFetch();
   router = inject(Router);
   data = signal<Payload | null>(null);
   date = signal('');
@@ -74,7 +76,7 @@ export class Agenda {
     this.error.set('');
     try {
       if (!date) {
-        const response = await fetch('/api/agenda');
+        const response = await this.request('/api/agenda');
         if (!response.ok) throw response.status;
         date = (await response.json()).today;
       }
@@ -83,7 +85,7 @@ export class Agenda {
       this.view.set(view);
       const { from, to, days } = range(date, view);
       this.days.set(days);
-      const result = await fetch(
+      const result = await this.request(
         '/api/agenda?' + new URLSearchParams({ from, to, employeeId: this.employee }),
       );
       if (!result.ok) throw result.status;

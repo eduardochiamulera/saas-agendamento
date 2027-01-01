@@ -1,3 +1,4 @@
+import { injectPrivateFetch } from './private-session';
 import { Component, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import type { Service } from '../../server/catalog';
@@ -16,6 +17,7 @@ const fresh = (): Service => ({
   styleUrl: './catalog.css',
 })
 export class Catalog {
+  private readonly request = injectPrivateFetch();
   data = signal<{
     write: boolean;
     list: boolean;
@@ -33,7 +35,7 @@ export class Catalog {
   }
   async load() {
     try {
-      const res = await fetch('/api/services');
+      const res = await this.request('/api/services');
       if (!res.ok) {
         this.data.set(null);
         this.message.set(
@@ -81,7 +83,7 @@ export class Catalog {
     }
     this.busy.set(true);
     try {
-      const res = await fetch('/api/services', {
+      const res = await this.request('/api/services', {
         method: v.id ? 'PATCH' : 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(v),
