@@ -12,7 +12,7 @@ Cada linha liga a issue à posição correspondente nos arrays de [critérios](b
 - [#6 Gerenciar grupos, usuários e permissões por conta](https://github.com/eduardochiamulera/saas-agendamento/issues/6) · [telas](prototypes/5.svg) · dev1 · PR em revisão · integração #7 pendente
 - [#7 Ativar o primeiro administrador, entrar e recuperar senha sem e-mail](https://github.com/eduardochiamulera/saas-agendamento/issues/7) · [telas](prototypes/6.svg) · dev1 · PR em revisão · depende de #6
 - [#8 Consultar agenda por mês, semana, dia e colaborador](https://github.com/eduardochiamulera/saas-agendamento/issues/8) · [telas](prototypes/7.svg) · dev1 · revisão
-- [#9 Bloquear períodos de um colaborador ou da empresa](https://github.com/eduardochiamulera/saas-agendamento/issues/9) · [telas](prototypes/8.svg) · pendente
+- [#9 Bloquear períodos de um colaborador ou da empresa](https://github.com/eduardochiamulera/saas-agendamento/issues/9) · [telas](prototypes/8.svg) · dev1 · revisão
 - [#10 Agendar vários serviços com um ou mais colaboradores](https://github.com/eduardochiamulera/saas-agendamento/issues/10) · [telas](prototypes/9.svg) · pendente
 - [#11 Mostrar total de agendamentos por status no dashboard](https://github.com/eduardochiamulera/saas-agendamento/issues/11) · [telas](prototypes/10.svg) · pendente
 
@@ -93,3 +93,12 @@ Teste tests/agenda-db.test.ts com PGlite 0.6.4 e btree_gist nas migrações das 
 
 Sessão integrada na base e7f4b56 com acesso por #/entrar. Os testes de integração usam migrações das dependências. Renovar revisão e QA para o novo SHA.
 Rebase de #19 sobre e7f4b56 após integrar clientes, serviços e colaboradores. Preservadas as demais rotas e verificações automáticas. Migração 008 já aplicada no preview.
+
+### #9 · dev1 · [branch](https://github.com/eduardochiamulera/saas-agendamento/tree/task/9)
+Aplicar db/009-blocks.sql após #8. A API assume agenda_app e trava a conta em READ COMMITTED antes da consulta de conflitos em nova instrução. #10 deve seguir a mesma ordem e testar interseção com bloqueios gerais e individuais. Exclusão auditada. Hora final livre. Em alteração do expediente ou do fuso há validação diferida dos bloqueios futuros.
+A rota #/bloqueios recebe date e employeeId de #8 e #3. Exige escrita, lista bloqueios apenas com leitura, confirma escopo geral e remoção. Fechar retorna à agenda após integração.
+Build, tipos, testes unitários e tests/blocks-db.test.ts no PostgreSQL embarcado PGlite 0.6.4 com btree_gist. Testados isolamento, pausa, bloqueios adjacentes, colisão global, remoção auditada e escrita sem leitura. Após #10, rodar tests/block-race.mjs apenas em preview descartável com PREVIEW_URL, PREVIEW_COOKIE em segredo, TEST_BLOCK e TEST_APPOINTMENT em JSON para o mesmo horário livre. A corrida cria um registro sintético. Aguardando essa execução, revisão dev e arquitetura, integração da navegação e QA independente em PC e celular.
+
+Rebase sobre c078bcd com rotas e verificações acumuladas. Renovar revisão e QA para este SHA.
+
+#9 · Revisão do [PR 20](https://github.com/eduardochiamulera/saas-agendamento/pull/20) por dev2. Dev1 adicionou acesso pelo colaborador salvo com seleção individual e teste Angular de navegação. A API continua exigindo escrita de Agenda.

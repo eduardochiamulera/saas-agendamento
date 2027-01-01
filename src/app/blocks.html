@@ -1,0 +1,43 @@
+<dialog #modal aria-labelledby="heading" (cancel)="close()">
+  <header>Horário · Agenda</header>
+  <h1 id="heading">Bloquear horário</h1>
+  <p role="status">{{ message() }}</p>
+  @if (data(); as info) {
+    <form (ngSubmit)="save()">
+      <label
+        >Alcance<select required name="scope" [(ngModel)]="scope">
+          <option value="" disabled>Selecione</option>
+          <option value="all">Empresa inteira</option>
+          @for (e of info.team; track e.id) {
+            <option [value]="e.id">{{ e.name }}</option>
+          }
+        </select></label
+      >
+      <label
+        >Data · {{ info.timezone
+        }}<input
+          type="date"
+          required
+          name="date"
+          [(ngModel)]="date"
+          (change)="load()"
+          [disabled]="busy()"
+      /></label>
+      <section>
+        <label>Início<input name="start" required type="time" [(ngModel)]="start" /></label
+        ><label>Fim<input name="end" required type="time" [(ngModel)]="end" /></label>
+      </section>
+      <label>Motivo (opcional)<input name="reason" maxlength="300" [(ngModel)]="reason" /></label>
+      <button [disabled]="busy() || !date || !scope || !start || !end || start >= end">
+        Bloquear horário
+      </button>
+    </form>
+    @for (block of info.blocks; track block.id) {
+      <p>{{ employee(block.employeeId) }} · {{ block.start_time }} – {{ block.end_time }}</p>
+      <button class="light" [disabled]="busy()" (click)="save(block.id)">Remover bloqueio</button>
+    }
+  } @else {
+    <button [disabled]="busy()" (click)="load()">Tentar novamente</button>
+  }
+  <button class="light" (click)="close()">Fechar</button>
+</dialog>
