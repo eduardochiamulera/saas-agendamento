@@ -13,6 +13,9 @@
     <form ngNoForm (submit)="save($event)">
       <fieldset [disabled]="busy()">
         <legend>{{ current.id ? 'Editar colaborador' : 'Novo colaborador' }}</legend>
+        @if (current.id) {
+          <a [href]="'#/bloqueios?employeeId=' + current.id">Bloquear horário</a>
+        }
         <label>Nome<input [(ngModel)]="current.name" maxlength="120" required /></label>
         <label
           >E-mail de acesso

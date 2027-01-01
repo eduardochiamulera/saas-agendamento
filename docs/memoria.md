@@ -100,3 +100,5 @@ A rota #/bloqueios recebe date e employeeId de #8 e #3. Exige escrita, lista blo
 Build, tipos, testes unitários e tests/blocks-db.test.ts no PostgreSQL embarcado PGlite 0.6.4 com btree_gist. Testados isolamento, pausa, bloqueios adjacentes, colisão global, remoção auditada e escrita sem leitura. Após #10, rodar tests/block-race.mjs apenas em preview descartável com PREVIEW_URL, PREVIEW_COOKIE em segredo, TEST_BLOCK e TEST_APPOINTMENT em JSON para o mesmo horário livre. A corrida cria um registro sintético. Aguardando essa execução, revisão dev e arquitetura, integração da navegação e QA independente em PC e celular.
 
 Rebase sobre c078bcd com rotas e verificações acumuladas. Renovar revisão e QA para este SHA.
+
+#9 · Revisão do [PR 20](https://github.com/eduardochiamulera/saas-agendamento/pull/20) por dev2. Dev1 adicionou acesso pelo colaborador salvo com seleção individual e teste Angular de navegação. A API continua exigindo escrita de Agenda.
