@@ -1,3 +1,4 @@
+import { injectPrivateFetch } from './private-session';
 import { Component, signal, inject } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { validate, zones, type Company, type Slot } from '../company';
@@ -8,6 +9,7 @@ import { validate, zones, type Company, type Slot } from '../company';
   styleUrl: './company.css',
 })
 export class CompanyPage {
+  private readonly request = injectPrivateFetch();
   private fb = inject(NonNullableFormBuilder);
   labels = ['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado', 'Domingo'];
   zones = zones;
@@ -35,7 +37,7 @@ export class CompanyPage {
   busy = signal(false);
   async ngOnInit() {
     try {
-      const response = await fetch('/api/company');
+      const response = await this.request('/api/company');
       if ([401, 403].includes(response.status)) {
         this.status.set('Entre como administrador para configurar a empresa.');
         return;
@@ -63,7 +65,7 @@ export class CompanyPage {
     this.busy.set(true);
     this.status.set('Salvando…');
     try {
-      const response = await fetch('/api/company', {
+      const response = await this.request('/api/company', {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body),

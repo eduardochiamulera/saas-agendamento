@@ -1,3 +1,4 @@
+import { injectPrivateFetch } from './private-session';
 import { Component, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 interface Shift {
@@ -21,6 +22,7 @@ const empty = (): Employee => ({ name: '', email: '', color: '#087564', shifts: 
   styleUrl: './employees.css',
 })
 export class Employees {
+  private readonly request = injectPrivateFetch();
   days = ['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado', 'Domingo'];
   current = empty();
   employees = signal<Employee[]>([]);
@@ -34,7 +36,7 @@ export class Employees {
   async load() {
     this.ready.set(false);
     try {
-      const res = await fetch('/api/employees');
+      const res = await this.request('/api/employees');
       if ([401, 403].includes(res.status)) {
         this.message.set('Acesso restrito a administradores. Entre com uma conta autorizada.');
         return;
@@ -73,7 +75,7 @@ export class Employees {
     if (this.busy()) return;
     this.busy.set(true);
     try {
-      const res = await fetch('/api/employees', {
+      const res = await this.request('/api/employees', {
         method: this.current.id ? 'PATCH' : 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(this.current),

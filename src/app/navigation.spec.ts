@@ -1,43 +1,85 @@
 import { Location } from '@angular/common';
+import { provideLocationMocks } from '@angular/common/testing';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { routes } from './app.routes';
 
-describe('public navigation', () => {
+describe('navegação entre cadastros e início', () => {
   let harness: RouterTestingHarness;
-  let request: ReturnType<typeof vi.spyOn>;
-
+  let active: boolean;
   beforeEach(async () => {
-    request = vi.spyOn(globalThis, 'fetch').mockImplementation(async () => new Response(null, { status: 401 }));
-    TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
+    active = true;
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async (url) => {
+      if (!active) return new Response(null, { status: 401 });
+      switch (url) {
+        case '/api/auth':
+          return Response.json({ admin: true });
+        case '/api/employees':
+          return Response.json({ employees: [], hours: [] });
+        case '/api/services':
+          return Response.json({ services: [], team: [], list: true, write: true });
+        case '/api/clients?permissions':
+          return Response.json({ read: false, write: true });
+        default:
+          throw new Error('Consulta inesperada');
+      }
+    });
+    TestBed.configureTestingModule({ providers: [provideRouter(routes), provideLocationMocks()] });
+    TestBed.inject(Router).setUpLocationChangeListener();
     harness = await RouterTestingHarness.create();
   });
 
-  afterEach(() => request.mockRestore());
+  afterEach(() => vi.restoreAllMocks());
 
   it.each(['/clientes', '/servicos', '/colaboradores'])(
-    'returns from %s to the login screen without an empty shell',
-    async (privatePath) => {
-      await harness.navigateByUrl(privatePath);
+    'retorna de %s para o login após expiração',
+    async (path) => {
+      await harness.navigateByUrl(path);
+      expect(TestBed.inject(Router).url).toBe(path);
+      expect(harness.routeNativeElement?.querySelector('a[href="#/"]')?.textContent).toContain(
+        'Início',
+      );
+      active = false;
       await harness.navigateByUrl('/');
-      const heading = harness.routeNativeElement?.querySelector('h1');
-      expect(heading?.textContent).toContain('Entrar');
+      await harness.fixture.whenStable();
+      expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toContain('Entrar');
       expect(harness.routeNativeElement?.querySelector('button')?.textContent).toContain('Entrar');
     },
   );
 
-  it('keeps browser history navigation on the public login route', async () => {
+  it('limpa atalhos ao voltar para um cadastro expirado com a tela de conta ainda montada', async () => {
+    await harness.navigateByUrl('/colaboradores');
+    await harness.navigateByUrl('/entrar');
+    await harness.fixture.whenStable();
+    await vi.waitFor(() =>
+      expect(harness.routeNativeElement?.textContent).toContain('Sessão ativa'),
+    );
+    expect(harness.routeNativeElement?.querySelector('a[href="#/acessos"]')).toBeTruthy();
+    active = false;
+    TestBed.inject(Location).back();
+    await vi.waitFor(() =>
+      expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toContain('Entrar'),
+    );
+    expect(TestBed.inject(Router).url).toBe('/entrar');
+    expect(harness.routeNativeElement?.querySelector('a[href="#/acessos"]')).toBeNull();
+    expect(harness.routeNativeElement?.textContent).not.toContain('Sessão ativa');
+  });
+
+  it('revalida o histórico ao voltar e avançar', async () => {
     const router = TestBed.inject(Router);
     const location = TestBed.inject(Location);
     await harness.navigateByUrl('/clientes');
-    await router.navigateByUrl('/');
-    await new Promise((resolve) => setTimeout(resolve, 0));
+    await harness.navigateByUrl('/');
     location.back();
-    await new Promise((resolve) => setTimeout(resolve, 0));
-    await router.navigateByUrl('/');
-    expect(router.url).toBe('/entrar');
+    await vi.waitFor(() => expect(router.url).toBe('/clientes'));
+    await harness.fixture.whenStable();
+    expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toContain('Clientes');
+    active = false;
+    location.forward();
+    await vi.waitFor(() => expect(router.url).toBe('/entrar'));
+    await harness.fixture.whenStable();
     expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toContain('Entrar');
   });
 });

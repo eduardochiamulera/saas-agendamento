@@ -1,3 +1,4 @@
+import { injectPrivateFetch } from './private-session';
 import { Component, inject, signal, viewChild, ElementRef } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
@@ -57,6 +58,7 @@ type Info = {
   ],
 })
 export class Blocks {
+  private readonly request = injectPrivateFetch();
   route = inject(ActivatedRoute).snapshot.queryParamMap;
   router = inject(Router);
   dialog = viewChild.required<ElementRef<HTMLDialogElement>>('modal');
@@ -83,7 +85,7 @@ export class Blocks {
   async load() {
     this.busy.set(true);
     try {
-      const result = await fetch(
+      const result = await this.request(
         '/api/blocks' + (this.date ? '?date=' + encodeURIComponent(this.date) : ''),
       );
       if (!result.ok) {
@@ -119,7 +121,7 @@ export class Blocks {
       return;
     this.busy.set(true);
     try {
-      const result = await fetch('/api/blocks', {
+      const result = await this.request('/api/blocks', {
         method: id ? 'DELETE' : 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(

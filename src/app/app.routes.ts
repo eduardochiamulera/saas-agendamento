@@ -1,18 +1,10 @@
 import { Routes } from '@angular/router';
-export const routes: Routes = [
-  { path: '', pathMatch: 'full', redirectTo: 'entrar' },
-  { path: 'entrar', loadComponent: () => import('./auth-page').then((m) => m.AuthPage) },
+import { AccessError, requireSession } from './private-session';
+
+const privateRoutes: Routes = [
   {
     path: 'acessos',
-    canActivate: [
-      async () => {
-        try {
-          return (await fetch('/api/groups')).ok;
-        } catch {
-          return false;
-        }
-      },
-    ],
+    data: { admin: true },
     loadComponent: () => import('./access-page').then((m) => m.AccessPage),
   },
   { path: 'empresa', loadComponent: () => import('./company').then((m) => m.CompanyPage) },
@@ -23,5 +15,17 @@ export const routes: Routes = [
   { path: 'bloqueios', loadComponent: () => import('./blocks').then((m) => m.Blocks) },
   { path: 'agendar', loadComponent: () => import('./booking').then((m) => m.BookingPage) },
   { path: 'dashboard', loadComponent: () => import('./dashboard').then((m) => m.Dashboard) },
+];
+
+export const routes: Routes = [
+  { path: '', pathMatch: 'full', redirectTo: 'entrar' },
+  { path: 'entrar', loadComponent: () => import('./auth-page').then((m) => m.AuthPage) },
+  { path: 'sem-permissao', component: AccessError },
+  { path: 'indisponivel', component: AccessError },
+  ...privateRoutes.map((route) => ({
+    ...route,
+    canActivate: [requireSession],
+    runGuardsAndResolvers: 'always' as const,
+  })),
   { path: '**', redirectTo: 'entrar' },
 ];

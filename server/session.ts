@@ -19,10 +19,14 @@ export function sessionDigest(req: Request) {
     ?.slice(cookieName.length + 1);
   return value && /^[\w-]{43}$/.test(value) ? digest(value) : null;
 }
-export async function session(req: Request): Promise<RequestContext | null> {
+export async function session(
+  req: Request,
+  options: { reportUnavailable?: boolean } = {},
+): Promise<RequestContext | null> {
   const key = sessionDigest(req);
-  if (!key || !process.env['DATABASE_URL']) return null;
+  if (!key) return null;
   try {
+    if (!process.env['DATABASE_URL']) throw new Error('Banco indisponível');
     const sql = neon(process.env['DATABASE_URL']);
     const rows =
       await sql`SELECT s.account_id,s.user_id,g.system_admin,p.permission FROM auth_sessions s
@@ -43,7 +47,8 @@ WHERE s.digest=${key} AND s.expires_at>now() AND u.active`;
         );
       },
     };
-  } catch {
+  } catch (error) {
+    if (options.reportUnavailable) throw error;
     return null;
   }
 }

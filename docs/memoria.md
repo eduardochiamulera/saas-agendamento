@@ -123,3 +123,13 @@ Sessão integrada na base 1004501 com acesso por #/entrar. Os testes de integra�
 ### #23 + #26 · dev1 · task/23
 A raiz pública agora é encaminhada pelo roteador para #/entrar, sem formulário técnico de QA, menus de módulos ou conteúdo condicional fora do router-outlet. O fallback de rotas desconhecidas também retorna ao login. Isso corrige a entrada pública de #23 e prepara o retorno a #/ sem tela vazia de #26. A proteção global das rotas privadas permanece no escopo posterior de #25.
 Testes cobrem a ausência de acesso técnico e links públicos no shell da aplicação e a configuração de redirecionamento da raiz e do fallback. Rodar check, testes e build antes do preview. Aguardar revisão cruzada, arquitetura e QA.
+
+### [#25](https://github.com/eduardochiamulera/saas-agendamento/issues/25) · Dev2 · [task/25](https://github.com/eduardochiamulera/saas-agendamento/tree/task/25)
+
+O guard consulta /api/auth antes de ativar as nove rotas privadas e exige o indicador administrativo em Acessos. Rotas planas preservam a descoberta das ações da Agenda. Os componentes tratam expiração durante consultas e alterações, com retorno ao login em 401, aviso de acesso negado em 403 e indisponibilidade em falha de rede ou 5xx. Não há reenvio automático. A API continua responsável por permissões e isolamento. Ao restaurar uma página congelada pelo navegador, recarregar para revalidar a sessão.
+
+Testes locais de navegação, expiração, saída, autorização e falhas de rede com respostas simuladas. A [#28](https://github.com/eduardochiamulera/saas-agendamento/issues/28) registra evidências de QA. Validar a integração com a entrada pública e histórico do [PR #30](https://github.com/eduardochiamulera/saas-agendamento/pull/30), teclado, duas contas e restauração do histórico em preview desktop e celular. O guard distingue os códigos HTTP recebidos. GET /api/auth responde 503 quando a consulta ao banco falha. Tentar novamente reabre somente rotas privadas conhecidas e não repete alterações.
+
+Integração do #30 com o #31. Testes de histórico com sessão válida nos cadastros e retorno ao login após expiração.
+
+#25 · Reteste de QA em da54cf4. O histórico podia redirecionar de volta para a mesma instância de AuthPage, mantendo os atalhos de administrador após a expiração. A guarda agora sinaliza a expiração à tela montada. A tela limpa o estado da conta, os códigos e os atalhos, e ignora respostas de autenticação anteriores. O teste com Location.back() reproduziu a falha antes da correção. Repetir no preview em PC e celular.

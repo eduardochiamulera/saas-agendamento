@@ -1,4 +1,7 @@
-import { Component, ElementRef, signal, viewChild } from '@angular/core';
+import { Component, ElementRef, inject, signal, viewChild } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { sessionExpired } from './private-session';
+
 type Mode = 'login' | 'create' | 'reset' | 'issue' | 'logout';
 @Component({
   selector: 'auth-page',
@@ -47,20 +50,42 @@ export class AuthPage {
   codes = signal<string[]>([]);
   admin = signal(false);
   authenticated = signal(false);
+  private generation = 0;
+  constructor() {
+    inject(sessionExpired)
+      .pipe(takeUntilDestroyed())
+      .subscribe(() => {
+        this.generation++;
+        this.clearSession();
+        this.busy.set(false);
+        this.notice.set('Sessão expirada. Entre novamente.');
+      });
+  }
   async ngOnInit() {
+    const generation = this.generation;
     try {
       const response = await fetch('/api/auth');
       if (response.ok) {
-        this.admin.set((await response.json()).admin);
+        const { admin } = await response.json();
+        if (generation !== this.generation) return;
+        this.admin.set(admin);
         this.authenticated.set(true);
         this.mode.set('logout');
       }
     } catch {
+      if (generation !== this.generation) return;
       this.notice.set('Não foi possível consultar sua sessão.');
     } finally {
-      this.busy.set(false);
-      this.focusTitle();
+      if (generation === this.generation) {
+        this.busy.set(false);
+        this.focusTitle();
+      }
     }
+  }
+  private clearSession() {
+    this.authenticated.set(false);
+    this.admin.set(false);
+    this.change('login');
   }
   change(mode: Mode) {
     this.mode.set(mode);
@@ -74,6 +99,7 @@ export class AuthPage {
   async submit(event: SubmitEvent) {
     event.preventDefault();
     if (this.busy()) return;
+    const generation = this.generation;
     this.busy.set(true);
     const form = event.currentTarget as HTMLFormElement;
     const action = this.mode();
@@ -85,6 +111,12 @@ export class AuthPage {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body),
       });
+      if (generation !== this.generation) return;
+      if (response.status === 401 && (action === 'issue' || action === 'logout')) {
+        this.clearSession();
+        this.notice.set('Sessão expirada. Entre novamente.');
+        return;
+      }
       if (!response.ok) {
         this.notice.set(
           response.status === 429
@@ -98,15 +130,14 @@ export class AuthPage {
         return;
       }
       const result = await response.json();
+      if (generation !== this.generation) return;
       form.reset();
       if (action === 'login') {
         await this.ngOnInit();
         return;
       }
       if (action === 'logout') {
-        this.authenticated.set(false);
-        this.admin.set(false);
-        this.change('login');
+        this.clearSession();
         return;
       }
       this.change(action === 'issue' ? 'logout' : 'login');
@@ -124,9 +155,10 @@ export class AuthPage {
         this.codes.set([result.code]);
       }
     } catch {
+      if (generation !== this.generation) return;
       this.notice.set('Falha de conexão. Confira o acesso antes de repetir.');
     } finally {
-      this.busy.set(false);
+      if (generation === this.generation) this.busy.set(false);
     }
   }
 }
