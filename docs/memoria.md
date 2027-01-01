@@ -13,7 +13,7 @@ Cada linha liga a issue à posição correspondente nos arrays de [critérios](b
 - [#7 Ativar o primeiro administrador, entrar e recuperar senha sem e-mail](https://github.com/eduardochiamulera/saas-agendamento/issues/7) · [telas](prototypes/6.svg) · dev1 · PR em revisão · depende de #6
 - [#8 Consultar agenda por mês, semana, dia e colaborador](https://github.com/eduardochiamulera/saas-agendamento/issues/8) · [telas](prototypes/7.svg) · dev1 · revisão
 - [#9 Bloquear períodos de um colaborador ou da empresa](https://github.com/eduardochiamulera/saas-agendamento/issues/9) · [telas](prototypes/8.svg) · dev1 · revisão
-- [#10 Agendar vários serviços com um ou mais colaboradores](https://github.com/eduardochiamulera/saas-agendamento/issues/10) · [telas](prototypes/9.svg) · pendente
+- [#10 Agendar vários serviços com um ou mais colaboradores](https://github.com/eduardochiamulera/saas-agendamento/issues/10) · [telas](prototypes/9.svg) · dev1 · [PR 21](https://github.com/eduardochiamulera/saas-agendamento/pull/21) em revisão
 - [#11 Mostrar total de agendamentos por status no dashboard](https://github.com/eduardochiamulera/saas-agendamento/issues/11) · [telas](prototypes/10.svg) · pendente
 
 ### Verificação da #1
@@ -102,3 +102,12 @@ Build, tipos, testes unitários e tests/blocks-db.test.ts no PostgreSQL embarcad
 Rebase sobre c078bcd com rotas e verificações acumuladas. Renovar revisão e QA para este SHA.
 
 #9 · Revisão do [PR 20](https://github.com/eduardochiamulera/saas-agendamento/pull/20) por dev2. Dev1 adicionou acesso pelo colaborador salvo com seleção individual e teste Angular de navegação. A API continua exigindo escrita de Agenda.
+
+### #10 · dev1 · [branch](https://github.com/eduardochiamulera/saas-agendamento/tree/task/10)
+Aplicar db/010-appointments.sql após #9. A rota #/agendar recebe date e employeeId. O modal mostra sequência, término e subtotal, com até 50 etapas por envio para limitar trabalho por requisição. A API recalcula dados e valida escalas, equipe, bloqueios e períodos ocupados. POST exige escrita de Agenda e leitura de Clientes e Serviços. GET sem leitura de Agenda omite visitas. PATCH exige também leitura de Agenda para alterar uma visita por versão.
+O lock da conta em READ COMMITTED precede verificação e gravação, como em #9. Exclusão GiST parcial impede dupla ocupação. Histórico e cancelamento ficam na mesma transação. Repetir a chave do mesmo autor com os mesmos dados não duplica a visita. O modal preserva escolhas após falha.
+Testes unitários e tests/booking-db.test.ts com PGlite 0.6.4 e btree_gist sobre migrações #2 a #9. Cobrem recusa de colaborador externo, rollback na etapa final, repetição, conflito, cancelamento e liberação. Em preview descartável usar tests/booking-race.mjs com PREVIEW_URL, PREVIEW_COOKIE secreto e TEST_APPOINTMENT JSON válido para horário livre e requestId inédito. Comparar com tests/block-race.mjs em outra vaga. Restam corridas reais, revisão de dev e arquitetura e aceite independente PC/celular.
+
+Sessão integrada na base 1004501 com acesso por #/entrar. Os testes de integração usam migrações das dependências. Renovar revisão e QA para o novo SHA.
+
+Integração da #10 com a agenda e os bloqueios da #9. A rota #/agendar já pode ser aberta pela agenda com data e colaborador. Mantidas as verificações anteriores no script check. Repetir o QA e as corridas no preview integrado.

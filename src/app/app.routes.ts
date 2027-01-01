@@ -20,4 +20,5 @@ export const routes: Routes = [
   { path: 'clientes', loadComponent: () => import('./clients').then((m) => m.Clients) },
   { path: 'agenda', loadComponent: () => import('./agenda').then((m) => m.Agenda) },
   { path: 'bloqueios', loadComponent: () => import('./blocks').then((m) => m.Blocks) },
+  { path: 'agendar', loadComponent: () => import('./booking').then((m) => m.BookingPage) },
 ];

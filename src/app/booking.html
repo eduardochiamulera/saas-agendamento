@@ -1,0 +1,88 @@
+<dialog #modal aria-labelledby="heading" (cancel)="close()">
+  <header>Horário · Agenda</header>
+  <h1 id="heading">Agendamento</h1>
+  <p role="status">{{ message() }}</p>
+  @if (data(); as info) {
+    <label
+      >Data · {{ info.timezone
+      }}<input type="date" [disabled]="busy()" [(ngModel)]="date" (change)="load()"
+    /></label>
+    @if (info.create) {
+      <form #form="ngForm" (ngSubmit)="save()">
+        <fieldset [disabled]="busy()">
+          <label
+            >Cliente<select required name="client" [(ngModel)]="clientId">
+              <option value="">Selecione</option>
+              @for (c of info.clients; track c.id) {
+                <option [value]="c.id">{{ c.name }}</option>
+              }
+            </select></label
+          >
+          <label>Início<input name="start" required type="time" [(ngModel)]="start" /></label>
+          @for (item of items; track $index; let i = $index) {
+            <article>
+              <strong>Etapa {{ i + 1 }} · {{ clock(i) }} – {{ clock(i + 1) }}</strong>
+              <label
+                >Serviço<select
+                  required
+                  [name]="'service' + i"
+                  [ngModel]="item.serviceId"
+                  (ngModelChange)="select(i, $event)"
+                >
+                  <option value="">Selecione</option>
+                  @for (s of info.services; track s.id) {
+                    <option [value]="s.id">{{ s.description }} · {{ s.duration_min }} min</option>
+                  }
+                </select></label
+              >
+              <label
+                >Colaborador<select required [name]="'employee' + i" [(ngModel)]="item.employeeId">
+                  <option value="">Selecione</option>
+                  @for (person of team(item.serviceId); track person.id) {
+                    <option [value]="person.id">{{ person.name }}</option>
+                  }
+                </select></label
+              >
+              @if (i > 0) {
+                <button type="button" (click)="up(i)">Subir etapa</button>
+              }
+              @if (items.length > 1) {
+                <button type="button" (click)="items.splice(i, 1)">Remover</button>
+              }
+            </article>
+          }
+          <button
+            type="button"
+            [disabled]="items.length >= 50"
+            (click)="items.push({ serviceId: '', employeeId: '' })"
+          >
+            + Serviço
+          </button>
+          <p>{{ minutes(items.length) }} min · Fim {{ clock(items.length) }} · {{ price() }}</p>
+          <button [disabled]="form.invalid || !date || busy()">Agendar visita</button>
+        </fieldset>
+      </form>
+    } @else {
+      <p>Para criar uma visita, solicite leitura de Clientes e Serviços.</p>
+    }
+    @if (info.appointments.length) {
+      <h2>Visitas do dia</h2>
+    }
+    @for (v of info.appointments; track v.id) {
+      <article>
+        <strong>{{ v.time }} · {{ v.client }} · {{ v.team }}</strong>
+        <p>{{ states[v.status] }}</p>
+        @if (v.status === 'scheduled' || v.status === 'confirmed') {
+          @for (status of changes; track status) {
+            @if (v.status !== status) {
+              <button [disabled]="busy()" (click)="save(v, status)">{{ states[status] }}</button>
+            }
+          }
+        }
+      </article>
+    }
+  } @else {
+    <button (click)="load()" [disabled]="busy()">Tentar novamente</button>
+  }
+  <button type="button" (click)="close()">Fechar</button>
+</dialog>
