@@ -49,6 +49,24 @@ describe('navegação entre cadastros e início', () => {
     },
   );
 
+  it('limpa atalhos ao voltar para um cadastro expirado com a tela de conta ainda montada', async () => {
+    await harness.navigateByUrl('/colaboradores');
+    await harness.navigateByUrl('/entrar');
+    await harness.fixture.whenStable();
+    await vi.waitFor(() =>
+      expect(harness.routeNativeElement?.textContent).toContain('Sessão ativa'),
+    );
+    expect(harness.routeNativeElement?.querySelector('a[href="#/acessos"]')).toBeTruthy();
+    active = false;
+    TestBed.inject(Location).back();
+    await vi.waitFor(() =>
+      expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toContain('Entrar'),
+    );
+    expect(TestBed.inject(Router).url).toBe('/entrar');
+    expect(harness.routeNativeElement?.querySelector('a[href="#/acessos"]')).toBeNull();
+    expect(harness.routeNativeElement?.textContent).not.toContain('Sessão ativa');
+  });
+
   it('revalida o histórico ao voltar e avançar', async () => {
     const router = TestBed.inject(Router);
     const location = TestBed.inject(Location);

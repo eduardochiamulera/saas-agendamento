@@ -1,5 +1,13 @@
-import { Component, DestroyRef, inject } from '@angular/core';
+import { Component, DestroyRef, inject, InjectionToken } from '@angular/core';
 import { ActivatedRoute, CanActivateFn, Router, RouterLink } from '@angular/router';
+
+import { Subject } from 'rxjs';
+
+// Ao voltar no histórico, o Angular pode reutilizar o login já montado.
+export const sessionExpired = new InjectionToken<Subject<void>>('sessionExpired', {
+  providedIn: 'root',
+  factory: () => new Subject<void>(),
+});
 
 function destination(status: number, path?: string) {
   if (status === 401) return '/entrar';
@@ -9,8 +17,11 @@ function destination(status: number, path?: string) {
 
 export const requireSession: CanActivateFn = async (route) => {
   const router = inject(Router);
+  const expired = inject(sessionExpired);
+  const navigationId = router.currentNavigation()?.id;
   try {
     const response = await fetch('/api/auth', { cache: 'no-store' });
+    if (response.status === 401 && router.currentNavigation()?.id === navigationId) expired.next();
     if (!response.ok) return router.parseUrl(destination(response.status, route.routeConfig?.path));
     const session = await response.json();
     if (typeof session?.admin !== 'boolean')
