@@ -1,0 +1,74 @@
+<main>
+  <a href="#/">← Início</a>
+  <h1>Colaboradores</h1>
+  @if (ready()) {
+    <nav>
+      <button (click)="select()" [disabled]="busy()">+ Novo</button>
+      @for (e of employees(); track e.id) {
+        <button [disabled]="busy()" (click)="select(e)">
+          <i [style.background]="e.color"></i>{{ e.name }}
+        </button>
+      }
+    </nav>
+    <form ngNoForm (submit)="save($event)">
+      <fieldset [disabled]="busy()">
+        <legend>{{ current.id ? 'Editar colaborador' : 'Novo colaborador' }}</legend>
+        @if (current.id) {
+          <a [href]="'#/bloqueios?employeeId=' + current.id">Bloquear horário</a>
+        }
+        <label>Nome<input [(ngModel)]="current.name" maxlength="120" required /></label>
+        <label
+          >E-mail de acesso
+          @if (current.id) {
+            (altere na administração de usuários)
+          }
+          <input [(ngModel)]="current.email" type="email" required [readOnly]="!!current.id"
+        /></label>
+        <label>Cor<input [(ngModel)]="current.color" type="color" /> {{ current.color }}</label>
+        <h2>Disponibilidade semanal</h2>
+        <p>Selecione uma faixa do expediente para adicioná-la e ajuste os horários.</p>
+        @for (day of days; track day; let i = $index) {
+          <section>
+            <strong>{{ day }}</strong>
+            @for (h of ranges(hours, i + 1); track h) {
+              <button
+                type="button"
+                (click)="add(h)"
+                [attr.aria-label]="day + ' adicionar ' + time(h.start) + ' até ' + time(h.end)"
+              >
+                + {{ time(h.start) }} – {{ time(h.end) }}
+              </button>
+            }
+            @for (s of ranges(current.shifts, i + 1); track s) {
+              <div>
+                <label
+                  >Início<input
+                    type="time"
+                    required
+                    [ngModel]="time(s.start)"
+                    (ngModelChange)="s.start = minutes($event)"
+                /></label>
+                <label
+                  >Fim<input
+                    required
+                    pattern="([01][0-9]|2[0-3]):[0-5][0-9]|24:00"
+                    placeholder="HH:mm"
+                    [ngModel]="time(s.end)"
+                    (change)="s.end = minutes($any($event.target).value)"
+                /></label>
+                <button type="button" (click)="remove(s)">Remover</button>
+              </div>
+            } @empty {
+              <small>Indisponível</small>
+            }
+          </section>
+        }
+        <button class="save">Salvar colaborador</button>
+      </fieldset>
+    </form>
+  }
+  <p role="status">{{ message() }}</p>
+  @if (!ready() && message()) {
+    <button (click)="load()">Tentar novamente</button>
+  }
+</main>

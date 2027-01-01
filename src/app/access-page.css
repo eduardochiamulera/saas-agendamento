@@ -1,0 +1,58 @@
+:host {
+  width: min(94vw, 920px);
+  margin: 24px auto;
+}
+main,
+table,
+select {
+  width: 100%;
+}
+fieldset {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 32px;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+section {
+  min-width: 0;
+}
+select {
+  display: block;
+  padding: 12px;
+  border: 1px solid #93aaa5;
+  font: inherit;
+  border-radius: 8px;
+  margin: 6px 0 18px;
+}
+th,
+td {
+  padding: 8px 2px;
+  border-bottom: 1px solid #e1edec;
+  font-size: 14px;
+}
+th:first-child {
+  text-align: left;
+}
+input[type='checkbox'] {
+  accent-color: #076759;
+  width: 22px;
+  height: 22px;
+  margin: 4px auto;
+}
+.option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 0;
+  overflow-wrap: anywhere;
+}
+.option input[type='checkbox'] {
+  margin: 4px 0;
+  flex: none;
+}
+[role='status'] {
+  font-weight: 600;
+  color: #076759;
+}
