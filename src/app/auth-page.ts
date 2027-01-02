@@ -51,6 +51,9 @@ export class AuthPage {
   admin = signal(false);
   authenticated = signal(false);
   private generation = 0;
+  private setDocumentTitle(mode = this.mode()) {
+    document.title = 'Horário · ' + (mode === 'logout' ? 'Sessão ativa' : this.titles[mode]);
+  }
   constructor() {
     inject(sessionExpired)
       .pipe(takeUntilDestroyed())
@@ -62,6 +65,7 @@ export class AuthPage {
       });
   }
   async ngOnInit() {
+    this.setDocumentTitle();
     const generation = this.generation;
     try {
       const response = await fetch('/api/auth');
@@ -71,6 +75,7 @@ export class AuthPage {
         this.admin.set(admin);
         this.authenticated.set(true);
         this.mode.set('logout');
+        this.setDocumentTitle('logout');
       }
     } catch {
       if (generation !== this.generation) return;
@@ -89,6 +94,7 @@ export class AuthPage {
   }
   change(mode: Mode) {
     this.mode.set(mode);
+    this.setDocumentTitle(mode);
     this.notice.set('');
     this.codes.set([]);
     this.focusTitle();
