@@ -9,13 +9,15 @@ import { routes } from './app.routes';
 describe('navegação entre cadastros e início', () => {
   let harness: RouterTestingHarness;
   let active: boolean;
+  let admin: boolean;
   beforeEach(async () => {
     active = true;
+    admin = true;
     vi.spyOn(globalThis, 'fetch').mockImplementation(async (url) => {
       if (!active) return new Response(null, { status: 401 });
       switch (url) {
         case '/api/auth':
-          return Response.json({ admin: true });
+          return Response.json({ admin });
         case '/api/employees':
           return Response.json({ employees: [], hours: [] });
         case '/api/services':

@@ -124,6 +124,9 @@ Sessão integrada na base 1004501 com acesso por #/entrar. Os testes de integra�
 A raiz pública agora é encaminhada pelo roteador para #/entrar, sem formulário técnico de QA, menus de módulos ou conteúdo condicional fora do router-outlet. O fallback de rotas desconhecidas também retorna ao login. Isso corrige a entrada pública de #23 e prepara o retorno a #/ sem tela vazia de #26. A proteção global das rotas privadas permanece no escopo posterior de #25.
 Testes cobrem a ausência de acesso técnico e links públicos no shell da aplicação e a configuração de redirecionamento da raiz e do fallback. Rodar check, testes e build antes do preview. Aguardar revisão cruzada, arquitetura e QA.
 
+### #32 · dev1 · task/32
+Corrigir o título do documento na entrada pública para acompanhar Entrar, Criar conta, Definir nova senha e Sessão ativa. A produção revelou o título legado Horário · Acesso técnico após a integração da #23. Adicionado teste Angular para a troca dinâmica de título. Aguardar revisão cruzada, arquitetura e QA em preview antes de publicar.
+
 ### [#25](https://github.com/eduardochiamulera/saas-agendamento/issues/25) · Dev2 · [task/25](https://github.com/eduardochiamulera/saas-agendamento/tree/task/25)
 
 O guard consulta /api/auth antes de ativar as nove rotas privadas e exige o indicador administrativo em Acessos. Rotas planas preservam a descoberta das ações da Agenda. Os componentes tratam expiração durante consultas e alterações, com retorno ao login em 401, aviso de acesso negado em 403 e indisponibilidade em falha de rede ou 5xx. Não há reenvio automático. A API continua responsável por permissões e isolamento. Ao restaurar uma página congelada pelo navegador, recarregar para revalidar a sessão.
