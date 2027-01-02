@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="920" viewBox="0 0 1500 920" role="img" aria-labelledby="title desc" font-family="Arial,sans-serif">
+<title id="title">Colaborador, usuário vinculado e grupos separados</title>
+<desc id="desc">Proposta para computador e celular com vínculo obrigatório entre usuário e colaborador, grupo em tela própria e horário selecionável ou digitável.</desc>
+<rect width="1500" height="920" fill="#dbe7e4"/>
+<text x="24" y="31" fill="#143737" font-size="17">PROPOSTA 12 · COMPUTADOR · COLABORADOR</text>
+<rect x="24" y="48" width="990" height="836" rx="22" fill="white"/>
+<text x="54" y="99" fill="#006b54" font-size="17">← Voltar para Início</text>
+<text x="54" y="148" fill="#143737" font-size="32" font-weight="bold">Novo colaborador</text>
+<text x="54" y="181" fill="#495f69" font-size="16">Cadastro profissional · o acesso ao sistema é definido pelo usuário vinculado</text>
+<text x="54" y="231" fill="#143737">Nome do colaborador *</text><rect x="54" y="244" width="422" height="48" rx="8" fill="#fff" stroke="#819d99"/><text x="68" y="275" fill="#495f69">Ana Silva</text>
+<text x="506" y="231" fill="#143737">Usuário vinculado *</text><rect x="506" y="244" width="454" height="48" rx="8" fill="#fff" stroke="#819d99"/><text x="520" y="275" fill="#143737">ana@exemplo.com  ▾</text>
+<text x="506" y="319" fill="#006b54">+ Criar usuário</text><text x="54" y="319" fill="#495f69">Uma pessoa pode ser usuário e colaborador</text>
+<rect x="54" y="348" width="906" height="107" rx="10" fill="#edf4f3"/>
+<text x="70" y="378" fill="#143737" font-weight="bold">Acesso do usuário vinculado</text>
+<text x="70" y="406" fill="#143737">Grupos: Atendimento · leitura de Agenda e Clientes</text>
+<text x="70" y="434" fill="#006b54">Gerenciar grupos do usuário</text>
+<text x="54" y="501" fill="#143737" font-size="21" font-weight="bold">Disponibilidade semanal</text>
+<text x="54" y="533" fill="#495f69">Selecione no controle ou digite HH:mm. Horário final deve ser posterior ao início.</text>
+<text x="54" y="579" fill="#143737">Segunda · Início</text><rect x="54" y="591" width="204" height="48" rx="8" fill="white" stroke="#819d99"/><text x="70" y="621" fill="#143737">09:00    ◷</text>
+<text x="282" y="579" fill="#143737">Fim</text><rect x="282" y="591" width="204" height="48" rx="8" fill="white" stroke="#819d99"/><text x="298" y="621" fill="#143737">12:00    ◷</text>
+<text x="54" y="682" fill="#b03525" font-size="15">Exemplo de erro: informe um fim após o início, dentro do expediente.</text>
+<rect x="54" y="727" width="283" height="52" rx="9" fill="#006b54"/><text x="72" y="760" fill="white">Salvar colaborador</text>
+<text x="358" y="760" fill="#006b54">Cadastrar grupo ↗</text>
+<text x="54" y="827" fill="#495f69" font-size="15">Ao criar usuário/grupo, voltar com o rascunho preservado.</text>
+<text x="1040" y="31" fill="#143737" font-size="17">CELULAR · FICHA</text>
+<rect x="1040" y="48" width="430" height="836" rx="22" fill="white"/>
+<text x="1063" y="98" fill="#006b54">← Voltar para Início</text>
+<text x="1063" y="145" fill="#143737" font-size="27" font-weight="bold">Novo colaborador</text>
+<text x="1063" y="191" fill="#143737">Nome *</text><rect x="1063" y="204" width="382" height="48" rx="8" fill="white" stroke="#819d99"/><text x="1077" y="235" fill="#495f69">Ana Silva</text>
+<text x="1063" y="291" fill="#143737">Usuário vinculado *</text><rect x="1063" y="304" width="382" height="48" rx="8" fill="white" stroke="#819d99"/><text x="1077" y="335" fill="#143737">Selecionar usuário  ▾</text>
+<text x="1063" y="391" fill="#006b54">+ Criar usuário</text>
+<text x="1063" y="431" fill="#006b54">Cadastrar grupo ↗</text>
+<text x="1063" y="477" fill="#143737" font-weight="bold">Disponibilidade</text>
+<text x="1063" y="510" fill="#143737">Início · segunda</text><rect x="1063" y="523" width="382" height="48" rx="8" fill="white" stroke="#819d99"/><text x="1077" y="553" fill="#143737">09:00    ◷</text>
+<text x="1063" y="610" fill="#143737">Fim</text><rect x="1063" y="623" width="382" height="48" rx="8" fill="white" stroke="#819d99"/><text x="1077" y="653" fill="#143737">12:00    ◷</text>
+<text x="1063" y="705" fill="#495f69" font-size="14">Toque no relógio ou digite HH:mm</text>
+<rect x="1063" y="751" width="382" height="54" rx="9" fill="#006b54"/><text x="1177" y="785" fill="white">Salvar colaborador</text>
+</svg>

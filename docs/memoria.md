@@ -136,3 +136,7 @@ Testes locais de navegação, expiração, saída, autorização e falhas de red
 Integração do #30 com o #31. Testes de histórico com sessão válida nos cadastros e retorno ao login após expiração.
 
 #25 · Reteste de QA em da54cf4. O histórico podia redirecionar de volta para a mesma instância de AuthPage, mantendo os atalhos de administrador após a expiração. A guarda agora sinaliza a expiração à tela montada. A tela limpa o estado da conta, os códigos e os atalhos, e ignora respostas de autenticação anteriores. O teste com Location.back() reproduziu a falha antes da correção. Repetir no preview em PC e celular.
+
+### #34–#38 · UI/UX e PO · protótipos de navegação
+
+O PO aprovou propostas estáticas para o menu autenticado e Agenda da empresa (#34, #37), Grupos e Usuários em telas próprias (#35), horários com seletor e digitação HH:mm (#36) e vínculo obrigatório entre usuário e colaborador (#38). Ver [protótipos 11–13](prototypes/README.md). O retorno para Início deve respeitar a sessão e as permissões. A ficha do colaborador pode abrir a tela de Grupos e voltar com o rascunho, descartando-o após troca de conta. Os desenhos não alteram a aplicação. Revisão de arquitetura, implementação e QA em preview seguem pendentes para cada issue.
