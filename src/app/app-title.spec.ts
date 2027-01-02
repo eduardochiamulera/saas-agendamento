@@ -32,6 +32,11 @@ it('updates the document title for modules, denied access and the root session v
     await fixture.whenStable();
     fixture.detectChanges();
     expect(document.title).toBe('Horário · Sessão ativa');
+    await router.navigateByUrl('/entrar?origem=teste');
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('h1').textContent).toContain('Sessão ativa');
+    expect(document.title).toBe('Horário · Sessão ativa');
   } finally {
     vi.restoreAllMocks();
   }

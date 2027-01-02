@@ -53,7 +53,6 @@ export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'entrar' },
   {
     path: 'entrar',
-    data: { title: 'Horário · Entrar' },
     loadComponent: () => import('./auth-page').then((m) => m.AuthPage),
   },
   { path: 'sem-permissao', data: { title: 'Horário · Acesso negado' }, component: AccessError },
