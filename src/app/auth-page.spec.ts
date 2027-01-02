@@ -42,4 +42,28 @@ describe('AuthPage document title', () => {
     fixture.detectChanges();
     expect(document.title).toBe('Horário · Sessão ativa');
   });
+
+  it('does not let a destroyed page overwrite the current title', async () => {
+    let complete!: (response: Response) => void;
+    const waiting = new Promise<Response>((resolve) => (complete = resolve));
+    const request = vi
+      .spyOn(globalThis, 'fetch')
+      .mockReturnValueOnce(waiting)
+      .mockResolvedValueOnce(new Response(null, { status: 401 }));
+    try {
+      const old = TestBed.createComponent(AuthPage);
+      old.detectChanges();
+      old.destroy();
+      const current = TestBed.createComponent(AuthPage);
+      await current.whenStable();
+      current.componentInstance.change('create');
+      current.detectChanges();
+      expect(document.title).toBe('Horário · Criar conta');
+      complete(Response.json({ admin: true }));
+      await new Promise((resolve) => setTimeout(resolve, 50));
+      expect(document.title).toBe('Horário · Criar conta');
+    } finally {
+      request.mockRestore();
+    }
+  });
 });

@@ -1,4 +1,4 @@
-import { Component, ElementRef, inject, signal, viewChild } from '@angular/core';
+import { Component, DestroyRef, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { sessionExpired } from './private-session';
 
@@ -51,7 +51,9 @@ export class AuthPage {
   admin = signal(false);
   authenticated = signal(false);
   private generation = 0;
+  private readonly lifecycle = inject(DestroyRef);
   private setDocumentTitle(mode = this.mode()) {
+    if (this.lifecycle.destroyed) return;
     document.title = 'Horário · ' + (mode === 'logout' ? 'Sessão ativa' : this.titles[mode]);
   }
   constructor() {
@@ -71,17 +73,17 @@ export class AuthPage {
       const response = await fetch('/api/auth');
       if (response.ok) {
         const { admin } = await response.json();
-        if (generation !== this.generation) return;
+        if (generation !== this.generation || this.lifecycle.destroyed) return;
         this.admin.set(admin);
         this.authenticated.set(true);
         this.mode.set('logout');
         this.setDocumentTitle('logout');
       }
     } catch {
-      if (generation !== this.generation) return;
+      if (generation !== this.generation || this.lifecycle.destroyed) return;
       this.notice.set('Não foi possível consultar sua sessão.');
     } finally {
-      if (generation === this.generation) {
+      if (generation === this.generation && !this.lifecycle.destroyed) {
         this.busy.set(false);
         this.focusTitle();
       }
@@ -117,7 +119,7 @@ export class AuthPage {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body),
       });
-      if (generation !== this.generation) return;
+      if (generation !== this.generation || this.lifecycle.destroyed) return;
       if (response.status === 401 && (action === 'issue' || action === 'logout')) {
         this.clearSession();
         this.notice.set('Sessão expirada. Entre novamente.');
@@ -136,7 +138,7 @@ export class AuthPage {
         return;
       }
       const result = await response.json();
-      if (generation !== this.generation) return;
+      if (generation !== this.generation || this.lifecycle.destroyed) return;
       form.reset();
       if (action === 'login') {
         await this.ngOnInit();
@@ -161,10 +163,10 @@ export class AuthPage {
         this.codes.set([result.code]);
       }
     } catch {
-      if (generation !== this.generation) return;
+      if (generation !== this.generation || this.lifecycle.destroyed) return;
       this.notice.set('Falha de conexão. Confira o acesso antes de repetir.');
     } finally {
-      if (generation === this.generation) this.busy.set(false);
+      if (generation === this.generation && !this.lifecycle.destroyed) this.busy.set(false);
     }
   }
 }
