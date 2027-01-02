@@ -18,7 +18,7 @@
 <text x="58" y="614" fill="#143737" font-size="21" font-weight="bold">Digitação parcial / inválida</text>
 <rect x="58" y="633" width="270" height="52" rx="8" fill="white" stroke="#b03525" stroke-width="2"/><text x="74" y="665" fill="#143737">9:</text>
 <text x="58" y="710" fill="#b03525">Informe a hora no formato HH:mm, de 00:00 a 23:59.</text>
-<text x="58" y="746" fill="#495f69">Erro associado ao campo; manter 9: até corrigir. Fim deve ser posterior ao início.</text>
+<text x="58" y="746" fill="#495f69">Fim pode ser 24:00 em expediente/bloqueio; Início nunca. Erro ligado ao campo.</text>
 <text x="1040" y="33" fill="#143737" font-size="17">CELULAR · SELETOR ABERTO</text>
 <rect x="1040" y="52" width="430" height="750" rx="20" fill="white"/>
 <text x="1064" y="101" fill="#006b54">← Voltar para Início</text>
@@ -33,5 +33,5 @@
 <text x="1064" y="569" fill="#143737">Digitação parcial</text><rect x="1064" y="581" width="381" height="52" rx="8" fill="white" stroke="#b03525" stroke-width="2"/><text x="1080" y="614" fill="#143737">9:</text>
 <text x="1064" y="662" fill="#b03525" font-size="14">Informe HH:mm, de 00:00 a 23:59.</text>
 <text x="1064" y="715" fill="#495f69" font-size="14">Mesmo controle em Colaborador,</text>
-<text x="1064" y="739" fill="#495f69" font-size="14">Bloqueio e Agendamento.</text>
+<text x="1064" y="739" fill="#495f69" font-size="14">Bloqueio e Agendamento. Fim: até 24:00.</text>
 </svg>
