@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="850" viewBox="0 0 1500 850" role="img" aria-labelledby="title desc" font-family="Arial,sans-serif">
+<title id="title">Usuários em tela própria no computador e celular</title>
+<desc id="desc">Seleção e criação de usuário, grupos próprios da identidade, impedimento de vínculo duplicado e retorno ao rascunho do colaborador.</desc>
+<rect width="1500" height="850" fill="#dbe7e4"/>
+<text x="26" y="32" fill="#143737" font-size="17">PROPOSTA 14 · USUÁRIOS · COMPUTADOR</text>
+<rect x="26" y="49" width="990" height="770" rx="20" fill="white"/>
+<text x="54" y="100" fill="#006b54">← Voltar ao rascunho do colaborador</text><text x="874" y="100" fill="#006b54">Início</text>
+<text x="54" y="151" fill="#143737" font-size="31" font-weight="bold">Usuários</text>
+<text x="54" y="184" fill="#495f69">Identidades e grupos de acesso da conta · somente ADM</text>
+<text x="54" y="238" fill="#143737">Selecionar usuário existente</text>
+<rect x="54" y="250" width="905" height="48" rx="8" fill="white" stroke="#819d99"/><text x="70" y="280" fill="#143737">ana@exemplo.com · disponível para vínculo  ▾</text>
+<rect x="54" y="317" width="905" height="73" rx="9" fill="#edf4f3"/>
+<text x="70" y="345" fill="#143737" font-weight="bold">Grupos de ana@exemplo.com</text><text x="70" y="371" fill="#143737">Atendimento · leitura de Agenda e Clientes</text>
+<text x="54" y="437" fill="#143737" font-size="21" font-weight="bold">Criar usuário</text>
+<text x="54" y="478" fill="#143737">E-mail *</text><rect x="54" y="490" width="905" height="48" rx="8" fill="white" stroke="#819d99"/><text x="70" y="521" fill="#495f69">novo@exemplo.com</text>
+<text x="54" y="577" fill="#143737">Grupos do novo usuário</text><rect x="54" y="589" width="905" height="48" rx="8" fill="white" stroke="#819d99"/><text x="70" y="620" fill="#143737">Selecionar grupos  ▾</text>
+<text x="54" y="671" fill="#b03525">Usuário já vinculado a outro colaborador: não pode selecionar ou salvar o vínculo.</text>
+<rect x="54" y="698" width="208" height="52" rx="9" fill="#006b54"/><text x="70" y="731" fill="white">Salvar usuário</text>
+<text x="285" y="731" fill="#006b54">Cancelar · voltar ao rascunho</text>
+<text x="54" y="790" fill="#495f69" font-size="14">Salvar volta ao rascunho e permite selecionar o novo usuário; vínculo só após salvar colaborador.</text>
+<text x="1042" y="32" fill="#143737" font-size="17">CELULAR</text>
+<rect x="1042" y="49" width="428" height="770" rx="20" fill="white"/>
+<text x="1065" y="99" fill="#006b54" font-size="15">← Rascunho do colaborador</text><text x="1396" y="99" fill="#006b54" font-size="15">Início</text>
+<text x="1065" y="145" fill="#143737" font-size="27" font-weight="bold">Usuários</text>
+<text x="1065" y="184" fill="#495f69" font-size="14">Acesso ADM · usuário da conta</text>
+<text x="1065" y="227" fill="#143737">Selecionar existente</text><rect x="1065" y="239" width="380" height="48" rx="8" fill="white" stroke="#819d99"/><text x="1080" y="270" fill="#143737">ana@exemplo.com  ▾</text>
+<rect x="1065" y="305" width="380" height="76" rx="9" fill="#edf4f3"/><text x="1080" y="334" fill="#143737" font-weight="bold">Grupos da usuária selecionada</text><text x="1080" y="360" fill="#143737">Atendimento · Agenda, Clientes</text>
+<text x="1065" y="421" fill="#143737" font-size="20" font-weight="bold">Criar usuário</text>
+<text x="1065" y="457" fill="#143737">E-mail *</text><rect x="1065" y="469" width="380" height="48" rx="8" fill="white" stroke="#819d99"/><text x="1080" y="500" fill="#495f69">novo@exemplo.com</text>
+<text x="1065" y="552" fill="#143737">Grupos</text><rect x="1065" y="564" width="380" height="48" rx="8" fill="white" stroke="#819d99"/><text x="1080" y="595" fill="#143737">Selecionar grupos  ▾</text>
+<text x="1065" y="652" fill="#b03525" font-size="13">Já vinculado? Selecione outro usuário.</text>
+<rect x="1065" y="675" width="380" height="52" rx="9" fill="#006b54"/><text x="1197" y="708" fill="white">Salvar usuário</text>
+<text x="1065" y="768" fill="#006b54" font-size="15">Cancelar · voltar ao rascunho</text>
+</svg>

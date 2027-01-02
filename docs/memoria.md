@@ -136,3 +136,7 @@ Testes locais de navegação, expiração, saída, autorização e falhas de red
 Integração do #30 com o #31. Testes de histórico com sessão válida nos cadastros e retorno ao login após expiração.
 
 #25 · Reteste de QA em da54cf4. O histórico podia redirecionar de volta para a mesma instância de AuthPage, mantendo os atalhos de administrador após a expiração. A guarda agora sinaliza a expiração à tela montada. A tela limpa o estado da conta, os códigos e os atalhos, e ignora respostas de autenticação anteriores. O teste com Location.back() reproduziu a falha antes da correção. Repetir no preview em PC e celular.
+
+### #34–#38 · UI/UX e PO · protótipos de navegação
+
+O PO aprovou a primeira versão das propostas estáticas para menu autenticado e Agenda da empresa (#34, #37), Grupos e Usuários em telas próprias (#35), horários com seletor e digitação HH:mm (#36) e vínculo obrigatório entre usuário e colaborador (#38). O PR [#39](https://github.com/eduardochiamulera/saas-agendamento/pull/39) recebeu revisão de arquitetura; os [protótipos 11–15](prototypes/README.md) corrigem a grade semanal, detalham as telas de Usuários e Grupos, vínculo duplicado e controle de horas em computador e celular. Rascunho só retorna na mesma conta e sessão de usuário; grupo não é atribuído automaticamente. Artefatos são apenas documentação. Validar nova versão com PO e arquitetura; implementação e QA em preview seguem por issue.

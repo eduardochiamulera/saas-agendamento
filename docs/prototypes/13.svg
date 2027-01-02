@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="840" viewBox="0 0 1500 840" role="img" aria-labelledby="title desc" font-family="Arial,sans-serif">
+<title id="title">Grupos de usuários em tela própria</title>
+<desc id="desc">Protótipo desktop e celular para cadastrar grupos e voltar à ficha de colaborador sem misturar os formulários.</desc>
+<rect width="1500" height="840" fill="#dbe7e4"/>
+<text x="26" y="32" fill="#143737" font-size="17">PROPOSTA 13 · GRUPOS · COMPUTADOR</text>
+<rect x="26" y="49" width="990" height="760" rx="20" fill="white"/>
+<text x="54" y="100" fill="#006b54" font-size="17">← Voltar para Colaborador · rascunho preservado</text>
+<text x="790" y="100" fill="#006b54" font-size="15">Início</text>
+<text x="54" y="147" fill="#143737" font-size="31" font-weight="bold">Grupos de usuários</text>
+<text x="54" y="178" fill="#495f69">Permissões para usuários do sistema. Colaborador é uma função profissional.</text>
+<text x="54" y="225" fill="#143737">Grupo</text><rect x="54" y="239" width="905" height="47" rx="8" fill="white" stroke="#819d99"/><text x="71" y="270" fill="#143737">Novo grupo  ▾</text>
+<text x="54" y="333" fill="#143737">Nome *</text><rect x="54" y="346" width="905" height="47" rx="8" fill="white" stroke="#819d99"/><text x="70" y="376" fill="#495f69">Atendimento</text>
+<text x="54" y="445" fill="#143737" font-size="20" font-weight="bold">Permissões por área</text>
+<text x="54" y="487" fill="#495f69">Área</text><text x="746" y="487" fill="#495f69">Ler</text><text x="870" y="487" fill="#495f69">Escrever</text>
+<rect x="54" y="504" width="905" height="52" rx="7" fill="#edf4f3"/><text x="70" y="537" fill="#143737">Agenda</text><text x="753" y="537" fill="#006b54">☑</text><text x="880" y="537" fill="#006b54">☐</text>
+<rect x="54" y="568" width="905" height="52" rx="7" fill="#edf4f3"/><text x="70" y="601" fill="#143737">Clientes</text><text x="753" y="601" fill="#006b54">☑</text><text x="880" y="601" fill="#006b54">☐</text>
+<rect x="54" y="655" width="271" height="52" rx="9" fill="#006b54"/><text x="74" y="689" fill="white">Salvar grupo</text>
+<text x="351" y="689" fill="#006b54">Cancelar e voltar ao rascunho</text>
+<text x="54" y="755" fill="#495f69" font-size="15">Salvar retorna ao rascunho; novo grupo não é atribuído ao usuário automaticamente.</text>
+<text x="1042" y="32" fill="#143737" font-size="17">CELULAR</text>
+<rect x="1042" y="49" width="428" height="760" rx="20" fill="white"/>
+<text x="1065" y="99" fill="#006b54">← Voltar para Colaborador</text><text x="1386" y="99" fill="#006b54">Início</text>
+<text x="1065" y="145" fill="#143737" font-size="26" font-weight="bold">Grupos de usuários</text>
+<text x="1065" y="192" fill="#143737">Nome *</text><rect x="1065" y="205" width="380" height="48" rx="8" fill="white" stroke="#819d99"/><text x="1080" y="236" fill="#495f69">Atendimento</text>
+<text x="1065" y="306" fill="#143737">Agenda</text><text x="1065" y="337" fill="#143737">Ler  ☑      Escrever  ☐</text>
+<text x="1065" y="393" fill="#143737">Clientes</text><text x="1065" y="424" fill="#143737">Ler  ☑      Escrever  ☐</text>
+<rect x="1065" y="502" width="380" height="52" rx="9" fill="#006b54"/><text x="1194" y="535" fill="white">Salvar grupo</text>
+<text x="1065" y="585" fill="#006b54" font-size="15">Cancelar e voltar ao rascunho</text>
+<text x="1065" y="630" fill="#495f69" font-size="15">Erro: nome obrigatório ou duplicado</text>
+<text x="1065" y="663" fill="#495f69" font-size="15">403: acesso negado</text>
+<text x="1065" y="697" fill="#495f69" font-size="15">Vazio: ainda não há grupos</text>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="850" viewBox="0 0 1500 850" role="img" aria-labelledby="title desc" font-family="Arial,sans-serif">
+<title id="title">Seletor e digitação de horários</title>
+<desc id="desc">Estados aberto, digitação parcial e validação acessível em computador e celular para disponibilidade, bloqueios e agendamento.</desc>
+<rect width="1500" height="850" fill="#dbe7e4"/>
+<text x="28" y="33" fill="#143737" font-size="17">PROPOSTA 15 · HORÁRIOS · COMPUTADOR</text>
+<rect x="28" y="52" width="990" height="750" rx="20" fill="white"/>
+<text x="58" y="101" fill="#006b54">← Voltar para Início</text>
+<text x="58" y="150" fill="#143737" font-size="30" font-weight="bold">Disponibilidade · segunda</text>
+<text x="58" y="189" fill="#495f69">Digite HH:mm ou abra o seletor com teclado, mouse ou toque.</text>
+<text x="58" y="239" fill="#143737">Início *</text><rect x="58" y="251" width="270" height="52" rx="8" fill="white" stroke="#006b54" stroke-width="2"/><text x="74" y="284" fill="#143737">09:00</text><text x="287" y="284" fill="#006b54">◷</text>
+<text x="366" y="239" fill="#143737">Fim *</text><rect x="366" y="251" width="270" height="52" rx="8" fill="white" stroke="#819d99"/><text x="382" y="284" fill="#143737">12:00</text><text x="595" y="284" fill="#006b54">◷</text>
+<rect x="58" y="316" width="385" height="252" rx="9" fill="#fff" stroke="#819d99"/>
+<text x="78" y="351" fill="#143737" font-weight="bold">Escolha a hora de início</text>
+<text x="78" y="395" fill="#495f69">Horas</text><text x="233" y="395" fill="#495f69">Minutos</text>
+<rect x="75" y="411" width="120" height="47" rx="7" fill="#d7efe8"/><text x="100" y="441" fill="#143737">09  ▾</text>
+<rect x="226" y="411" width="120" height="47" rx="7" fill="#d7efe8"/><text x="251" y="441" fill="#143737">00  ▾</text>
+<text x="78" y="493" fill="#006b54">Aplicar 09:00</text><text x="244" y="493" fill="#006b54">Cancelar</text>
+<text x="58" y="614" fill="#143737" font-size="21" font-weight="bold">Digitação parcial / inválida</text>
+<rect x="58" y="633" width="270" height="52" rx="8" fill="white" stroke="#b03525" stroke-width="2"/><text x="74" y="665" fill="#143737">9:</text>
+<text x="58" y="710" fill="#b03525">Informe a hora no formato HH:mm, de 00:00 a 23:59.</text>
+<text x="58" y="746" fill="#495f69">Fim pode ser 24:00 em expediente/bloqueio; Início nunca. Erro ligado ao campo.</text>
+<text x="1040" y="33" fill="#143737" font-size="17">CELULAR · SELETOR ABERTO</text>
+<rect x="1040" y="52" width="430" height="750" rx="20" fill="white"/>
+<text x="1064" y="101" fill="#006b54">← Voltar para Início</text>
+<text x="1064" y="148" fill="#143737" font-size="26" font-weight="bold">Horário do bloqueio</text>
+<text x="1064" y="198" fill="#143737">Início *</text><rect x="1064" y="210" width="381" height="52" rx="8" fill="white" stroke="#006b54" stroke-width="2"/><text x="1080" y="243" fill="#143737">09:00</text><text x="1410" y="243" fill="#006b54">◷</text>
+<rect x="1064" y="283" width="381" height="239" rx="9" fill="#edf4f3" stroke="#819d99"/>
+<text x="1082" y="322" fill="#143737" font-weight="bold">Selecione hora e minuto</text>
+<text x="1082" y="372" fill="#495f69">Hora</text><text x="1271" y="372" fill="#495f69">Minuto</text>
+<rect x="1082" y="389" width="150" height="52" rx="7" fill="white" stroke="#819d99"/><text x="1100" y="423" fill="#143737">09  ▾</text>
+<rect x="1271" y="389" width="150" height="52" rx="7" fill="white" stroke="#819d99"/><text x="1290" y="423" fill="#143737">00  ▾</text>
+<text x="1082" y="488" fill="#006b54">Aplicar</text><text x="1325" y="488" fill="#006b54">Cancelar</text>
+<text x="1064" y="569" fill="#143737">Digitação parcial</text><rect x="1064" y="581" width="381" height="52" rx="8" fill="white" stroke="#b03525" stroke-width="2"/><text x="1080" y="614" fill="#143737">9:</text>
+<text x="1064" y="662" fill="#b03525" font-size="14">Informe HH:mm, de 00:00 a 23:59.</text>
+<text x="1064" y="715" fill="#495f69" font-size="14">Mesmo controle em Colaborador,</text>
+<text x="1064" y="739" fill="#495f69" font-size="14">Bloqueio e Agendamento. Fim: até 24:00.</text>
+</svg>
