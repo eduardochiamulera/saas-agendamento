@@ -9,30 +9,35 @@
 <text x="54" y="181" fill="#495f69" font-size="16">Cadastro profissional · o acesso ao sistema é definido pelo usuário vinculado</text>
 <text x="54" y="231" fill="#143737">Nome do colaborador *</text><rect x="54" y="244" width="422" height="48" rx="8" fill="#fff" stroke="#819d99"/><text x="68" y="275" fill="#495f69">Ana Silva</text>
 <text x="506" y="231" fill="#143737">Usuário vinculado *</text><rect x="506" y="244" width="454" height="48" rx="8" fill="#fff" stroke="#819d99"/><text x="520" y="275" fill="#143737">ana@exemplo.com  ▾</text>
-<text x="506" y="319" fill="#006b54">+ Criar usuário</text><text x="54" y="319" fill="#495f69">Uma pessoa pode ser usuário e colaborador</text>
+<text x="506" y="319" fill="#006b54">+ Criar usuário (ADM) ↗</text><text x="54" y="319" fill="#495f69">Usuário existente ou criado antes de salvar</text>
 <rect x="54" y="348" width="906" height="107" rx="10" fill="#edf4f3"/>
 <text x="70" y="378" fill="#143737" font-weight="bold">Acesso do usuário vinculado</text>
 <text x="70" y="406" fill="#143737">Grupos: Atendimento · leitura de Agenda e Clientes</text>
-<text x="70" y="434" fill="#006b54">Gerenciar grupos do usuário</text>
+<text x="70" y="434" fill="#006b54">Gerenciar grupos do usuário (ADM) ↗</text>
 <text x="54" y="501" fill="#143737" font-size="21" font-weight="bold">Disponibilidade semanal</text>
 <text x="54" y="533" fill="#495f69">Selecione no controle ou digite HH:mm. Horário final deve ser posterior ao início.</text>
 <text x="54" y="579" fill="#143737">Segunda · Início</text><rect x="54" y="591" width="204" height="48" rx="8" fill="white" stroke="#819d99"/><text x="70" y="621" fill="#143737">09:00    ◷</text>
 <text x="282" y="579" fill="#143737">Fim</text><rect x="282" y="591" width="204" height="48" rx="8" fill="white" stroke="#819d99"/><text x="298" y="621" fill="#143737">12:00    ◷</text>
-<text x="54" y="682" fill="#b03525" font-size="15">Exemplo de erro: informe um fim após o início, dentro do expediente.</text>
+<text x="54" y="682" fill="#b03525" font-size="15">Usuário já vinculado: selecione outro ou edite o colaborador existente.</text>
 <rect x="54" y="727" width="283" height="52" rx="9" fill="#006b54"/><text x="72" y="760" fill="white">Salvar colaborador</text>
-<text x="358" y="760" fill="#006b54">Cadastrar grupo ↗</text>
-<text x="54" y="827" fill="#495f69" font-size="15">Ao criar usuário/grupo, voltar com o rascunho preservado.</text>
+<text x="358" y="760" fill="#006b54">Cadastrar grupo (ADM) ↗</text>
+<text x="54" y="827" fill="#495f69" font-size="15">Após salvar/cancelar em Usuários ou Grupos: retornar ao rascunho; sem atribuição automática.</text>
 <text x="1040" y="31" fill="#143737" font-size="17">CELULAR · FICHA</text>
 <rect x="1040" y="48" width="430" height="836" rx="22" fill="white"/>
 <text x="1063" y="98" fill="#006b54">← Voltar para Início</text>
 <text x="1063" y="145" fill="#143737" font-size="27" font-weight="bold">Novo colaborador</text>
 <text x="1063" y="191" fill="#143737">Nome *</text><rect x="1063" y="204" width="382" height="48" rx="8" fill="white" stroke="#819d99"/><text x="1077" y="235" fill="#495f69">Ana Silva</text>
 <text x="1063" y="291" fill="#143737">Usuário vinculado *</text><rect x="1063" y="304" width="382" height="48" rx="8" fill="white" stroke="#819d99"/><text x="1077" y="335" fill="#143737">Selecionar usuário  ▾</text>
-<text x="1063" y="391" fill="#006b54">+ Criar usuário</text>
-<text x="1063" y="431" fill="#006b54">Cadastrar grupo ↗</text>
-<text x="1063" y="477" fill="#143737" font-weight="bold">Disponibilidade</text>
-<text x="1063" y="510" fill="#143737">Início · segunda</text><rect x="1063" y="523" width="382" height="48" rx="8" fill="white" stroke="#819d99"/><text x="1077" y="553" fill="#143737">09:00    ◷</text>
-<text x="1063" y="610" fill="#143737">Fim</text><rect x="1063" y="623" width="382" height="48" rx="8" fill="white" stroke="#819d99"/><text x="1077" y="653" fill="#143737">12:00    ◷</text>
-<text x="1063" y="705" fill="#495f69" font-size="14">Toque no relógio ou digite HH:mm</text>
-<rect x="1063" y="751" width="382" height="54" rx="9" fill="#006b54"/><text x="1177" y="785" fill="white">Salvar colaborador</text>
+<text x="1063" y="382" fill="#006b54">+ Criar usuário (ADM) ↗</text>
+<rect x="1063" y="400" width="382" height="100" rx="9" fill="#edf4f3"/>
+<text x="1078" y="427" fill="#143737" font-weight="bold">Grupos do usuário selecionado</text>
+<text x="1078" y="452" fill="#143737">Atendimento · Agenda e Clientes</text>
+<text x="1078" y="480" fill="#006b54">Cadastrar grupo (ADM) ↗</text>
+<text x="1063" y="528" fill="#143737" font-weight="bold">Disponibilidade</text>
+<text x="1063" y="558" fill="#143737">Segunda · início</text><rect x="1063" y="570" width="180" height="48" rx="8" fill="white" stroke="#819d99"/><text x="1077" y="601" fill="#143737">09:00 ◷</text>
+<text x="1265" y="558" fill="#143737">Fim</text><rect x="1265" y="570" width="180" height="48" rx="8" fill="white" stroke="#819d99"/><text x="1279" y="601" fill="#143737">12:00 ◷</text>
+<text x="1063" y="648" fill="#b03525" font-size="14">Já vinculado? Selecione outro usuário.</text>
+<text x="1063" y="681" fill="#495f69" font-size="14">Relógio ou digitação HH:mm · ver proposta 15</text>
+<rect x="1063" y="724" width="382" height="54" rx="9" fill="#006b54"/><text x="1177" y="758" fill="white">Salvar colaborador</text>
+<text x="1063" y="813" fill="#495f69" font-size="13">Volta ao rascunho após salvar/cancelar</text>
 </svg>

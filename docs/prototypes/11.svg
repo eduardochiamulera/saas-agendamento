@@ -22,17 +22,18 @@
 <text x="300" y="100" fill="#006b54" font-size="16">← Voltar para Início</text>
 <text x="300" y="151" fill="#142c37" font-size="32" font-weight="bold">Agenda da empresa</text>
 <text x="300" y="184" fill="#495f69" font-size="15">Horários da empresa · fuso America/Sao_Paulo</text>
-<text x="300" y="234" fill="#143737" font-size="15">Visão</text><rect x="300" y="246" width="215" height="46" rx="8" fill="#edf4f3" stroke="#819d99"/><text x="315" y="275" fill="#143737" font-size="17">Mês  ▾</text>
+<text x="300" y="234" fill="#143737" font-size="15">Visão</text><rect x="300" y="246" width="215" height="46" rx="8" fill="#edf4f3" stroke="#819d99"/><text x="315" y="275" fill="#143737" font-size="17">Semana  ▾</text>
 <text x="535" y="234" fill="#143737" font-size="15">Colaborador</text><rect x="535" y="246" width="215" height="46" rx="8" fill="#edf4f3" stroke="#819d99"/><text x="550" y="275" fill="#143737" font-size="17">Todos  ▾</text>
 <text x="770" y="234" fill="#143737" font-size="15">Status</text><rect x="770" y="246" width="215" height="46" rx="8" fill="#edf4f3" stroke="#819d99"/><text x="785" y="275" fill="#143737" font-size="17">Todos  ▾</text>
-<rect x="300" y="318" width="685" height="64" rx="10" fill="#f1f7f5"/><text x="318" y="359" fill="#143737" font-size="20">‹       Janeiro de 2027       ›     Hoje</text>
-<rect x="300" y="402" width="685" height="322" rx="10" fill="white" stroke="#819d99"/><text x="322" y="446" fill="#143737" font-size="17">SEG             TER             QUA             QUI             SEX</text>
-<path d="M300 462H985M300 528H985M300 594H985M300 660H985M437 462V724M574 462V724M711 462V724M848 462V724" stroke="#dbe7e4"/>
-<text x="318" y="498" fill="#495f69">04</text><text x="455" y="498" fill="#495f69">05</text><text x="592" y="498" fill="#495f69">06</text><text x="729" y="498" fill="#495f69">07</text><text x="866" y="498" fill="#495f69">08</text>
-<rect x="449" y="540" width="114" height="43" rx="6" fill="#d7efe8"/><text x="457" y="558" fill="#143737" font-size="13">09:00 · Ana</text><text x="457" y="576" fill="#143737" font-size="13">Agendado</text>
-<rect x="312" y="607" width="115" height="43" rx="6" fill="#fbe6d0"/><text x="320" y="625" fill="#143737" font-size="13">14:00 · Geral</text><text x="320" y="643" fill="#143737" font-size="13">Bloqueio</text>
+<rect x="300" y="318" width="685" height="64" rx="10" fill="#f1f7f5"/><text x="318" y="359" fill="#143737" font-size="20">‹    4–10 janeiro 2027    ›     Hoje</text>
+<rect x="300" y="402" width="685" height="322" rx="10" fill="white" stroke="#819d99"/>
+<text x="314" y="445" fill="#143737" font-size="14">SEG</text><text x="412" y="445" fill="#143737" font-size="14">TER</text><text x="510" y="445" fill="#143737" font-size="14">QUA</text><text x="608" y="445" fill="#143737" font-size="14">QUI</text><text x="706" y="445" fill="#143737" font-size="14">SEX</text><text x="804" y="445" fill="#143737" font-size="14">SÁB</text><text x="902" y="445" fill="#143737" font-size="14">DOM</text>
+<path d="M300 462H985M398 462V724M496 462V724M594 462V724M692 462V724M790 462V724M888 462V724" stroke="#dbe7e4"/>
+<text x="314" y="493" fill="#495f69">04</text><text x="412" y="493" fill="#495f69">05</text><text x="510" y="493" fill="#495f69">06</text><text x="608" y="493" fill="#495f69">07</text><text x="706" y="493" fill="#495f69">08</text><text x="804" y="493" fill="#495f69">09</text><text x="902" y="493" fill="#495f69">10</text>
+<rect x="405" y="517" width="84" height="52" rx="6" fill="#d7efe8"/><text x="411" y="536" fill="#143737" font-size="12">09:00 Ana</text><text x="411" y="554" fill="#143737" font-size="12">Agendado</text>
+<rect x="405" y="582" width="84" height="52" rx="6" fill="#fbe6d0"/><text x="411" y="601" fill="#143737" font-size="12">14:00 Geral</text><text x="411" y="619" fill="#143737" font-size="12">Bloqueio</text>
 <text x="300" y="780" fill="#495f69" font-size="15">Vazio: “Nenhum agendamento neste período.”</text>
-<text x="300" y="809" fill="#495f69" font-size="15">Erro: mensagem + Tentar novamente · 403: Acesso negado</text>
+<text x="300" y="809" fill="#495f69" font-size="15">Rede: Tentar novamente · 401: Entrar · 403: Voltar para Início</text>
 <text x="1050" y="34" font-size="17" fill="#143737">CELULAR</text>
 <rect x="1050" y="52" width="420" height="860" rx="20" fill="white"/>
 <text x="1076" y="99" fill="#143737" font-size="22" font-weight="bold">◷ Horário     ☰ Menu</text>
